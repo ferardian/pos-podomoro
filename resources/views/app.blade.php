@@ -7,16 +7,16 @@
 
     <!-- PWA & Mobile Web App Meta -->
     <link rel="manifest" href="/manifest.json?v=2">
-    <meta name="theme-color" content="#059669">
+    <meta name="theme-color" content="#0156a6">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Podo Moro Mineral">
-    <link rel="apple-touch-icon" href="/images/logo-512.png?v=2">
-
-    <!-- Favicon (Exact Original Logo with High Contrast Badge for Dark & Light Browser Tabs) -->
-    <link rel="icon" type="image/png" href="/images/favicon.png?v=2">
-    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
+    <!-- Favicon (Podo Moro Mineral Water Drop Logo - High Contrast) -->
+    <link rel="icon" type="image/png" href="/images/favicon.png?v=3.0">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=3.0">
+    <link rel="shortcut icon" href="/favicon.ico?v=3.0">
+    <link rel="apple-touch-icon" href="/images/logo-512.png?v=3.0">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
