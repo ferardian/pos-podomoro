@@ -1729,7 +1729,7 @@ onUnmounted(() => {
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">
-                                {{ isAddingNewCustomer ? 'Tambah Pelanggan Baru' : 'Pilih Pelanggan / Proyek' }}
+                                {{ isAddingNewCustomer ? 'Tambah Pelanggan Baru' : 'Pilih Pelanggan / Agen / Kantor' }}
                             </h3>
                             <p class="text-[11px] text-slate-400">
                                 {{ isAddingNewCustomer ? 'Masukkan data pelanggan untuk langsung dipakai transaksi' : 'Pilih pelanggan untuk menentukan strata harga & histori nota' }}
@@ -1754,7 +1754,7 @@ onUnmounted(() => {
                                 autocorrect="off"
                                 autocapitalize="off"
                                 spellcheck="false"
-                                placeholder="Cari nama pelanggan, toko, proyek, nomor HP..." 
+                                placeholder="Cari nama pelanggan, toko, agen, nomor HP..." 
                                 class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-xs transition"
                             />
                             <button 
@@ -1834,7 +1834,7 @@ onUnmounted(() => {
                 <div v-else class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1 bg-white">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">
-                            Nama Pelanggan / Toko / Proyek <span class="text-rose-500">*</span>
+                            Nama Pelanggan / Toko / Agen / Kantor <span class="text-rose-500">*</span>
                         </label>
                         <input 
                             v-model="newCustomerForm.name" 
@@ -1859,12 +1859,12 @@ onUnmounted(() => {
 
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">
-                            Alamat Tujuan / Lokasi Proyek
+                            Alamat Tujuan / Lokasi Pengiriman
                         </label>
                         <textarea 
                             v-model="newCustomerForm.address" 
                             rows="2" 
-                            placeholder="Contoh: Jl. Raya Pekalongan No. 12, Proyek Perumahan Griya Blok B"
+                            placeholder="Contoh: Jl. Raya Pekalongan No. 12, Toko Sembako / Kantor Graha"
                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white resize-none"
                         ></textarea>
                     </div>
@@ -2092,7 +2092,7 @@ onUnmounted(() => {
                     <div v-if="checkoutForm.payment_method === 'tempo'" class="p-4 bg-amber-50 border border-amber-200 rounded-2xl space-y-3">
                         <div class="flex items-center gap-2 text-amber-800 text-xs font-bold">
                             <Clock class="w-4 h-4" />
-                            <span>Pencatatan Nota Piutang (Bon Proyek)</span>
+                            <span>Pencatatan Nota Piutang (Bon Agen / Kantor)</span>
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Jatuh Tempo</label>

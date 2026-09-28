@@ -396,11 +396,11 @@ const submit = () => {
 
                             <div class="space-y-1 py-1 text-[9px]">
                                 <div class="flex justify-between">
-                                    <span>1x Kabel NYM 2x1.5</span>
+                                    <span>2x Galon Podo Moro 19L</span>
                                     <span class="font-bold">Rp 14.500</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span>2x Lampu LED 10W</span>
+                                    <span>1x Air Botol 600ml (Dus)</span>
                                     <span class="font-bold">Rp 76.000</span>
                                 </div>
                                 <div class="flex justify-between border-t border-slate-200 pt-1 font-bold">

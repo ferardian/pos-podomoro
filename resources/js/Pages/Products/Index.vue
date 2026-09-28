@@ -2513,7 +2513,7 @@ const submitNewUnit = () => {
 
                     <div>
                         <label class="block text-slate-600 font-bold mb-1">Nama Barang Lengkap</label>
-                        <input v-model="addProductForm.name" required placeholder="Contoh: Kabel NYM 2 x 1.5 mm Supreme (Putih SPLN)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-sm" />
+                        <input v-model="addProductForm.name" required placeholder="Contoh: Air Galon Podo Moro 19 Liter (Refill / Isi Ulang)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-sm" />
                     </div>
 
                     <!-- Searchable Combobox for Kategori & Merk -->

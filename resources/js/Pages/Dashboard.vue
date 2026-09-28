@@ -242,7 +242,7 @@ const reloadPage = () => {
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div>
                             <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Tren Penjualan (7 Hari Terakhir)</h3>
-                            <p class="text-[11px] text-slate-500">Grafik omset harian kasir & proyek</p>
+                            <p class="text-[11px] text-slate-500">Grafik omset harian kasir & delivery sales</p>
                         </div>
                         <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                             Live Sinkron

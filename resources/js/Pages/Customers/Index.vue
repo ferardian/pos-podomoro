@@ -525,7 +525,7 @@ const handleConfirmAction = () => {
 
                 <form @submit.prevent="submitAddCustomer" class="space-y-3.5 text-xs">
                     <div>
-                        <label class="block text-slate-700 font-bold mb-1">Nama Pelanggan / Toko / Proyek <span class="text-rose-500">*</span></label>
+                        <label class="block text-slate-700 font-bold mb-1">Nama Pelanggan / Toko / Agen / Kantor <span class="text-rose-500">*</span></label>
                         <input v-model="addCustomerForm.name" required placeholder="Contoh: Warung / Agen Galon Sejahtera" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.name" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.name }}</p>
                     </div>
@@ -705,7 +705,7 @@ const handleConfirmAction = () => {
                         <label class="block text-slate-700 font-bold mb-1">Keterangan / Catatan Mutasi</label>
                         <input 
                             v-model="adjustDebtForm.notes" 
-                            placeholder="Contoh: Piutang tambahan kabel proyek Bojong" 
+                            placeholder="Contoh: Piutang kiriman 20 galon toko/agen Bojong" 
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" 
                         />
                     </div>

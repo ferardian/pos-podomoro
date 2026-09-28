@@ -591,7 +591,7 @@ const openDetail = (receipt) => {
                                                 <input 
                                                     v-model="productSearchQueries[idx]"
                                                     type="text" 
-                                                    placeholder="Ketik nama, merk, kabel, lampu, saklar..."
+                                                    placeholder="Ketik nama produk, galon, botol, cup..."
                                                     class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                                                 />
                                             </div>
@@ -719,7 +719,7 @@ const openDetail = (receipt) => {
                 <form @submit.prevent="submitSupplierForm" class="space-y-3.5 text-xs">
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Nama Supplier / PT / CV *</label>
-                        <input v-model="supplierForm.name" required placeholder="Contoh: PT Kabelindo Mandiri" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold" />
+                        <input v-model="supplierForm.name" required placeholder="Contoh: PT Sumber Makmur Tirta (Supplier Galon)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold" />
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">

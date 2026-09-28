@@ -589,8 +589,8 @@ const buildPickingSlipHtml = (order) => {
             <table style="width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 16px; font-size: 11px;">
                 <tr>
                     <td style="width: 55%; padding: 10px 14px; vertical-align: top;">
-                        <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #64748b;">Pelanggan / Proyek:</div>
-                        <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 2px;">${order.customer?.name || 'Pelanggan Proyek'}</div>
+                        <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #64748b;">Pelanggan / Agen / Kantor:</div>
+                        <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 2px;">${order.customer?.name || 'Pelanggan / Mitra Agen'}</div>
                         <div style="font-size: 10px; color: #475569; margin-top: 2px;">${order.customer?.address || '-'}</div>
                     </td>
                     <td style="width: 45%; padding: 10px 14px; vertical-align: top; border-left: 1px solid #e2e8f0;">
@@ -643,7 +643,7 @@ const buildPickingSlipHtml = (order) => {
 const buildSuratJalanHtml = (order) => {
     const rawDate = order.delivery_date ? new Date(order.delivery_date).toLocaleDateString('id-ID') : (order.order_date ? new Date(order.order_date).toLocaleDateString('id-ID') : new Date().toLocaleDateString('id-ID'));
     const items = (order.items || []).filter(it => it.status !== 'out_of_stock');
-    const custName = order.customer?.name || 'Pelanggan Proyek';
+    const custName = order.customer?.name || 'Pelanggan / Mitra Agen';
     const storeLogo = props.settings?.store_logo || '/images/logo.png';
     const storeName = props.settings?.store_name || 'PODO MORO MINERAL';
     const storeAddress = props.settings?.store_address || 'Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890';
@@ -719,7 +719,7 @@ const buildSuratJalanHtml = (order) => {
                     <td style="width: 45%; padding: 10px 14px; vertical-align: top; border-left: 1px solid #e2e8f0;">
                         <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #64748b;">Keterangan Pengiriman:</div>
                         <div style="font-size: 11px; color: #334155; margin-top: 2px;">Sales: <strong>${order.sales?.name || '-'}</strong></div>
-                        <div style="font-size: 11px; color: #334155; margin-top: 2px;">Tipe Order: <strong>Pesanan Proyek (SO)</strong></div>
+                        <div style="font-size: 11px; color: #334155; margin-top: 2px;">Tipe Order: <strong>Pesanan Delivery / Sales (SO)</strong></div>
                         ${order.notes ? `<div style="font-size: 10px; font-style: italic; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 4px 8px; border-radius: 6px; margin-top: 4px;">Catatan: "${formatTextWithBreaks(order.notes)}"</div>` : ''}
                     </td>
                 </tr>
@@ -758,7 +758,7 @@ const buildSuratJalanHtml = (order) => {
                         </div>
                     </td>
                     <td style="width: 33.3%; vertical-align: top;">
-                        <div style="font-weight: bold; color: #334155;">Penerima / Proyek,</div>
+                        <div style="font-weight: bold; color: #334155;">Penerima / Pemesan,</div>
                         <div style="height: 55px;"></div>
                         <div style="font-weight: bold; border-top: 1px solid #64748b; display: inline-block; padding-top: 4px; padding-left: 12px; padding-right: 12px;">
                             ( ${custName} )
@@ -774,7 +774,7 @@ const buildSuratJalanHtml = (order) => {
 const buildSalesOrderInvoiceHtml = (order) => {
     const rawDate = order.order_date ? new Date(order.order_date).toLocaleDateString('id-ID') : new Date().toLocaleDateString('id-ID');
     const items = (order.items || []).filter(it => it.status !== 'out_of_stock');
-    const custName = order.customer?.name || 'Pelanggan Proyek';
+    const custName = order.customer?.name || 'Pelanggan / Mitra Agen';
     const storeLogo = props.settings?.store_logo || '/images/logo.png';
     const storeName = props.settings?.store_name || 'PODO MORO MINERAL';
     const storeAddress = props.settings?.store_address || 'Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890';
@@ -966,7 +966,7 @@ const buildSalesOrderDotMatrixHtml = (order) => {
     const storePhoneDisplay = storePhone;
     const storeEmailDisplay = storeEmail;
 
-    const custName = order.customer?.name || 'Pelanggan Proyek';
+    const custName = order.customer?.name || 'Pelanggan / Mitra Agen';
     const custAddress = order.customer?.address || '-';
     const custPhone = order.customer?.phone || '-';
     const salesName = order.sales?.name || props.user?.name || 'Sales Lapangan';
@@ -1557,7 +1557,7 @@ const printDocument = (type = 'invoice') => {
                                 v-if="['confirmed', 'processing', 'packed', 'ready', 'delivered', 'completed'].includes(order.status)"
                                 @click="openInvoiceModal(order)"
                                 class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold rounded-xl text-[11px] flex items-center gap-1 border border-emerald-200 cursor-pointer transition"
-                                title="Lihat / Cetak Faktur Penagihan Resmi Proyek"
+                                title="Lihat / Cetak Faktur Penagihan Resmi Delivery"
                             >
                                 <Receipt class="w-3.5 h-3.5 text-emerald-700" />
                                 <span>Faktur (Invoice)</span>
@@ -2026,7 +2026,7 @@ const printDocument = (type = 'invoice') => {
 
                     <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
                         <div>
-                            <p class="text-slate-500 font-bold text-[10px] uppercase">Pelanggan / Proyek:</p>
+                            <p class="text-slate-500 font-bold text-[10px] uppercase">Pelanggan / Agen / Kantor:</p>
                             <p class="text-sm font-black text-slate-900">{{ selectedOrder?.customer?.name }}</p>
                             <p class="text-slate-600 mt-0.5">{{ selectedOrder?.customer?.address }}</p>
                         </div>
@@ -2180,7 +2180,7 @@ const printDocument = (type = 'invoice') => {
                         <div>
                             <p class="text-slate-500 font-bold text-[10px] uppercase">Keterangan Pengiriman:</p>
                             <p class="text-slate-700">Sales: <strong>{{ selectedOrder?.sales?.name }}</strong></p>
-                            <p class="text-slate-700">Tipe Order: <strong>Pesanan Proyek (SO)</strong></p>
+                            <p class="text-slate-700">Tipe Order: <strong>Pesanan Delivery / Sales (SO)</strong></p>
                             <p v-if="selectedOrder?.notes" class="text-amber-900 font-bold italic mt-1 bg-amber-50 p-2 rounded-xl border border-amber-200">
                                 Catatan: "{{ selectedOrder?.notes }}"
                             </p>
@@ -2223,7 +2223,7 @@ const printDocument = (type = 'invoice') => {
                             <p class="border-t border-slate-400 pt-1 font-bold inline-block px-6">( .................................... )</p>
                         </div>
                         <div>
-                            <p class="font-bold">Penerima / Proyek,</p>
+                            <p class="font-bold">Penerima / Pemesan,</p>
                             <div class="h-16"></div>
                             <p class="border-t border-slate-400 pt-1 font-bold inline-block px-6">( {{ selectedOrder?.customer?.name }} )</p>
                         </div>
@@ -2316,7 +2316,7 @@ const printDocument = (type = 'invoice') => {
                     <div class="flex justify-between items-center text-xs">
                         <div>
                             <p class="text-slate-500 text-[11px]">Kepada Yth.</p>
-                            <h4 class="font-black text-sm uppercase text-slate-950">{{ selectedOrder?.customer?.name || 'Pelanggan Proyek' }}</h4>
+                            <h4 class="font-black text-sm uppercase text-slate-950">{{ selectedOrder?.customer?.name || 'Pelanggan / Mitra Agen' }}</h4>
                             <p class="text-slate-600 text-[11px]">Alamat : {{ selectedOrder?.customer?.address || '-' }}</p>
                             <p class="text-slate-600 text-[11px]">No. HP / WA : {{ selectedOrder?.customer?.phone || '-' }}</p>
                             <p class="text-slate-600 text-[11px]">Email : {{ selectedOrder?.customer?.email || '-' }}</p>

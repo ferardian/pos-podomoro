@@ -33,17 +33,17 @@ const availableReturnTypes = computed(() => {
     if (role === 'gudang') {
         return [
             { id: 'purchase_supplier', name: '1. Retur ke Supplier (Pabrikan)', desc: 'Klaim barang cacat / rusak ke distributor', icon: Building2, activeClass: 'bg-blue-600 text-white' },
-            { id: 'sales_order', name: '2. Retur Sales Proyek (SO)', desc: 'Penerimaan fisik sisa barang material proyek', icon: Truck, activeClass: 'bg-purple-600 text-white' },
+            { id: 'sales_order', name: '2. Retur Sales Delivery (SO)', desc: 'Penerimaan fisik galon kosong / retur delivery', icon: Truck, activeClass: 'bg-purple-600 text-white' },
         ];
     } else if (role === 'kasir') {
         return [
             { id: 'sales_pos', name: '1. Retur Kasir Toko', desc: 'Pembeli eceran bawa nota & refund dana', icon: ShoppingCart, activeClass: 'bg-amber-500 text-white' },
-            { id: 'sales_order', name: '2. Retur Sales Proyek (SO)', desc: 'Koreksi sisa proyek & potong piutang bon', icon: Truck, activeClass: 'bg-purple-600 text-white' },
+            { id: 'sales_order', name: '2. Retur Sales Delivery (SO)', desc: 'Koreksi retur kiriman & potong tagihan bon', icon: Truck, activeClass: 'bg-purple-600 text-white' },
         ];
     } else {
         return [
             { id: 'sales_pos', name: '1. Retur Kasir Toko', desc: 'Pembeli eceran bawa nota kembali', icon: ShoppingCart, activeClass: 'bg-amber-500 text-white' },
-            { id: 'sales_order', name: '2. Retur Sales Proyek (SO)', desc: 'Sisa material proyek kontraktor', icon: Truck, activeClass: 'bg-purple-600 text-white' },
+            { id: 'sales_order', name: '2. Retur Sales Delivery (SO)', desc: 'Klaim galon bocor / retur barang agen', icon: Truck, activeClass: 'bg-purple-600 text-white' },
             { id: 'purchase_supplier', name: '3. Retur ke Supplier', desc: 'Klaim barang cacat ke pabrikan', icon: Building2, activeClass: 'bg-blue-600 text-white' },
         ];
     }
@@ -56,19 +56,19 @@ const availableTabs = computed(() => {
         return [
             { id: 'all', label: 'Semua Retur Gudang' },
             { id: 'purchase_supplier', label: 'Retur ke Supplier' },
-            { id: 'sales_order', label: 'Retur Sales Proyek' },
+            { id: 'sales_order', label: 'Retur Sales Delivery' },
         ];
     } else if (role === 'kasir') {
         return [
             { id: 'all', label: 'Semua Retur Toko' },
             { id: 'sales_pos', label: 'Retur Kasir Toko' },
-            { id: 'sales_order', label: 'Retur Sales Proyek' },
+            { id: 'sales_order', label: 'Retur Sales Delivery' },
         ];
     } else {
         return [
             { id: 'all', label: 'Semua Retur' },
             { id: 'sales_pos', label: 'Retur Kasir Toko' },
-            { id: 'sales_order', label: 'Retur Sales Proyek' },
+            { id: 'sales_order', label: 'Retur Sales Delivery' },
             { id: 'purchase_supplier', label: 'Retur ke Supplier' },
         ];
     }
@@ -119,7 +119,7 @@ onMounted(() => {
         form.reason = 'Klaim barang cacat / rusak dari pabrikan';
     } else {
         form.resolution_type = 'refund_cash';
-        form.reason = 'Kelebihan sisa proyek, segel utuh';
+        form.reason = 'Penukaran galon bocor / kelebihan kirim, segel utuh';
     }
 });
 
@@ -158,7 +158,7 @@ const onSourceDocumentSelected = (docId) => {
             form.customer_name = so.customer?.name || '';
             form.reference_number = so.so_number;
             form.resolution_type = 'debt_deduction';
-            form.reason = `Sisa material proyek dari pesanan ${so.so_number}`;
+            form.reason = `Retur barang delivery dari pesanan ${so.so_number}`;
 
             if (so.items && so.items.length > 0) {
                 form.items = so.items.map(it => ({
@@ -265,7 +265,7 @@ const onReturnTypeChange = (type) => {
         });
     } else {
         form.resolution_type = type === 'sales_order' ? 'debt_deduction' : 'refund_cash';
-        form.reason = 'Kelebihan sisa proyek, segel utuh';
+        form.reason = 'Penukaran galon bocor / kelebihan kirim, segel utuh';
         form.items.forEach(it => {
             it.condition = 'good_restock';
             const prod = getProductById(it.product_id);
@@ -391,7 +391,7 @@ const buildReturnDotMatrixHtml = (ret) => {
 
     let returnTypeLabel = 'RETUR KASIR TOKO';
     if (ret.return_type === 'purchase_supplier') returnTypeLabel = 'RETUR KE SUPPLIER (PABRIKAN)';
-    else if (ret.return_type === 'sales_order') returnTypeLabel = 'RETUR SALES PROYEK (SO)';
+    else if (ret.return_type === 'sales_order') returnTypeLabel = 'RETUR SALES DELIVERY (SO)';
 
     const items = ret.items || [];
     const dotMatrixItemsHtml = items.map((it) => {
@@ -685,7 +685,7 @@ const printDocument = () => {
                     </div>
                     <p class="text-xs text-slate-500 mt-0.5">
                         <template v-if="user?.role === 'gudang'">
-                            Fokus Gudang: Pengembalian/klaim barang cacat ke Supplier & penerimaan fisik sisa material proyek.
+                            Fokus Gudang: Pengembalian/klaim barang cacat ke Supplier & penerimaan fisik retur galon / barang kiriman.
                         </template>
                         <template v-else-if="user?.role === 'kasir'">
                             Fokus Kasir: Pengembalian nota eceran kasir toko, refund dana & pemotongan piutang kontraktor.
@@ -710,7 +710,7 @@ const printDocument = () => {
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex items-center justify-between">
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            {{ user?.role === 'gudang' ? 'Retur Material Proyek (SO)' : 'Retur Penjualan (Toko & SO)' }}
+                            {{ user?.role === 'gudang' ? 'Retur Sales Delivery (SO)' : 'Retur Penjualan (Toko & SO)' }}
                         </p>
                         <h3 class="text-xl font-black text-slate-900 mt-1">{{ totalSalesReturnsThisMonth }} Dokumen</h3>
                         <p class="text-[10px] text-amber-700 font-bold mt-1 flex items-center gap-1">
@@ -814,7 +814,7 @@ const printDocument = () => {
                                         v-else-if="ret.return_type === 'sales_order'"
                                         class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-purple-50 text-purple-800 border border-purple-200"
                                     >
-                                        🚚 Retur Sales Proyek
+                                        🚚 Retur Sales Delivery
                                     </span>
                                     <span 
                                         v-else
@@ -950,7 +950,7 @@ const printDocument = () => {
                                 @change="onSourceDocumentSelected($event.target.value)"
                                 class="sm:col-span-8 bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
                             >
-                                <option value="">-- Pilih Dokumen Pesanan Sales Proyek (Tarik Otomatis) --</option>
+                                <option value="">-- Pilih Dokumen Pesanan Sales Delivery (Tarik Otomatis) --</option>
                                 <option v-for="so in recentSalesOrders" :key="so.id" :value="so.id">
                                     {{ so.so_number }} &bull; {{ so.customer?.name }} ({{ formatRupiah(so.total_amount) }}) - {{ so.items.length }} Item
                                 </option>
@@ -1062,7 +1062,7 @@ const printDocument = () => {
                                                 <input 
                                                     v-model="productSearchQueries[idx]"
                                                     type="text" 
-                                                    placeholder="Ketik nama, kabel, saklar..."
+                                                    placeholder="Ketik nama produk, galon, botol..."
                                                     class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none"
                                                 />
                                             </div>
@@ -1163,7 +1163,7 @@ const printDocument = () => {
                             v-model="form.reason" 
                             required
                             rows="2" 
-                            placeholder="Contoh: Sisa proyek perumahan, barang utuh segel / MCB patah dari pabrik..."
+                            placeholder="Contoh: Galon bocor halus / tutup segel cacat pabrik / retur kirim..."
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                         ></textarea>
                     </div>
@@ -1247,7 +1247,7 @@ const printDocument = () => {
                                 <tr>
                                     <td class="text-right pr-2 text-slate-500">Kategori :</td>
                                     <td class="font-bold text-slate-900 uppercase text-[10px]">
-                                        {{ selectedReturn.return_type === 'purchase_supplier' ? 'Retur ke Supplier' : (selectedReturn.return_type === 'sales_order' ? 'Retur Proyek' : 'Retur Kasir Toko') }}
+                                        {{ selectedReturn.return_type === 'purchase_supplier' ? 'Retur ke Supplier' : (selectedReturn.return_type === 'sales_order' ? 'Retur Delivery' : 'Retur Kasir Toko') }}
                                     </td>
                                 </tr>
                                 <tr>

@@ -563,7 +563,7 @@ const submitOrder = () => {
                     autocorrect="off"
                     autocapitalize="off"
                     spellcheck="false"
-                    placeholder="Cari kabel, pipa, lampu, saklar..."
+                    placeholder="Cari galon, botol, cup, tutup galon..."
                     class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white shadow-xs transition"
                 />
                 <button 
@@ -792,7 +792,7 @@ const submitOrder = () => {
                         </div>
 
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Catatan Proyek / Pengiriman</label>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Catatan Pengiriman / Alamat Drop Galon</label>
                             <textarea 
                                 v-model="orderForm.notes"
                                 rows="2"
@@ -1009,7 +1009,7 @@ const submitOrder = () => {
                             <input 
                                 v-model="searchCustomerQuery" 
                                 type="text" 
-                                placeholder="Cari nama pelanggan, toko, proyek..."
+                                placeholder="Cari nama pelanggan, toko, agen, kantor..."
                                 class="w-full pl-9 pr-8 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
                             />
                             <button 
@@ -1087,7 +1087,7 @@ const submitOrder = () => {
                 <div v-else class="p-4 space-y-3 overflow-y-auto flex-1 bg-white">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">
-                            Nama Pelanggan / Toko / Proyek <span class="text-rose-500">*</span>
+                            Nama Pelanggan / Toko / Agen / Kantor <span class="text-rose-500">*</span>
                         </label>
                         <input 
                             v-model="newCustomerForm.name" 
@@ -1112,12 +1112,12 @@ const submitOrder = () => {
 
                     <div>
                         <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">
-                            Alamat Tujuan / Lokasi Proyek
+                            Alamat Tujuan / Lokasi Pengiriman
                         </label>
                         <textarea 
                             v-model="newCustomerForm.address" 
                             rows="2" 
-                            placeholder="Contoh: Jl. Raya Pekalongan No. 12, Proyek Perumahan Griya Blok B"
+                            placeholder="Contoh: Jl. Raya Pekalongan No. 12, Toko Sembako / Kantor Graha"
                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white resize-none"
                         ></textarea>
                     </div>

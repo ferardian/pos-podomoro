@@ -649,7 +649,7 @@ const filteredTransactions = computed(() => {
                         <label class="block text-slate-700 font-bold mb-1">Keterangan / Catatan</label>
                         <input 
                             v-model="incomeForm.description"
-                            placeholder="Contoh: Uang kembalian proyek / modal tambahan..."
+                            placeholder="Contoh: Uang kembalian kurir / modal kas awal..."
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-emerald-500"
                         />
                     </div>

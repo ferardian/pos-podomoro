@@ -599,7 +599,7 @@ const printTransferSlip = (transfer) => {
                 <div class="p-4 border-b border-slate-100 flex items-center justify-between">
                     <div>
                         <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Master Lokasi Gudang & Toko Cabang</h3>
-                        <p class="text-[11px] text-slate-500">Kelola titik gudang penyimpanan, toko display kasir, dan pos proyek.</p>
+                        <p class="text-[11px] text-slate-500">Kelola titik gudang penyimpanan, toko display kasir, dan pos depo / mobil delivery.</p>
                     </div>
                     <button 
                         @click="isAddLocationModalOpen = true"
@@ -935,7 +935,7 @@ const printTransferSlip = (transfer) => {
                         <label class="block text-slate-700 font-bold mb-1">Nama Lokasi *</label>
                         <input 
                             v-model="locationForm.name" 
-                            placeholder="Contoh: Gudang Proyek Barat / Toko Cabang 2"
+                            placeholder="Contoh: Depo Barat / Mobil Pick Up Delivery 1"
                             required
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
                         />
@@ -959,7 +959,7 @@ const printTransferSlip = (transfer) => {
                         >
                             <option value="warehouse">Gudang Penyimpanan (Warehouse)</option>
                             <option value="store">Toko Retail / Display (Store)</option>
-                            <option value="other">Pos Proyek / Lainnya</option>
+                            <option value="other">Mobil Delivery / Depo Cabang</option>
                         </select>
                     </div>
 
