@@ -5,6 +5,7 @@ use App\Http\Controllers\CashboxController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoodsReceiptController;
+use App\Http\Controllers\PayrollController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
@@ -29,6 +30,9 @@ Route::middleware('auth')->group(function () {
         $user = auth()->user();
         if ($user->role === 'sales') {
             return redirect()->route('sales.index');
+        }
+        if ($user->role === 'driver') {
+            return redirect()->route('driver.deliveries');
         }
         if ($user->role === 'gudang') {
             return redirect()->route('warehouse.inventory');
@@ -64,6 +68,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/sales-orders/{id}', [SalesOrderController::class, 'update'])->name('orders.update');
         Route::delete('/sales-orders/{id}', [SalesOrderController::class, 'destroy'])->name('orders.destroy');
         Route::post('/sales-orders/{id}/status', [SalesOrderController::class, 'updateStatus'])->name('orders.updateStatus');
+        Route::post('/sales-orders/{id}/assign-driver', [SalesOrderController::class, 'assignDriver'])->name('orders.assignDriver');
         Route::post('/sales-orders/{orderId}/items/{itemId}/toggle-status', [SalesOrderController::class, 'toggleItemStatus'])->name('orders.toggleItemStatus');
         Route::delete('/sales-orders/{orderId}/items/{itemId}', [SalesOrderController::class, 'removeItem'])->name('orders.removeItem');
     });
@@ -95,6 +100,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/mobile-sales/orders', [SalesOrderController::class, 'store'])->name('sales.store');
         Route::put('/mobile-sales/orders/{id}', [SalesOrderController::class, 'update'])->name('sales.update');
         Route::delete('/mobile-sales/orders/{id}', [SalesOrderController::class, 'destroy'])->name('sales.destroy');
+    });
+
+    // Pengiriman Driver & Konfirmasi Terima + Pembayaran (Admin, Driver, Sales)
+    Route::middleware('role:driver,sales')->group(function () {
+        Route::get('/driver/deliveries', [SalesOrderController::class, 'driverDeliveries'])->name('driver.deliveries');
+        Route::post('/sales-orders/{id}/confirm-delivery', [SalesOrderController::class, 'confirmDeliveryAndPayment'])->name('orders.confirmDelivery');
     });
 
     // Master Produk, Kategori, Merk & Stok (Khusus Admin & Kasir)
@@ -159,5 +170,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/sales-targets', [SalesTargetController::class, 'store'])->name('sales-targets.store');
         Route::post('/sales-targets/copy-previous', [SalesTargetController::class, 'copyPrevious'])->name('sales-targets.copyPrevious');
         Route::delete('/sales-targets/{id}', [SalesTargetController::class, 'destroy'])->name('sales-targets.destroy');
+
+        // Penggajian Karyawan (Payroll)
+        Route::get('/payrolls', [PayrollController::class, 'index'])->name('payrolls.index');
+        Route::post('/payrolls/config', [PayrollController::class, 'saveConfig'])->name('payrolls.saveConfig');
+        Route::post('/payrolls/generate', [PayrollController::class, 'generate'])->name('payrolls.generate');
+        Route::put('/payrolls/{id}', [PayrollController::class, 'update'])->name('payrolls.update');
+        Route::post('/payrolls/{id}/pay', [PayrollController::class, 'pay'])->name('payrolls.pay');
+        Route::delete('/payrolls/{id}', [PayrollController::class, 'destroy'])->name('payrolls.destroy');
     });
 });

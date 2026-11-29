@@ -398,7 +398,7 @@ const reloadPage = () => {
                         </div>
                         <div>
                             <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Pencapaian Target Sales Bulan Ini</h3>
-                            <p class="text-[11px] text-slate-500">Progres omset & kuantitas dari Sales Order berstatus Selesai</p>
+                            <p class="text-[11px] text-slate-500">Progres kuantitas (Qty) dari Sales Order berstatus Selesai</p>
                         </div>
                     </div>
                     <Link
@@ -429,26 +429,13 @@ const reloadPage = () => {
 
                         <div class="space-y-1">
                             <div class="flex justify-between text-[10px] text-slate-500">
-                                <span>Omset: <strong class="text-slate-800">{{ formatRupiah(item.actual_revenue) }}</strong></span>
-                                <span v-if="item.target_revenue > 0">/ {{ formatRupiah(item.target_revenue) }}</span>
-                            </div>
-                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                                <div
-                                    :style="{ width: `${Math.min(100, item.revenue_percent)}%` }"
-                                    class="h-full bg-sky-600 rounded-full"
-                                ></div>
-                            </div>
-                        </div>
-
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[10px] text-slate-500">
-                                <span>Qty: <strong class="text-slate-800">{{ item.actual_qty }} unit</strong></span>
+                                <span>Qty Terjual: <strong class="text-slate-800">{{ item.actual_qty }} unit</strong></span>
                                 <span v-if="item.target_qty > 0">/ {{ item.target_qty }} unit</span>
                             </div>
                             <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
                                 <div
-                                    :style="{ width: `${Math.min(100, item.qty_percent)}%` }"
-                                    class="h-full bg-cyan-500 rounded-full"
+                                    :style="{ width: `${Math.min(100, item.overall_percent)}%` }"
+                                    class="h-full bg-gradient-to-r from-cyan-500 to-sky-600 rounded-full"
                                 ></div>
                             </div>
                         </div>

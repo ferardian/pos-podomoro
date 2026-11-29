@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useForm, router, Head } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
+import { getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     ClipboardList, CheckCircle2, Truck, Package, Clock, 
     Printer, ArrowRight, User, Phone, MapPin, Calendar, 
@@ -17,6 +18,10 @@ const props = defineProps({
         default: () => [],
     },
     customers: {
+        type: Array,
+        default: () => [],
+    },
+    drivers: {
         type: Array,
         default: () => [],
     },
@@ -115,33 +120,7 @@ const selectedProductToAdd = ref(null);
 const selectedUnitToAdd = ref(null);
 const addQty = ref(1);
 
-const getUnitPrice = (unit, tier) => {
-    if (!unit) return 0;
-    if (tier === 'tukang') return Number(unit.price_technician || unit.price_retail || 0);
-    if (tier === 'kontraktor') return Number(unit.price_contractor || unit.price_retail || 0);
-    if (tier === 'grosir') return Number(unit.price_wholesale || unit.price_retail || 0);
-    return Number(unit.price_retail || 0);
-};
-
-const getTierLabel = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'Retail';
-        case 'tukang': return 'Bronze';
-        case 'kontraktor': return 'Gold';
-        case 'grosir': return 'Diamond';
-        default: return tier || 'Retail';
-    }
-};
-
-const getTierBadgeClass = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'bg-slate-100 text-slate-800 border border-slate-200';
-        case 'tukang': return 'bg-sky-100 text-sky-900 border border-sky-300';
-        case 'kontraktor': return 'bg-sky-400/20 text-sky-950 border border-sky-400';
-        case 'grosir': return 'bg-sky-100 text-sky-900 border border-sky-300';
-        default: return 'bg-slate-100 text-slate-800 border border-slate-200';
-    }
-};
+const getUnitPrice = (unit, tier) => getUnitPriceByTier(unit, tier);
 
 const openEditOrderModal = (order) => {
     editingOrder.value = order;
@@ -151,7 +130,7 @@ const openEditOrderModal = (order) => {
     editOrderForm.notes = order.notes || '';
 
     const cust = (props.customers || []).find(c => c.id === order.customer_id) || order.customer;
-    const custTier = cust?.tier || 'eceran';
+    const custTier = normalizeTierCode(cust?.tier);
 
     editOrderForm.items = (order.items || []).map(it => {
         const prod = (props.products || []).find(p => p.id === it.product_id) || it.product || { id: it.product_id, name: 'Barang', units: [] };
@@ -1565,7 +1544,18 @@ const printDocument = (type = 'invoice') => {
                         </div>
 
                         <!-- State Transition Action Buttons (Linear Step-by-Step) -->
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <!-- Assign Driver Dropdown -->
+                            <select
+                                v-if="!['completed', 'cancelled'].includes(order.status) && drivers && drivers.length > 0"
+                                :value="order.driver_id || ''"
+                                @change="router.post(`/sales-orders/${order.id}/assign-driver`, { driver_id: $event.target.value || null }, { preserveScroll: true })"
+                                class="px-2.5 py-1.5 bg-sky-50 border border-sky-200 rounded-xl text-[11px] font-bold text-sky-800 focus:outline-none focus:border-sky-500 cursor-pointer"
+                                title="Tugaskan Driver Pengantar"
+                            >
+                                <option value="">-- Pilih Driver --</option>
+                                <option v-for="d in drivers" :key="d.id" :value="d.id">Driver: {{ d.name }}</option>
+                            </select>
                             <!-- STEP 1: Konfirmasi -->
                             <template v-if="order.status === 'pending'">
                                 <button 

@@ -56,6 +56,7 @@ const resetPasswordForm = useForm({
 const rolesList = [
     { id: 'kasir', label: 'Kasir Toko (POS)', desc: 'Melayani transaksi penjualan kasir, kas, dan pembayaran' },
     { id: 'sales', label: 'Sales Lapangan (SO)', desc: 'Membuat pesanan sales order lewat aplikasi mobile & kanvaser' },
+    { id: 'driver', label: 'Driver Pengiriman', desc: 'Mengantar pesanan & konfirmasi serah terima + pembayaran' },
     { id: 'gudang', label: 'Gudang & Logistik', desc: 'Penerimaan barang dari supplier, transfer stok, dan cek fisik' },
     { id: 'admin', label: 'Administrator / Owner', desc: 'Akses penuh ke seluruh menu, laporan keuangan, dan pengaturan' },
 ];
@@ -65,6 +66,7 @@ const getRoleLabel = (role) => {
         case 'admin': return 'Administrator';
         case 'kasir': return 'Kasir Toko';
         case 'sales': return 'Sales Lapangan';
+        case 'driver': return 'Driver Pengiriman';
         case 'gudang': return 'Gudang & Logistik';
         default: return role;
     }
@@ -75,6 +77,7 @@ const getRoleBadgeClass = (role) => {
         case 'admin': return 'bg-rose-100 text-rose-800 border-rose-300';
         case 'kasir': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
         case 'sales': return 'bg-sky-100 text-sky-900 border-sky-300';
+        case 'driver': return 'bg-cyan-100 text-cyan-800 border-cyan-300';
         case 'gudang': return 'bg-indigo-100 text-indigo-800 border-indigo-300';
         default: return 'bg-slate-100 text-slate-800 border-slate-200';
     }
@@ -85,6 +88,7 @@ const getRoleAvatarBg = (role) => {
         case 'admin': return 'bg-rose-600 text-white';
         case 'kasir': return 'bg-emerald-600 text-white';
         case 'sales': return 'bg-sky-600 text-white';
+        case 'driver': return 'bg-cyan-600 text-white';
         case 'gudang': return 'bg-indigo-600 text-white';
         default: return 'bg-slate-700 text-white';
     }
@@ -294,6 +298,7 @@ const deleteUser = (user) => {
                         <option value="admin">Administrator</option>
                         <option value="kasir">Kasir Toko</option>
                         <option value="sales">Sales Lapangan</option>
+                        <option value="driver">Driver Pengiriman</option>
                         <option value="gudang">Gudang & Logistik</option>
                     </select>
 
@@ -472,6 +477,7 @@ const deleteUser = (user) => {
                         >
                             <option value="kasir">Kasir Toko (POS & Pembayaran)</option>
                             <option value="sales">Sales Lapangan (Mobile SO & Kanvaser)</option>
+                            <option value="driver">Driver Pengiriman (Antar & Konfirmasi Bayar)</option>
                             <option value="gudang">Gudang & Logistik (Stok & Penerimaan)</option>
                             <option value="admin">Administrator / Owner (Akses Penuh)</option>
                         </select>
@@ -583,6 +589,7 @@ const deleteUser = (user) => {
                         >
                             <option value="kasir">Kasir Toko (POS & Pembayaran)</option>
                             <option value="sales">Sales Lapangan (Mobile SO & Kanvaser)</option>
+                            <option value="driver">Driver Pengiriman (Antar & Konfirmasi Bayar)</option>
                             <option value="gudang">Gudang & Logistik (Stok & Penerimaan)</option>
                             <option value="admin">Administrator / Owner (Akses Penuh)</option>
                         </select>

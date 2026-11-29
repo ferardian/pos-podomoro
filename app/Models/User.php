@@ -39,9 +39,24 @@ class User extends Authenticatable
         return $this->hasMany(SalesOrder::class, 'sales_id');
     }
 
+    public function driverOrders()
+    {
+        return $this->hasMany(SalesOrder::class, 'driver_id');
+    }
+
     public function salesTargets()
     {
         return $this->hasMany(SalesTarget::class, 'sales_id');
+    }
+
+    public function salaryConfig()
+    {
+        return $this->hasOne(EmployeeSalaryConfig::class);
+    }
+
+    public function payrolls()
+    {
+        return $this->hasMany(Payroll::class);
     }
 
     public function transactions()

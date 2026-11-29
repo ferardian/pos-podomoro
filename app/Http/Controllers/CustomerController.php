@@ -30,11 +30,11 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
-            'tier' => 'nullable|in:eceran,tukang,kontraktor,grosir',
+            'tier' => 'nullable|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3',
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 
-        $validated['tier'] = $validated['tier'] ?? 'eceran';
+        $validated['tier'] = $validated['tier'] ?? 'ecer';
         $validated['credit_limit'] = $validated['credit_limit'] ?? 0;
 
         $customer = Customer::create($validated);
@@ -117,7 +117,7 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
-            'tier' => 'required|in:eceran,tukang,kontraktor,grosir',
+            'tier' => 'required|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3',
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 

@@ -2,6 +2,7 @@
 import { ref, computed, watch, nextTick } from 'vue';
 import { useForm, router, Head, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
+import { PRICE_TIERS, getUnitPriceByTier, defaultPricesByTier } from '@/utils/priceTiers';
 import JsBarcode from 'jsbarcode';
 import { 
     Package, Plus, Search, Layers, Tag, Edit3, Trash2, 
@@ -76,6 +77,7 @@ const addProductForm = useForm({
             price_technician: 0,
             price_contractor: 0,
             price_wholesale: 0,
+            prices_by_tier: defaultPricesByTier(),
             is_base_unit: true,
         }
     ]
@@ -313,6 +315,7 @@ const openEditModal = (product) => {
         price_technician: Number(u.price_technician),
         price_contractor: Number(u.price_contractor),
         price_wholesale: Number(u.price_wholesale),
+        prices_by_tier: defaultPricesByTier(u),
         is_base_unit: Boolean(u.is_base_unit),
     }));
     isEditModalOpen.value = true;
@@ -327,6 +330,7 @@ const addEditUnitRow = () => {
         price_technician: 0,
         price_contractor: 0,
         price_wholesale: 0,
+        prices_by_tier: defaultPricesByTier(),
         is_base_unit: false,
     });
 };
@@ -427,10 +431,7 @@ const printPriceList = () => {
                 }
                 rowsHtml += `
                     <td style="text-align:center; font-weight:bold; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${u.unit_name}${u.is_base_unit ? '' : ' (' + u.conversion_ratio + ')'}</td>
-                    <td style="text-align:right; font-weight:bold; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${formatRupiahClean(u.price_retail)}</td>
-                    <td style="text-align:right; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${formatRupiahClean(u.price_technician)}</td>
-                    <td style="text-align:right; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${formatRupiahClean(u.price_contractor)}</td>
-                    <td style="text-align:right; font-weight:bold; padding: 4px 6px;">${formatRupiahClean(u.price_wholesale)}</td>
+                    ${PRICE_TIERS.map(t => `<td style="text-align:right; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${formatRupiahClean(getUnitPriceByTier(u, t.id))}</td>`).join('')}
                 </tr>
                 `;
             });
@@ -509,10 +510,7 @@ const printPriceList = () => {
                         <th style="width: 130px; text-align: left;">Kategori & Merk</th>
                         <th style="width: 48px; text-align: center;">Stok</th>
                         <th style="width: 65px; text-align: center;">Satuan</th>
-                        <th style="width: 85px; text-align: right;">1. Retail</th>
-                        <th style="width: 85px; text-align: right;">2. Bronze</th>
-                        <th style="width: 85px; text-align: right;">3. Gold</th>
-                        <th style="width: 85px; text-align: right;">4. Diamond</th>
+                        ${PRICE_TIERS.map((t, i) => `<th style="width: 75px; text-align: right;">${i + 1}. ${t.shortLabel}</th>`).join('')}
                     </tr>
                 </thead>
                 <tbody>
@@ -581,6 +579,7 @@ const addUnitRow = () => {
         price_technician: 0,
         price_contractor: 0,
         price_wholesale: 0,
+        prices_by_tier: defaultPricesByTier(),
         is_base_unit: false,
     });
 };
@@ -1542,9 +1541,9 @@ const submitNewUnit = () => {
                                     <th class="py-3.5 px-4 text-center bg-slate-50">Status Stok</th>
                                     <th v-if="canSeeCostPrice" class="py-3.5 px-4 bg-slate-50">HPP (Modal)</th>
                                     <th class="py-3.5 px-4 bg-slate-50">1. Retail</th>
-                                    <th class="py-3.5 px-4 bg-slate-50">2. Bronze</th>
-                                    <th class="py-3.5 px-4 bg-slate-50">3. Gold</th>
-                                    <th class="py-3.5 px-4 bg-slate-50">4. Diamond</th>
+                                    <th v-for="(t, i) in PRICE_TIERS" :key="t.id" class="py-3.5 px-3 bg-slate-50 whitespace-nowrap">
+                                        {{ i + 1 }}. {{ t.label }}
+                                    </th>
                                     <th class="py-3.5 px-4 text-center bg-slate-50">Aksi</th>
                                 </tr>
                             </thead>
@@ -1596,25 +1595,10 @@ const submitNewUnit = () => {
                                         </div>
                                     </td>
 
-                                    <td class="py-3.5 px-4 space-y-1">
-                                        <div v-for="u in product.units" :key="u.id" class="text-[11px]">
-                                            <span class="text-slate-400 font-semibold">{{ u.unit_name }}:</span>
-                                            <span class="text-slate-900 font-bold ml-1">{{ formatRupiah(u.price_retail) }}</span>
-                                        </div>
-                                    </td>
-                                    <td class="py-3.5 px-4 space-y-1">
-                                        <div v-for="u in product.units" :key="u.id" class="text-[11px]">
-                                            <span class="text-blue-700 font-bold">{{ formatRupiah(u.price_technician) }}</span>
-                                        </div>
-                                    </td>
-                                    <td class="py-3.5 px-4 space-y-1">
-                                        <div v-for="u in product.units" :key="u.id" class="text-[11px]">
-                                            <span class="text-sky-700 font-bold">{{ formatRupiah(u.price_contractor) }}</span>
-                                        </div>
-                                    </td>
-                                    <td class="py-3.5 px-4 space-y-1">
-                                        <div v-for="u in product.units" :key="u.id" class="text-[11px]">
-                                            <span class="text-purple-700 font-bold">{{ formatRupiah(u.price_wholesale) }}</span>
+                                    <td v-for="t in PRICE_TIERS" :key="t.id" class="py-3.5 px-3 space-y-1">
+                                        <div v-for="u in product.units" :key="u.id" class="text-[11px] whitespace-nowrap">
+                                            <span v-if="t.id === 'ecer'" class="text-slate-400 font-semibold">{{ u.unit_name }}:</span>
+                                            <span class="text-slate-800 font-bold ml-0.5">{{ formatRupiah(getUnitPriceByTier(u, t.id)) }}</span>
                                         </div>
                                     </td>
                                     <td class="py-3.5 px-4 text-center">
@@ -2791,26 +2775,14 @@ const submitNewUnit = () => {
                                     </div>
                                 </div>
 
-                                <div :class="['grid gap-2', canSeeCostPrice ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2 sm:grid-cols-4']">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                     <div v-if="canSeeCostPrice">
                                         <label class="block text-[10px] font-bold text-slate-400 mb-0.5">Modal (HPP)</label>
                                         <input v-model.number="unit.cost_price" type="number" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-800 font-bold" />
                                     </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-slate-700 mb-0.5">1. Retail</label>
-                                        <input v-model.number="unit.price_retail" type="number" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-900 font-black" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-sky-700 mb-0.5">2. Bronze</label>
-                                        <input v-model.number="unit.price_technician" type="number" class="w-full bg-white border border-sky-200 rounded-lg px-2 py-1.5 text-xs text-sky-900 font-black" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-yellow-700 mb-0.5">3. Gold</label>
-                                        <input v-model.number="unit.price_contractor" type="number" class="w-full bg-white border border-yellow-300 rounded-lg px-2 py-1.5 text-xs text-yellow-950 font-black" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-cyan-700 mb-0.5">4. Diamond</label>
-                                        <input v-model.number="unit.price_wholesale" type="number" class="w-full bg-white border border-cyan-200 rounded-lg px-2 py-1.5 text-xs text-cyan-900 font-black" />
+                                    <div v-for="(t, tIdx) in PRICE_TIERS" :key="t.id">
+                                        <label class="block text-[10px] font-bold text-sky-800 mb-0.5">{{ tIdx + 1 }}. {{ t.label }}</label>
+                                        <input v-model.number="unit.prices_by_tier[t.id]" type="number" class="w-full bg-white border border-slate-200 focus:border-sky-500 rounded-lg px-2 py-1.5 text-xs text-slate-900 font-black focus:outline-none" />
                                     </div>
                                 </div>
                             </div>
@@ -3166,26 +3138,14 @@ const submitNewUnit = () => {
                                     </div>
                                 </div>
 
-                                <div :class="['grid gap-2', canSeeCostPrice ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2 sm:grid-cols-4']">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                                     <div v-if="canSeeCostPrice">
                                         <label class="block text-[10px] font-bold text-slate-400 mb-0.5">Modal (HPP)</label>
                                         <input v-model.number="unit.cost_price" type="number" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-800 font-bold" />
                                     </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-slate-700 mb-0.5">1. Retail</label>
-                                        <input v-model.number="unit.price_retail" type="number" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-900 font-black" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-sky-700 mb-0.5">2. Bronze</label>
-                                        <input v-model.number="unit.price_technician" type="number" class="w-full bg-white border border-sky-200 rounded-lg px-2 py-1.5 text-xs text-sky-900 font-black" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-yellow-700 mb-0.5">3. Gold</label>
-                                        <input v-model.number="unit.price_contractor" type="number" class="w-full bg-white border border-yellow-300 rounded-lg px-2 py-1.5 text-xs text-yellow-950 font-black" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-[10px] font-bold text-cyan-700 mb-0.5">4. Diamond</label>
-                                        <input v-model.number="unit.price_wholesale" type="number" class="w-full bg-white border border-cyan-200 rounded-lg px-2 py-1.5 text-xs text-cyan-900 font-black" />
+                                    <div v-for="(t, tIdx) in PRICE_TIERS" :key="t.id">
+                                        <label class="block text-[10px] font-bold text-sky-800 mb-0.5">{{ tIdx + 1 }}. {{ t.label }}</label>
+                                        <input v-model.number="unit.prices_by_tier[t.id]" type="number" class="w-full bg-white border border-slate-200 focus:border-sky-500 rounded-lg px-2 py-1.5 text-xs text-slate-900 font-black focus:outline-none" />
                                     </div>
                                 </div>
                             </div>

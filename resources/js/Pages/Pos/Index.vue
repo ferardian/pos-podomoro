@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { useForm, router, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
+import { PRICE_TIERS, getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     Search, Barcode, ShoppingCart, Plus, Minus, Trash2, User, 
     CreditCard, DollarSign, QrCode, Clock, Printer, CheckCircle, Check,
@@ -41,8 +42,8 @@ const focusSearchInput = (selectAll = false) => {
 };
 
 const selectedCategory = ref('all');
-const selectedCustomer = ref(props.customers.find(c => c.tier === 'eceran') || props.customers[0]);
-const activePriceTier = ref(selectedCustomer.value?.tier || 'eceran'); // Can be overridden
+const selectedCustomer = ref(props.customers.find(c => normalizeTierCode(c.tier) === 'ecer') || props.customers[0]);
+const activePriceTier = ref(normalizeTierCode(selectedCustomer.value?.tier)); // Can be overridden
 const cart = ref([]);
 const isMobileCartOpen = ref(false);
 const isCheckoutOpen = ref(false);
@@ -53,7 +54,7 @@ const newCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
-    tier: 'eceran',
+    tier: 'ecer',
     credit_limit: 0,
 });
 const isHistoryModalOpen = ref(false);
@@ -75,12 +76,7 @@ const printFormats = [
     { id: 'invoice', label: '📄 Invoice A4', title: 'Faktur Standar Formal Kertas A4' }
 ];
 
-const priceTiers = [
-    { id: 'eceran', label: 'Retail' },
-    { id: 'tukang', label: 'Bronze' },
-    { id: 'kontraktor', label: 'Gold' },
-    { id: 'grosir', label: 'Diamond' }
-];
+const priceTiers = PRICE_TIERS;
 
 // Payment Form
 const checkoutForm = useForm({
@@ -123,39 +119,13 @@ const filteredProducts = computed(() => {
     });
 });
 
-// 4 Price Tiers calculation
-const getUnitPrice = (unit, tier = activePriceTier.value) => {
-    if (!unit) return 0;
-    if (tier === 'tukang') return Number(unit.price_technician);
-    if (tier === 'kontraktor') return Number(unit.price_contractor);
-    if (tier === 'grosir') return Number(unit.price_wholesale);
-    return Number(unit.price_retail);
-};
-
-const getTierLabel = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'Retail';
-        case 'tukang': return 'Bronze';
-        case 'kontraktor': return 'Gold';
-        case 'grosir': return 'Diamond';
-        default: return tier;
-    }
-};
-
-const getTierBadgeClass = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'bg-slate-100 text-slate-700 border-slate-300';
-        case 'tukang': return 'bg-sky-800 text-white border-sky-900 shadow-2xs font-black';
-        case 'kontraktor': return 'bg-sky-300 text-sky-950 border-sky-500 shadow-2xs font-black';
-        case 'grosir': return 'bg-sky-600 text-white border-sky-700 shadow-2xs font-black';
-        default: return 'bg-slate-100 text-slate-700 border-slate-300';
-    }
-};
+// 6 Price Tiers calculation
+const getUnitPrice = (unit, tier = activePriceTier.value) => getUnitPriceByTier(unit, tier);
 
 // Add to Cart
 const addToCart = (product, specificUnit = null, specificTier = null) => {
     const unit = specificUnit || product.units.find(u => u.is_base_unit) || product.units[0];
-    const tier = specificTier || activePriceTier.value || selectedCustomer.value?.tier || 'eceran';
+    const tier = specificTier || activePriceTier.value || normalizeTierCode(selectedCustomer.value?.tier);
     const price = getUnitPrice(unit, tier);
     const existingIndex = cart.value.findIndex(item => item.product.id === product.id && item.unit.id === unit.id && item.tier === tier);
 
@@ -1296,94 +1266,96 @@ onUnmounted(() => {
                 @click="handleCatalogAreaClick"
                 class="flex-1 min-h-0 flex flex-col min-w-0 bg-slate-50 border-r border-slate-200 overflow-hidden"
             >
-                <!-- Top Toolbar: Search Bar, Price Tier Switcher & Customer Selector -->
-                <div class="p-3 sm:p-4 bg-white border-b border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 justify-between shadow-xs shrink-0">
-                    <!-- Search Input with Barcode Icon & Quick Clear Button -->
-                    <div class="relative flex-1 min-w-0">
-                        <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                        <input 
-                            id="product-search-input"
-                            v-model="searchQuery" 
-                            @keydown.enter.prevent.stop="handleSearchEnter"
-                            @keydown.esc.prevent="clearProductSearch"
-                            type="text" 
-                            autocomplete="off"
-                            autocorrect="off"
-                            autocapitalize="off"
-                            spellcheck="false"
-                            placeholder="Ketik langsung untuk cari barang / scan barcode (F2)..." 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-16 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition font-medium"
-                        />
-                        <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                <!-- Top Toolbar: Row 1 (Search + Actions + Customer) & Row 2 (6 Price Tiers) -->
+                <div class="p-3 sm:px-4 sm:py-3 bg-white border-b border-slate-200 flex flex-col gap-2.5 shadow-xs shrink-0">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 justify-between">
+                        <!-- Search Input with Barcode Icon & Quick Clear Button -->
+                        <div class="relative flex-1 min-w-0">
+                            <Search class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                            <input 
+                                id="product-search-input"
+                                v-model="searchQuery" 
+                                @keydown.enter.prevent.stop="handleSearchEnter"
+                                @keydown.esc.prevent="clearProductSearch"
+                                type="text" 
+                                autocomplete="off"
+                                autocorrect="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                placeholder="Ketik langsung untuk cari barang / scan barcode (F2)..." 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-16 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition font-medium"
+                            />
+                            <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                                <button 
+                                    v-if="searchQuery"
+                                    @click="clearProductSearch"
+                                    type="button"
+                                    class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer active:scale-95"
+                                    title="Bersihkan Pencarian (Esc)"
+                                >
+                                    <X class="w-3.5 h-3.5" />
+                                </button>
+                                <Barcode class="w-4 h-4 text-slate-400" />
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0 overflow-x-auto no-scrollbar">
+                            <!-- Mobile Cart Toggle Button in Toolbar -->
                             <button 
-                                v-if="searchQuery"
-                                @click="clearProductSearch"
-                                type="button"
-                                class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer active:scale-95"
-                                title="Bersihkan Pencarian (Esc)"
+                                @click="isMobileCartOpen = true"
+                                class="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs transition cursor-pointer active:scale-95 shrink-0 shadow-xs"
+                                title="Buka Keranjang Belanja"
                             >
-                                <X class="w-3.5 h-3.5" />
+                                <ShoppingCart class="w-4 h-4" />
+                                <span>Keranjang ({{ cart.reduce((sum, item) => sum + item.qty, 0) }})</span>
                             </button>
-                            <Barcode class="w-4 h-4 text-slate-400" />
+
+                            <!-- History / Reprint Button (F9) -->
+                            <button 
+                                @click="isHistoryModalOpen = true"
+                                class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer active:scale-95 shrink-0 border border-slate-200"
+                                title="Riwayat Transaksi & Cetak Ulang Faktur (Tekan F9)"
+                            >
+                                <History class="w-4 h-4 text-sky-600" />
+                                <span class="hidden sm:inline">Riwayat (F9)</span>
+                                <span class="sm:hidden">Riwayat</span>
+                            </button>
+
+                            <!-- Customer Selector Pill -->
+                            <button 
+                                @click="isCustomerModalOpen = true"
+                                class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 hover:shadow-xs transition text-left cursor-pointer active:scale-95 shrink-0"
+                            >
+                                <div class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xs shrink-0">
+                                    <User class="w-4 h-4" />
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs font-bold text-slate-800 truncate max-w-[120px]">{{ selectedCustomer?.name }}</span>
+                                        <span :class="[getTierBadgeClass(selectedCustomer?.tier), 'text-[9px] font-black uppercase px-1.5 py-0.5 rounded border whitespace-nowrap']">
+                                            {{ getTierLabel(selectedCustomer?.tier) }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-                        <!-- Mobile Cart Toggle Button in Toolbar -->
+                    <!-- Row 2: Price Tier Selector Pills -->
+                    <div class="flex items-center gap-1.5 flex-wrap p-1.5 bg-slate-50 border border-slate-200/80 rounded-xl">
+                        <span class="text-[10px] font-bold text-slate-400 px-1.5 uppercase tracking-wider shrink-0">Strata Harga:</span>
                         <button 
-                            @click="isMobileCartOpen = true"
-                            class="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs transition cursor-pointer active:scale-95 shrink-0 shadow-xs"
-                            title="Buka Keranjang Belanja"
+                            v-for="t in priceTiers" 
+                            :key="t.id"
+                            @click="setPriceTier(t.id)"
+                            :class="[
+                                activePriceTier === t.id 
+                                    ? 'bg-slate-900 text-white font-black shadow-xs border-slate-900' 
+                                    : 'text-slate-600 hover:text-slate-900 bg-white border-slate-200 hover:border-sky-300',
+                                'px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase border transition cursor-pointer active:scale-95 whitespace-nowrap'
+                            ]"
                         >
-                            <ShoppingCart class="w-4 h-4" />
-                            <span>Keranjang ({{ cart.reduce((sum, item) => sum + item.qty, 0) }})</span>
-                        </button>
-
-                        <!-- History / Reprint Button (F9) -->
-                        <button 
-                            @click="isHistoryModalOpen = true"
-                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer active:scale-95 shrink-0 border border-slate-200"
-                            title="Riwayat Transaksi & Cetak Ulang Faktur (Tekan F9)"
-                        >
-                            <History class="w-4 h-4 text-sky-600" />
-                            <span class="hidden sm:inline">Riwayat (F9)</span>
-                            <span class="sm:hidden">Riwayat</span>
-                        </button>
-
-                        <!-- Price Tier Selector Pill in Header (Retail, Bronze, Gold, Diamond) -->
-                        <div class="flex items-center gap-1 p-1 bg-slate-50 border border-slate-200 rounded-xl shrink-0">
-                            <span class="text-[10px] font-bold text-slate-400 px-1.5">Strata:</span>
-                            <button 
-                                v-for="t in priceTiers" 
-                                :key="t.id"
-                                @click="setPriceTier(t.id)"
-                                :class="[
-                                    activePriceTier === t.id 
-                                        ? 'bg-slate-900 text-white font-black shadow-xs' 
-                                        : 'text-slate-600 hover:text-slate-900 bg-white border border-slate-200',
-                                    'px-2 py-1 rounded-lg text-[10px] font-bold uppercase transition cursor-pointer active:scale-95'
-                                ]"
-                            >
-                                {{ t.label }}
-                            </button>
-                        </div>
-
-                        <!-- Customer Selector Pill -->
-                        <button 
-                            @click="isCustomerModalOpen = true"
-                            class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 hover:shadow-xs transition text-left cursor-pointer active:scale-95 shrink-0"
-                        >
-                            <div class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xs shrink-0">
-                                <User class="w-4 h-4" />
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1">
-                                    <span class="text-xs font-bold text-slate-800 truncate max-w-[100px]">{{ selectedCustomer?.name }}</span>
-                                    <span :class="[getTierBadgeClass(selectedCustomer?.tier), 'text-[9px] font-black uppercase px-1 py-0.2 rounded border']">
-                                        {{ getTierLabel(selectedCustomer?.tier) }}
-                                    </span>
-                                </div>
-                            </div>
+                            {{ t.label }}
                         </button>
                     </div>
                 </div>
@@ -1875,19 +1847,14 @@ onUnmounted(() => {
                         </label>
                         <div class="grid grid-cols-2 gap-2">
                             <button 
-                                v-for="t in [
-                                    { id: 'eceran', label: '1. Retail' },
-                                    { id: 'tukang', label: '2. Bronze' },
-                                    { id: 'kontraktor', label: '3. Gold' },
-                                    { id: 'grosir', label: '4. Diamond' }
-                                ]" 
+                                v-for="(t, i) in priceTiers" 
                                 :key="t.id"
                                 type="button"
                                 @click="newCustomerForm.tier = t.id"
                                 :class="newCustomerForm.tier === t.id ? 'bg-slate-900 text-white font-black border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'"
                                 class="py-2 px-2.5 rounded-xl border text-[11px] text-center transition cursor-pointer"
                             >
-                                {{ t.label }}
+                                {{ i + 1 }}. {{ t.label }}
                             </button>
                         </div>
                     </div>

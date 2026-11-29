@@ -18,16 +18,18 @@ class SalesOrderController extends Controller
     // Toko/Kasir view of Sales Orders
     public function index()
     {
-        $orders = SalesOrder::with(['sales', 'customer', 'items.product.units', 'items.unit'])
+        $orders = SalesOrder::with(['sales', 'driver', 'customer', 'items.product.units', 'items.unit'])
             ->orderBy('created_at', 'desc')
             ->get();
-        $products = Product::with(['category', 'brand', 'units'])->orderBy('name', 'asc')->get();
+        $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->orderBy('name', 'asc')->get();
         $customers = Customer::orderBy('name', 'asc')->get();
+        $drivers = \App\Models\User::where('role', 'driver')->where('is_active', true)->orderBy('name')->get(['id', 'name', 'phone']);
 
         return Inertia::render('SalesOrders/Index', [
             'orders' => $orders,
             'products' => $products,
             'customers' => $customers,
+            'drivers' => $drivers,
             'user' => Auth::user(),
             'settings' => \App\Models\Setting::getSettings(),
         ]);
@@ -37,12 +39,12 @@ class SalesOrderController extends Controller
     public function mobileSales()
     {
         $user = Auth::user();
-        $products = Product::with(['category', 'brand', 'units'])->orderBy('name', 'asc')->get();
+        $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->orderBy('name', 'asc')->get();
         $customers = Customer::all();
-        $myOrders = SalesOrder::with(['customer', 'items.product', 'items.unit'])
+        $myOrders = SalesOrder::with(['customer', 'driver', 'items.product', 'items.unit'])
             ->where('sales_id', $user->id)
             ->orderBy('created_at', 'desc')
-            ->limit(20)
+            ->limit(30)
             ->get();
 
         $progressList = SalesTarget::buildProgressForPeriod(now()->format('Y-m'), $user->id);
@@ -412,87 +414,226 @@ class SalesOrderController extends Controller
 
             // If completing an order, create official Transaction record, deduct physical stock and release booked stock
             if ($newStatus === 'completed' && in_array($oldStatus, ['pending', 'confirmed', 'packed', 'delivered'])) {
-                $invoiceNumber = 'INV-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
-                $isTempo = $order->payment_type === 'tempo';
-                
-                $transaction = \App\Models\Transaction::create([
-                    'invoice_number' => $invoiceNumber,
-                    'cashier_id' => Auth::id(),
-                    'customer_id' => $order->customer_id,
-                    'total_gross' => $order->total_amount,
-                    'discount' => 0,
-                    'total_net' => $order->total_amount,
-                    'paid_amount' => $isTempo ? 0 : $order->total_amount,
-                    'change_amount' => 0,
-                    'payment_method' => $order->payment_type,
-                    'payment_status' => $isTempo ? 'tempo' : 'lunas',
-                    'due_date' => $isTempo ? ($order->delivery_date ?? now()->addDays(14)->toDateString()) : null,
-                    'notes' => "Faktur Penjualan dari Pesanan Sales {$order->so_number}",
-                ]);
-
-                foreach ($order->items as $item) {
-                    // Only process fulfilled items for official transaction and physical deduction
-                    if ($item->status === 'out_of_stock') {
-                        continue;
-                    }
-
-                    $baseQty = $item->qty * $item->unit->conversion_ratio;
-                    $product = Product::findOrFail($item->product_id);
-                    
-                    \App\Models\TransactionItem::create([
-                        'transaction_id' => $transaction->id,
-                        'product_id' => $product->id,
-                        'product_unit_id' => $item->product_unit_id,
-                        'qty' => $item->qty,
-                        'conversion_ratio' => $item->unit->conversion_ratio,
-                        'unit_price' => $item->unit_price,
-                        'subtotal' => $item->subtotal,
-                        'cost_price' => $item->unit->cost_price ?? 0,
-                    ]);
-
-                    if (in_array($oldStatus, ['confirmed', 'packed', 'delivered'])) {
-                        $product->decrement('stock_booked', min($product->stock_booked, $baseQty));
-                    }
-                    $product->decrement('stock_physical', min($product->stock_physical, $baseQty));
-                }
-
-                // If tempo payment, create Debt record and update customer balance
-                if ($isTempo && !empty($order->customer_id)) {
-                    \App\Models\Debt::create([
-                        'customer_id' => $order->customer_id,
-                        'transaction_id' => $transaction->id,
-                        'total_debt' => $order->total_amount,
-                        'remaining_debt' => $order->total_amount,
-                        'due_date' => $order->delivery_date ?? now()->addDays(14)->toDateString(),
-                        'status' => 'unpaid',
-                    ]);
-
-                    $customer = Customer::find($order->customer_id);
-                    if ($customer) {
-                        $customer->increment('current_debt', $order->total_amount);
-                    }
-                } else if (!$isTempo && $order->total_amount > 0) {
-                    // Record in Cashbox
-                    $defaultCashbox = \App\Models\Cashbox::where('is_default', true)->first() ?? \App\Models\Cashbox::first();
-                    if ($defaultCashbox) {
-                        $defaultCashbox->increment('balance', $order->total_amount);
-                        \App\Models\CashTransaction::create([
-                            'cashbox_id' => $defaultCashbox->id,
-                            'user_id' => Auth::id(),
-                            'type' => 'in',
-                            'category' => 'Penjualan Sales Lapangan',
-                            'amount' => $order->total_amount,
-                            'transaction_date' => now()->toDateString(),
-                            'reference_type' => 'transaction',
-                            'reference_id' => $transaction->id,
-                            'description' => "Penjualan Faktur {$invoiceNumber} dari {$order->so_number} (" . strtoupper($order->payment_type) . ")",
-                        ]);
-                    }
-                }
+                $paidAmount = $order->payment_type === 'tempo' ? 0 : (float) $order->total_amount;
+                $this->completeSalesOrder($order, $oldStatus, $order->payment_type, $paidAmount);
             }
 
             $order->update(['status' => $newStatus]);
             return back()->with('success', "Pesanan {$order->so_number} berhasil diselesaikan dan Faktur resmi telah diterbitkan.");
         });
+    }
+
+    /**
+     * Halaman Pengiriman untuk Driver (dan Admin/Sales)
+     */
+    public function driverDeliveries()
+    {
+        $user = Auth::user();
+        $activeQuery = SalesOrder::with(['customer', 'sales', 'driver', 'items.product', 'items.unit'])
+            ->whereIn('status', ['confirmed', 'packed', 'delivered'])
+            ->orderBy('delivery_date', 'asc')
+            ->orderBy('created_at', 'desc');
+
+        $completedQuery = SalesOrder::with(['customer', 'sales', 'driver', 'deliveredByUser', 'items.product', 'items.unit'])
+            ->where('status', 'completed')
+            ->orderByDesc('delivered_at')
+            ->orderByDesc('updated_at');
+
+        if ($user->role === 'driver') {
+            $activeQuery->where(function ($q) use ($user) {
+                $q->where('driver_id', $user->id)->orWhereNull('driver_id');
+            });
+            $completedQuery->where(function ($q) use ($user) {
+                $q->where('driver_id', $user->id)->orWhere('delivered_by', $user->id);
+            });
+        } elseif ($user->role === 'sales') {
+            $activeQuery->where('sales_id', $user->id);
+            $completedQuery->where(function ($q) use ($user) {
+                $q->where('sales_id', $user->id)->orWhere('delivered_by', $user->id);
+            });
+        }
+
+        return Inertia::render('Driver/Deliveries', [
+            'activeDeliveries' => $activeQuery->get(),
+            'completedDeliveries' => $completedQuery->limit(30)->get(),
+            'user' => $user,
+        ]);
+    }
+
+    /**
+     * Tugaskan Driver ke Sales Order (oleh Gudang / Kasir / Admin)
+     */
+    public function assignDriver(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'driver_id' => 'nullable|exists:users,id',
+            'mark_in_delivery' => 'nullable|boolean',
+        ]);
+
+        $order = SalesOrder::findOrFail($id);
+        if (in_array($order->status, ['completed', 'cancelled'])) {
+            return back()->with('error', 'Tidak dapat mengubah driver pada pesanan yang sudah selesai/dibatalkan.');
+        }
+
+        $updates = ['driver_id' => $validated['driver_id'] ?? null];
+        if ($request->boolean('mark_in_delivery') && in_array($order->status, ['confirmed', 'packed'])) {
+            $updates['status'] = 'delivered';
+        }
+        $order->update($updates);
+
+        return back()->with('success', "Driver untuk pesanan {$order->so_number} berhasil diperbarui.");
+    }
+
+    /**
+     * Konfirmasi barang sudah diterima customer & pembayaran oleh Driver atau Sales
+     */
+    public function confirmDeliveryAndPayment(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'payment_type' => 'required|in:cash,transfer,tempo',
+            'paid_amount' => 'nullable|numeric|min:0',
+            'delivery_notes' => 'nullable|string|max:500',
+            'delivery_proof' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+        ]);
+
+        return DB::transaction(function () use ($id, $validated, $request) {
+            $user = Auth::user();
+            $order = SalesOrder::with(['items.unit', 'items.product'])->findOrFail($id);
+
+            if ($order->status === 'completed') {
+                return back()->with('error', "Pesanan {$order->so_number} sudah dikonfirmasi selesai sebelumnya.");
+            }
+            if ($order->status === 'cancelled') {
+                return back()->with('error', "Pesanan {$order->so_number} sudah dibatalkan.");
+            }
+
+            // Sales hanya boleh konfirmasi order miliknya (kecuali driver/admin/kasir)
+            if ($user->role === 'sales' && $order->sales_id !== $user->id) {
+                return back()->with('error', 'Anda tidak memiliki akses untuk mengonfirmasi pesanan sales lain.');
+            }
+
+            $oldStatus = $order->status;
+            $totalAmount = (float) $order->total_amount;
+            $paymentType = $validated['payment_type'];
+            $paidAmount = $paymentType === 'tempo'
+                ? min($totalAmount, (float) ($validated['paid_amount'] ?? 0))
+                : $totalAmount;
+
+            $proofPath = $order->delivery_proof_path;
+            if ($request->hasFile('delivery_proof')) {
+                $file = $request->file('delivery_proof');
+                $filename = 'proof_' . $order->id . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $dir = public_path('uploads/delivery_proofs');
+                if (!file_exists($dir)) {
+                    mkdir($dir, 0755, true);
+                }
+                $file->move($dir, $filename);
+                $proofPath = '/uploads/delivery_proofs/' . $filename;
+            }
+
+            $order->payment_type = $paymentType;
+            $order->paid_amount = $paidAmount;
+            $order->delivered_at = now();
+            $order->delivered_by = $user->id;
+            $order->payment_confirmed_at = now();
+            $order->payment_confirmed_by = $user->id;
+            $order->delivery_notes = $validated['delivery_notes'] ?? null;
+            $order->delivery_proof_path = $proofPath;
+            if ($user->role === 'driver' && empty($order->driver_id)) {
+                $order->driver_id = $user->id;
+            }
+            $order->status = 'completed';
+            $order->save();
+
+            $this->completeSalesOrder($order, $oldStatus, $paymentType, $paidAmount, "Konfirmasi Terima & Bayar oleh {$user->name}");
+
+            return back()->with('success', "Pengiriman & pembayaran {$order->so_number} berhasil dikonfirmasi!");
+        });
+    }
+
+    /**
+     * Helper terpusat untuk menerbitkan Faktur resmi, potong stok fisik, catat kas & piutang
+     */
+    private function completeSalesOrder(SalesOrder $order, string $oldStatus, string $paymentType, float $paidAmount, ?string $extraNote = null): void
+    {
+        $invoiceNumber = 'INV-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5));
+        $totalAmount = (float) $order->total_amount;
+        $remainingDebt = max(0, $totalAmount - $paidAmount);
+        $isTempo = $paymentType === 'tempo' || $remainingDebt > 0;
+
+        $transaction = \App\Models\Transaction::create([
+            'invoice_number' => $invoiceNumber,
+            'sales_order_id' => $order->id,
+            'cashier_id' => Auth::id(),
+            'customer_id' => $order->customer_id,
+            'total_gross' => $totalAmount,
+            'discount' => 0,
+            'total_net' => $totalAmount,
+            'paid_amount' => $paidAmount,
+            'change_amount' => 0,
+            'payment_method' => $paymentType,
+            'payment_status' => $remainingDebt <= 0 ? 'lunas' : ($paidAmount > 0 ? 'dp' : 'tempo'),
+            'due_date' => $isTempo ? ($order->delivery_date ?? now()->addDays(14)->toDateString()) : null,
+            'notes' => trim("Faktur Penjualan dari Pesanan Sales {$order->so_number}" . ($extraNote ? " ({$extraNote})" : '')),
+        ]);
+
+        foreach ($order->items as $item) {
+            if ($item->status === 'out_of_stock') {
+                continue;
+            }
+
+            $baseQty = $item->qty * $item->unit->conversion_ratio;
+            $product = Product::findOrFail($item->product_id);
+
+            \App\Models\TransactionItem::create([
+                'transaction_id' => $transaction->id,
+                'product_id' => $product->id,
+                'product_unit_id' => $item->product_unit_id,
+                'qty' => $item->qty,
+                'conversion_ratio' => $item->unit->conversion_ratio,
+                'unit_price' => $item->unit_price,
+                'subtotal' => $item->subtotal,
+                'cost_price' => $item->unit->cost_price ?? 0,
+            ]);
+
+            if (in_array($oldStatus, ['confirmed', 'packed', 'delivered'])) {
+                $product->decrement('stock_booked', min($product->stock_booked, $baseQty));
+            }
+            $product->decrement('stock_physical', min($product->stock_physical, $baseQty));
+        }
+
+        if ($remainingDebt > 0 && !empty($order->customer_id)) {
+            \App\Models\Debt::create([
+                'customer_id' => $order->customer_id,
+                'transaction_id' => $transaction->id,
+                'total_debt' => $remainingDebt,
+                'remaining_debt' => $remainingDebt,
+                'due_date' => $order->delivery_date ?? now()->addDays(14)->toDateString(),
+                'status' => 'unpaid',
+            ]);
+
+            $customer = Customer::find($order->customer_id);
+            if ($customer) {
+                $customer->increment('current_debt', $remainingDebt);
+            }
+        }
+
+        if ($paidAmount > 0) {
+            $defaultCashbox = \App\Models\Cashbox::where('is_default', true)->first() ?? \App\Models\Cashbox::first();
+            if ($defaultCashbox) {
+                $defaultCashbox->increment('balance', $paidAmount);
+                \App\Models\CashTransaction::create([
+                    'cashbox_id' => $defaultCashbox->id,
+                    'user_id' => Auth::id(),
+                    'type' => 'in',
+                    'category' => 'Penjualan Sales Lapangan',
+                    'amount' => $paidAmount,
+                    'transaction_date' => now()->toDateString(),
+                    'reference_type' => 'transaction',
+                    'reference_id' => $transaction->id,
+                    'description' => "Penjualan Faktur {$invoiceNumber} dari {$order->so_number} (" . strtoupper($paymentType) . ")",
+                ]);
+            }
+        }
     }
 }

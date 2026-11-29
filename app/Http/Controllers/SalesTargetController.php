@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Models\SalesTarget;
+use App\Models\SalesTargetItem;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class SalesTargetController extends Controller
@@ -20,6 +23,9 @@ class SalesTargetController extends Controller
 
         $targets = SalesTarget::buildProgressForPeriod($month);
         $salesUsers = User::where('role', 'sales')->orderBy('name')->get(['id', 'name', 'phone', 'is_active']);
+        $products = Product::with('units:id,product_id,unit_name,is_base_unit')
+            ->orderBy('name')
+            ->get(['id', 'name', 'sku']);
 
         $totalTargetRevenue = array_sum(array_column($targets, 'target_revenue'));
         $totalActualRevenue = array_sum(array_column($targets, 'actual_revenue'));
@@ -32,6 +38,7 @@ class SalesTargetController extends Controller
             'month' => $month,
             'targets' => $targets,
             'salesUsers' => $salesUsers,
+            'products' => $products,
             'summary' => [
                 'total_target_revenue' => $totalTargetRevenue,
                 'total_actual_revenue' => $totalActualRevenue,
@@ -52,25 +59,50 @@ class SalesTargetController extends Controller
         $validated = $request->validate([
             'sales_id' => 'required|exists:users,id',
             'period_month' => ['required', 'regex:/^\d{4}-\d{2}$/'],
-            'target_revenue' => 'required|numeric|min:0',
-            'target_qty' => 'required|numeric|min:0',
+            'target_revenue' => 'nullable|numeric|min:0',
+            'target_qty' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string|max:255',
+            'items' => 'nullable|array',
+            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.product_unit_id' => 'nullable|exists:product_units,id',
+            'items.*.target_qty' => 'required|numeric|min:1',
+            'items.*.incentive_per_unit' => 'nullable|numeric|min:0',
         ]);
 
-        SalesTarget::updateOrCreate(
-            [
-                'sales_id' => $validated['sales_id'],
-                'period_month' => $validated['period_month'],
-            ],
-            [
-                'target_revenue' => $validated['target_revenue'],
-                'target_qty' => $validated['target_qty'],
-                'notes' => $validated['notes'] ?? null,
-                'created_by' => Auth::id(),
-            ]
-        );
+        DB::transaction(function () use ($validated) {
+            $items = $validated['items'] ?? [];
+            $sumItemQty = array_sum(array_column($items, 'target_qty'));
+            $targetQty = (float) ($validated['target_qty'] ?? 0);
+            if ($targetQty <= 0 && $sumItemQty > 0) {
+                $targetQty = $sumItemQty;
+            }
 
-        return redirect()->back()->with('success', 'Target sales berhasil disimpan.');
+            $target = SalesTarget::updateOrCreate(
+                [
+                    'sales_id' => $validated['sales_id'],
+                    'period_month' => $validated['period_month'],
+                ],
+                [
+                    'target_revenue' => (float) ($validated['target_revenue'] ?? 0),
+                    'target_qty' => $targetQty,
+                    'notes' => $validated['notes'] ?? null,
+                    'created_by' => Auth::id(),
+                ]
+            );
+
+            $target->items()->delete();
+            foreach ($items as $item) {
+                SalesTargetItem::create([
+                    'sales_target_id' => $target->id,
+                    'product_id' => $item['product_id'],
+                    'product_unit_id' => !empty($item['product_unit_id']) ? $item['product_unit_id'] : null,
+                    'target_qty' => $item['target_qty'],
+                    'incentive_per_unit' => (float) ($item['incentive_per_unit'] ?? 0),
+                ]);
+            }
+        });
+
+        return redirect()->back()->with('success', 'Target sales per item berhasil disimpan.');
     }
 
     public function copyPrevious(Request $request)
@@ -82,29 +114,41 @@ class SalesTargetController extends Controller
         $targetMonth = $validated['month'];
         $prevMonth = Carbon::createFromFormat('Y-m', $targetMonth)->subMonth()->format('Y-m');
 
-        $prevTargets = SalesTarget::where('period_month', $prevMonth)->get();
+        $prevTargets = SalesTarget::with('items')->where('period_month', $prevMonth)->get();
         if ($prevTargets->isEmpty()) {
             return redirect()->back()->with('error', "Tidak ada data target pada bulan sebelumnya ({$prevMonth}).");
         }
 
         $copied = 0;
-        foreach ($prevTargets as $prev) {
-            $exists = SalesTarget::where('sales_id', $prev->sales_id)
-                ->where('period_month', $targetMonth)
-                ->exists();
+        DB::transaction(function () use ($prevTargets, $targetMonth, &$copied) {
+            foreach ($prevTargets as $prev) {
+                $exists = SalesTarget::where('sales_id', $prev->sales_id)
+                    ->where('period_month', $targetMonth)
+                    ->exists();
 
-            if (!$exists) {
-                SalesTarget::create([
-                    'sales_id' => $prev->sales_id,
-                    'period_month' => $targetMonth,
-                    'target_revenue' => $prev->target_revenue,
-                    'target_qty' => $prev->target_qty,
-                    'notes' => $prev->notes,
-                    'created_by' => Auth::id(),
-                ]);
-                $copied++;
+                if (!$exists) {
+                    $newTarget = SalesTarget::create([
+                        'sales_id' => $prev->sales_id,
+                        'period_month' => $targetMonth,
+                        'target_revenue' => $prev->target_revenue,
+                        'target_qty' => $prev->target_qty,
+                        'notes' => $prev->notes,
+                        'created_by' => Auth::id(),
+                    ]);
+
+                    foreach ($prev->items as $item) {
+                        SalesTargetItem::create([
+                            'sales_target_id' => $newTarget->id,
+                            'product_id' => $item->product_id,
+                            'product_unit_id' => $item->product_unit_id,
+                            'target_qty' => $item->target_qty,
+                            'incentive_per_unit' => $item->incentive_per_unit,
+                        ]);
+                    }
+                    $copied++;
+                }
             }
-        }
+        });
 
         if ($copied === 0) {
             return redirect()->back()->with('success', 'Semua sales sudah memiliki target untuk bulan ini.');
@@ -121,4 +165,3 @@ class SalesTargetController extends Controller
         return redirect()->back()->with('success', 'Target sales berhasil dihapus.');
     }
 }
-

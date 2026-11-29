@@ -18,7 +18,7 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::with(['category', 'brand', 'units'])->orderBy('name')->get();
+        $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->orderBy('name')->get();
         $categories = Category::withCount('products')->orderBy('name')->get();
         $brands = Brand::withCount('products')->orderBy('name')->get();
         $units = Unit::withCount('productUnits')->orderBy('name')->get();
@@ -68,6 +68,8 @@ class ProductController extends Controller
             'units.*.price_technician' => 'nullable|numeric|min:0',
             'units.*.price_contractor' => 'nullable|numeric|min:0',
             'units.*.price_wholesale' => 'nullable|numeric|min:0',
+            'units.*.prices_by_tier' => 'nullable|array',
+            'units.*.prices_by_tier.*' => 'nullable|numeric|min:0',
             'units.*.is_base_unit' => 'required|boolean',
         ]);
 
@@ -107,17 +109,30 @@ class ProductController extends Controller
             ]);
 
             foreach ($validated['units'] as $unit) {
-                ProductUnit::create([
+                $pricesByTier = $unit['prices_by_tier'] ?? [];
+                $createdUnit = ProductUnit::create([
                     'product_id' => $product->id,
                     'unit_name' => $unit['unit_name'],
                     'conversion_ratio' => $unit['conversion_ratio'],
                     'cost_price' => $unit['cost_price'] ?? 0,
-                    'price_retail' => $unit['price_retail'] ?? 0,
-                    'price_technician' => $unit['price_technician'] ?? 0,
-                    'price_contractor' => $unit['price_contractor'] ?? 0,
-                    'price_wholesale' => $unit['price_wholesale'] ?? 0,
+                    'price_retail' => $pricesByTier['ecer'] ?? $unit['price_retail'] ?? 0,
+                    'price_technician' => $pricesByTier['reseller_1'] ?? $unit['price_technician'] ?? 0,
+                    'price_contractor' => $pricesByTier['strata'] ?? $unit['price_contractor'] ?? 0,
+                    'price_wholesale' => $pricesByTier['reseller_2'] ?? $unit['price_wholesale'] ?? 0,
                     'is_base_unit' => $unit['is_base_unit'],
                 ]);
+                if (!empty($pricesByTier)) {
+                    $createdUnit->syncTierPrices($pricesByTier);
+                } else {
+                    $createdUnit->syncTierPrices([
+                        'ecer' => $createdUnit->price_retail,
+                        'retail' => $createdUnit->price_retail,
+                        'strata' => $createdUnit->price_contractor,
+                        'reseller_1' => $createdUnit->price_technician,
+                        'reseller_2' => $createdUnit->price_wholesale,
+                        'reseller_3' => $createdUnit->price_wholesale,
+                    ]);
+                }
             }
 
             return back()->with('success', "Produk baru '{$product->name}' (SKU: {$product->sku}, Barcode: {$product->barcode}) berhasil ditambahkan.");
@@ -159,10 +174,12 @@ class ProductController extends Controller
             'units.*.unit_name' => 'required|string',
             'units.*.conversion_ratio' => 'required|numeric|min:0.01',
             'units.*.cost_price' => 'required|numeric|min:0',
-            'units.*.price_retail' => 'required|numeric|min:0',
-            'units.*.price_technician' => 'required|numeric|min:0',
-            'units.*.price_contractor' => 'required|numeric|min:0',
-            'units.*.price_wholesale' => 'required|numeric|min:0',
+            'units.*.price_retail' => 'nullable|numeric|min:0',
+            'units.*.price_technician' => 'nullable|numeric|min:0',
+            'units.*.price_contractor' => 'nullable|numeric|min:0',
+            'units.*.price_wholesale' => 'nullable|numeric|min:0',
+            'units.*.prices_by_tier' => 'nullable|array',
+            'units.*.prices_by_tier.*' => 'nullable|numeric|min:0',
             'units.*.is_base_unit' => 'required|boolean',
         ]);
 
@@ -179,19 +196,25 @@ class ProductController extends Controller
 
             $submittedUnitIds = [];
             foreach ($validated['units'] as $unitData) {
+                $pricesByTier = $unitData['prices_by_tier'] ?? [];
+                $payload = [
+                    'unit_name' => $unitData['unit_name'],
+                    'conversion_ratio' => $unitData['conversion_ratio'],
+                    'cost_price' => $unitData['cost_price'],
+                    'price_retail' => $pricesByTier['ecer'] ?? $unitData['price_retail'] ?? 0,
+                    'price_technician' => $pricesByTier['reseller_1'] ?? $unitData['price_technician'] ?? 0,
+                    'price_contractor' => $pricesByTier['strata'] ?? $unitData['price_contractor'] ?? 0,
+                    'price_wholesale' => $pricesByTier['reseller_2'] ?? $unitData['price_wholesale'] ?? 0,
+                    'is_base_unit' => $unitData['is_base_unit'],
+                ];
+
                 if (!empty($unitData['id'])) {
                     $unit = ProductUnit::where('product_id', $product->id)->find($unitData['id']);
                     if ($unit) {
-                        $unit->update([
-                            'unit_name' => $unitData['unit_name'],
-                            'conversion_ratio' => $unitData['conversion_ratio'],
-                            'cost_price' => $unitData['cost_price'],
-                            'price_retail' => $unitData['price_retail'],
-                            'price_technician' => $unitData['price_technician'],
-                            'price_contractor' => $unitData['price_contractor'],
-                            'price_wholesale' => $unitData['price_wholesale'],
-                            'is_base_unit' => $unitData['is_base_unit'],
-                        ]);
+                        $unit->update($payload);
+                        if (!empty($pricesByTier)) {
+                            $unit->syncTierPrices($pricesByTier);
+                        }
                         $submittedUnitIds[] = $unit->id;
                         continue;
                     }
@@ -199,15 +222,11 @@ class ProductController extends Controller
 
                 $newUnit = ProductUnit::create([
                     'product_id' => $product->id,
-                    'unit_name' => $unitData['unit_name'],
-                    'conversion_ratio' => $unitData['conversion_ratio'],
-                    'cost_price' => $unitData['cost_price'],
-                    'price_retail' => $unitData['price_retail'],
-                    'price_technician' => $unitData['price_technician'],
-                    'price_contractor' => $unitData['price_contractor'],
-                    'price_wholesale' => $unitData['price_wholesale'],
-                    'is_base_unit' => $unitData['is_base_unit'],
+                    ...$payload,
                 ]);
+                if (!empty($pricesByTier)) {
+                    $newUnit->syncTierPrices($pricesByTier);
+                }
                 $submittedUnitIds[] = $newUnit->id;
             }
 
@@ -420,7 +439,7 @@ class ProductController extends Controller
 
     public function exportExcel(Request $request)
     {
-        $products = Product::with(['category', 'brand', 'units'])->orderBy('name')->get();
+        $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->orderBy('name')->get();
         $fileName = 'Daftar_Harga_Produk_Podo_Moro_' . date('Ymd_His') . '.xls';
 
         $user = Auth::user();

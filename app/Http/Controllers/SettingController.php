@@ -88,12 +88,13 @@ class SettingController extends Controller
             'permissions.kasir' => 'nullable|array',
             'permissions.gudang' => 'nullable|array',
             'permissions.sales' => 'nullable|array',
+            'permissions.driver' => 'nullable|array',
         ]);
 
         $validMenuKeys = array_column(RoleMenuRegistry::menus(), 'key');
         $clean = ['admin' => $validMenuKeys];
 
-        foreach (['kasir', 'gudang', 'sales'] as $role) {
+        foreach (['kasir', 'gudang', 'sales', 'driver'] as $role) {
             $items = $validated['permissions'][$role] ?? [];
             $clean[$role] = array_values(array_intersect($validMenuKeys, is_array($items) ? $items : []));
         }

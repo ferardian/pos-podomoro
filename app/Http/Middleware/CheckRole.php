@@ -53,6 +53,7 @@ class CheckRole
 
         $preferredOrder = match ($role) {
             'sales' => ['mobile-sales', 'sales-orders', 'dashboard'],
+            'driver' => ['driver-deliveries', 'sales-orders', 'dashboard'],
             'gudang' => ['warehouse-inventory', 'sales-orders', 'goods-receipts', 'dashboard'],
             'kasir' => ['pos', 'dashboard', 'sales-orders'],
             default => ['dashboard'],

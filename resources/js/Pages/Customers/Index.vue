@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useForm, router, Head, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
+import { PRICE_TIERS, getTierLabel, getTierBadgeClass, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     Users, Plus, Phone, MapPin, CreditCard, DollarSign, 
     Clock, CheckCircle, X, AlertCircle, Sparkles, UserPlus,
@@ -71,7 +72,7 @@ const addCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
-    tier: 'kontraktor',
+    tier: 'ecer',
     credit_limit: 10000000,
 });
 
@@ -80,7 +81,7 @@ const editCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
-    tier: 'kontraktor',
+    tier: 'ecer',
     credit_limit: 0,
 });
 
@@ -101,26 +102,6 @@ const formatRupiah = (val) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val || 0);
 };
 
-const getTierLabel = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'Retail';
-        case 'tukang': return 'Bronze';
-        case 'kontraktor': return 'Gold';
-        case 'grosir': return 'Diamond';
-        default: return tier;
-    }
-};
-
-const getTierBadgeClass = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'bg-slate-100 text-slate-700 border-slate-300';
-        case 'tukang': return 'bg-sky-800 text-white border-sky-900 shadow-2xs font-black';
-        case 'kontraktor': return 'bg-sky-300 text-sky-950 border-sky-500 shadow-2xs font-black';
-        case 'grosir': return 'bg-sky-600 text-white border-sky-700 shadow-2xs font-black';
-        default: return 'bg-slate-100 text-slate-700 border-slate-300';
-    }
-};
-
 // Filtered Customers
 const filteredCustomers = computed(() => {
     const q = searchQuery.value.toLowerCase().trim();
@@ -130,7 +111,7 @@ const filteredCustomers = computed(() => {
             (c.phone && c.phone.toLowerCase().includes(q)) || 
             (c.address && c.address.toLowerCase().includes(q));
 
-        const matchesTier = selectedTierFilter.value === 'all' || c.tier === selectedTierFilter.value;
+        const matchesTier = selectedTierFilter.value === 'all' || normalizeTierCode(c.tier) === selectedTierFilter.value;
 
         const matchesDebt = selectedDebtFilter.value === 'all' || 
             (selectedDebtFilter.value === 'has_debt' && Number(c.current_debt) > 0) || 
@@ -157,7 +138,7 @@ const openEditCustomer = (customer) => {
     editCustomerForm.name = customer.name;
     editCustomerForm.phone = customer.phone || '';
     editCustomerForm.address = customer.address || '';
-    editCustomerForm.tier = customer.tier || 'eceran';
+    editCustomerForm.tier = normalizeTierCode(customer.tier);
     editCustomerForm.credit_limit = Number(customer.credit_limit || 0);
     isEditModalOpen.value = true;
 };
@@ -375,10 +356,7 @@ const handleConfirmAction = () => {
                         class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-sky-500"
                     >
                         <option value="all">Semua Kategori (Tier)</option>
-                        <option value="eceran">1. Retail</option>
-                        <option value="tukang">2. Bronze</option>
-                        <option value="kontraktor">3. Gold</option>
-                        <option value="grosir">4. Diamond</option>
+                        <option v-for="(t, i) in PRICE_TIERS" :key="t.id" :value="t.id">{{ i + 1 }}. {{ t.label }}</option>
                     </select>
 
                     <!-- Debt Status Filter -->
@@ -542,10 +520,7 @@ const handleConfirmAction = () => {
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Klasifikasi Harga (Tier Pelanggan)</label>
                         <select v-model="addCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
-                            <option value="eceran">1. Retail</option>
-                            <option value="tukang">2. Bronze</option>
-                            <option value="kontraktor">3. Gold</option>
-                            <option value="grosir">4. Diamond</option>
+                            <option v-for="(t, i) in PRICE_TIERS" :key="t.id" :value="t.id">{{ i + 1 }}. {{ t.label }}</option>
                         </select>
                         <p v-if="addCustomerForm.errors.tier" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.tier }}</p>
                     </div>
@@ -594,10 +569,7 @@ const handleConfirmAction = () => {
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Klasifikasi Harga (Tier Pelanggan)</label>
                         <select v-model="editCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
-                            <option value="eceran">1. Retail</option>
-                            <option value="tukang">2. Bronze</option>
-                            <option value="kontraktor">3. Gold</option>
-                            <option value="grosir">4. Diamond</option>
+                            <option v-for="(t, i) in PRICE_TIERS" :key="t.id" :value="t.id">{{ i + 1 }}. {{ t.label }}</option>
                         </select>
                         <p v-if="editCustomerForm.errors.tier" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.tier }}</p>
                     </div>

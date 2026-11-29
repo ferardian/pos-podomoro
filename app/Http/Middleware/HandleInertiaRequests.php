@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\PriceTier;
 use App\Models\SalesOrder;
 use App\Models\Setting;
 use App\Support\RoleMenuRegistry;
@@ -46,6 +47,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'user' => $request->user(),
             'settings' => fn () => Setting::getSettings(),
+            'priceTiers' => fn () => PriceTier::where('is_active', true)->orderBy('sort_order')->get(['id', 'code', 'name', 'description']),
             'allowedMenus' => fn () => $request->user() ? RoleMenuRegistry::getAllowedMenusForRole($request->user()->role) : [],
             'pendingOrdersCount' => fn () => Auth::check() ? SalesOrder::where('status', 'pending')->count() : 0,
             'flash' => [

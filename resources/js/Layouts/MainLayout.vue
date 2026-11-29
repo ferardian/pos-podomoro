@@ -6,7 +6,7 @@ import {
     Smartphone, LogOut, CheckCircle, AlertTriangle, Shield,
     Truck, RotateCcw, Settings, Menu, X, ArrowLeftRight,
     LayoutDashboard, Wallet, UserCog,
-    PanelLeftClose, PanelLeftOpen, Boxes, Target
+    PanelLeftClose, PanelLeftOpen, Boxes, Target, Banknote
 } from 'lucide-vue-next';
 
 const page = usePage();
@@ -36,12 +36,14 @@ const allNavigation = [
     { key: 'goods-receipts', name: 'Penerimaan Barang', href: '/goods-receipts', icon: Truck, roles: ['admin', 'kasir', 'gudang'] },
     { key: 'stock-transfers', name: 'Mutasi & Transfer Stok', href: '/stock-transfers', icon: ArrowLeftRight, roles: ['admin', 'kasir', 'gudang'] },
     { key: 'sales-orders', name: 'Pesanan Sales (SO)', href: '/sales-orders', icon: ClipboardList, badge: page.props.pendingOrdersCount, roles: ['admin', 'kasir', 'gudang'] },
+    { key: 'driver-deliveries', name: 'Pengiriman Driver', href: '/driver/deliveries', icon: Truck, roles: ['admin', 'driver'] },
     { key: 'sales-targets', name: 'Target Sales', href: '/sales-targets', icon: Target, roles: ['admin'] },
     { key: 'returns', name: 'Manajemen Retur', href: '/returns', icon: RotateCcw, roles: ['admin', 'kasir', 'gudang'] },
     { key: 'products', name: 'Master Produk & Stok', href: '/products', icon: Package, roles: ['admin', 'kasir'] },
     { key: 'customers', name: 'Pelanggan & Piutang', href: '/customers', icon: Users, roles: ['admin', 'kasir'] },
     { key: 'cashboxes', name: 'Buku Kas & Cashbox', href: '/cashboxes', icon: Wallet, roles: ['admin', 'kasir'] },
     { key: 'reports', name: 'Laporan & Omset', href: '/reports', icon: BarChart3, roles: ['admin'] },
+    { key: 'payrolls', name: 'Penggajian Karyawan', href: '/payrolls', icon: Banknote, roles: ['admin'] },
     { key: 'users', name: 'Kelola Pengguna & Staff', href: '/users', icon: UserCog, roles: ['admin'] },
     { key: 'settings', name: 'Pengaturan Toko', href: '/settings', icon: Settings, roles: ['admin'] },
 ];

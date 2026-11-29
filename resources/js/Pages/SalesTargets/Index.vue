@@ -4,13 +4,17 @@ import { Head, router, useForm } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import {
     Target, Users, Wallet, Package, Trophy, Copy, Plus, Edit3, Trash2,
-    CheckCircle2, TrendingUp, AlertCircle, Calendar, X, Save
+    TrendingUp, Calendar, X, Save, Award
 } from 'lucide-vue-next';
 
 const props = defineProps({
     month: String,
     targets: Array,
     salesUsers: Array,
+    products: {
+        type: Array,
+        default: () => [],
+    },
     summary: Object,
     user: Object,
 });
@@ -24,6 +28,7 @@ const form = useForm({
     target_revenue: 0,
     target_qty: 0,
     notes: '',
+    items: [],
 });
 
 const formatRupiah = (val) => {
@@ -47,6 +52,25 @@ const monthLabel = computed(() => {
     return d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
 });
 
+const getProductUnits = (productId) => {
+    const prod = props.products.find(p => p.id === Number(productId));
+    return prod?.units || [];
+};
+
+const addItemRow = () => {
+    const firstProd = props.products[0];
+    form.items.push({
+        product_id: firstProd?.id || '',
+        product_unit_id: '',
+        target_qty: 100,
+        incentive_per_unit: 200,
+    });
+};
+
+const removeItemRow = (index) => {
+    form.items.splice(index, 1);
+};
+
 const changeMonth = () => {
     router.get('/sales-targets', { month: selectedMonth.value }, { preserveState: true, replace: true });
 };
@@ -58,6 +82,10 @@ const openCreateModal = () => {
     form.target_revenue = 0;
     form.target_qty = 0;
     form.notes = '';
+    form.items = [];
+    if (props.products.length > 0) {
+        addItemRow();
+    }
     isModalOpen.value = true;
 };
 
@@ -67,6 +95,12 @@ const openEditModal = (row) => {
     form.target_revenue = row.target_revenue || 0;
     form.target_qty = row.target_qty || 0;
     form.notes = row.notes || '';
+    form.items = (row.item_targets || []).map(it => ({
+        product_id: it.product_id,
+        product_unit_id: it.product_unit_id || '',
+        target_qty: it.target_qty,
+        incentive_per_unit: it.incentive_per_unit || 0,
+    }));
     isModalOpen.value = true;
 };
 
@@ -117,7 +151,7 @@ const getStatusBadge = (row) => {
                     <div>
                         <h1 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">Target & Performa Karyawan Sales</h1>
                         <p class="text-xs text-slate-500">
-                            Monitoring pencapaian omset (Rp) dan kuantitas (Galon/Dus) dari Sales Order berstatus <strong class="text-sky-700">Selesai (Completed)</strong>.
+                            Monitoring pencapaian <strong class="text-sky-700">kuantitas (Qty) spesifik per item produk</strong> dari SO berstatus <strong>Selesai</strong>.
                         </p>
                     </div>
                 </div>
@@ -154,39 +188,27 @@ const getStatusBadge = (row) => {
             </div>
 
             <!-- Summary KPI Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-500">Total Target Omset Tim</span>
+                        <span class="text-[11px] font-bold text-slate-500">Total Target Kuantitas</span>
                         <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                            <Wallet class="w-4 h-4" />
+                            <Target class="w-4 h-4" />
                         </div>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-black text-slate-900 truncate">{{ formatRupiah(summary.total_target_revenue) }}</h3>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900">{{ formatNumber(summary.total_target_qty) }} unit</h3>
                     <p class="text-[10px] text-slate-400">Periode {{ monthLabel }}</p>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-500">Realisasi Omset Tim</span>
-                        <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <TrendingUp class="w-4 h-4" />
-                        </div>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-black text-sky-700 truncate">{{ formatRupiah(summary.total_actual_revenue) }}</h3>
-                    <p class="text-[10px] font-bold text-slate-500">Capaian: <span class="text-sky-700">{{ summary.team_revenue_percent }}%</span></p>
-                </div>
-
-                <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-slate-500">Realisasi Kuantitas</span>
+                        <span class="text-[11px] font-bold text-slate-500">Realisasi Kuantitas Tim</span>
                         <div class="w-8 h-8 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
                             <Package class="w-4 h-4" />
                         </div>
                     </div>
-                    <h3 class="text-lg sm:text-xl font-black text-slate-900">
-                        {{ formatNumber(summary.total_actual_qty) }}
-                        <span class="text-xs font-bold text-slate-400">/ {{ formatNumber(summary.total_target_qty) }} unit</span>
+                    <h3 class="text-lg sm:text-xl font-black text-sky-700">
+                        {{ formatNumber(summary.total_actual_qty) }} unit
                     </h3>
                     <p class="text-[10px] font-bold text-slate-500">Capaian Qty: <span class="text-cyan-700">{{ summary.team_qty_percent }}%</span></p>
                 </div>
@@ -264,49 +286,65 @@ const getStatusBadge = (row) => {
                         </div>
                     </div>
 
-                    <!-- Progress 1: Target Omset (Rp) -->
-                    <div class="space-y-1.5 bg-slate-50/80 border border-slate-100 rounded-2xl p-3.5">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                                <Wallet class="w-3.5 h-3.5 text-sky-600" />
-                                <span>Target Omset</span>
+                    <!-- Rincian Target per Item Produk -->
+                    <div v-if="row.item_targets && row.item_targets.length > 0" class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">Target Spesifik per Item Produk</span>
+                            <span v-if="row.total_estimated_incentive > 0" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                                <Award class="w-3 h-3" />
+                                Estimasi Insentif: {{ formatRupiah(row.total_estimated_incentive) }}
                             </span>
-                            <span class="font-black text-sky-700">{{ row.revenue_percent }}%</span>
                         </div>
-                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div
-                                :style="{ width: `${Math.min(100, row.revenue_percent)}%` }"
-                                :class="row.revenue_percent >= 100 ? 'bg-emerald-500' : 'bg-gradient-to-r from-sky-500 to-blue-600'"
-                                class="h-full rounded-full transition-all duration-500"
-                            ></div>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
-                            <span>Tercapai: <strong class="text-slate-900">{{ formatRupiah(row.actual_revenue) }}</strong></span>
-                            <span v-if="row.target_revenue > 0">Target: <strong class="text-slate-700">{{ formatRupiah(row.target_revenue) }}</strong></span>
-                            <span v-else class="italic text-slate-400">Target belum diisi</span>
+
+                        <div
+                            v-for="it in row.item_targets"
+                            :key="it.id"
+                            class="bg-sky-50/40 border border-sky-100 rounded-2xl p-3 space-y-1.5"
+                        >
+                            <div class="flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <span class="font-black text-slate-900 truncate">{{ it.product_name }}</span>
+                                    <span class="text-[10px] font-bold text-sky-700 ml-1">({{ it.unit_name }})</span>
+                                </div>
+                                <span
+                                    :class="it.is_achieved ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-sky-700 bg-white border-sky-200'"
+                                    class="text-[10px] font-black px-2 py-0.5 rounded-full border shrink-0"
+                                >
+                                    {{ it.percent }}%
+                                </span>
+                            </div>
+
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                <div
+                                    :style="{ width: `${Math.min(100, it.percent)}%` }"
+                                    :class="it.is_achieved ? 'bg-emerald-500' : 'bg-gradient-to-r from-cyan-400 to-sky-600'"
+                                    class="h-full rounded-full transition-all duration-500"
+                                ></div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[10px] text-slate-500">
+                                <span>Terjual: <strong class="text-slate-900">{{ formatNumber(it.actual_qty) }}</strong> / {{ formatNumber(it.target_qty) }}</span>
+                                <span v-if="it.incentive_per_unit > 0">
+                                    Insentif: <strong class="text-slate-700">{{ formatRupiah(it.incentive_per_unit) }}/unit</strong>
+                                    <span v-if="it.is_achieved" class="text-emerald-700 font-black ml-1">(+{{ formatRupiah(it.estimated_incentive) }})</span>
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Progress 2: Target Kuantitas (Galon / Dus) -->
-                    <div class="space-y-1.5 bg-slate-50/80 border border-slate-100 rounded-2xl p-3.5">
+                    <!-- Fallback if no per-item targets set -->
+                    <div v-else class="space-y-1.5 bg-slate-50/80 border border-slate-100 rounded-2xl p-3.5">
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-bold text-slate-700 flex items-center gap-1.5">
                                 <Package class="w-3.5 h-3.5 text-cyan-600" />
-                                <span>Target Kuantitas (Galon / Dus)</span>
+                                <span>Realisasi Kuantitas Global</span>
                             </span>
                             <span class="font-black text-cyan-700">{{ row.qty_percent }}%</span>
                         </div>
-                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div
-                                :style="{ width: `${Math.min(100, row.qty_percent)}%` }"
-                                :class="row.qty_percent >= 100 ? 'bg-emerald-500' : 'bg-gradient-to-r from-cyan-400 to-sky-600'"
-                                class="h-full rounded-full transition-all duration-500"
-                            ></div>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+                        <div class="flex items-center justify-between text-[11px] text-slate-500">
                             <span>Terjual: <strong class="text-slate-900">{{ formatNumber(row.actual_qty) }} unit</strong></span>
                             <span v-if="row.target_qty > 0">Target: <strong class="text-slate-700">{{ formatNumber(row.target_qty) }} unit</strong></span>
-                            <span v-else class="italic text-slate-400">Target belum diisi</span>
+                            <span v-else class="italic text-slate-400">Belum ada target item</span>
                         </div>
                     </div>
 
@@ -317,16 +355,16 @@ const getStatusBadge = (row) => {
             </div>
         </div>
 
-        <!-- Modal Atur / Edit Target Sales -->
+        <!-- Modal Atur / Edit Target Sales per Item -->
         <div v-if="isModalOpen" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
-                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-sky-50/60">
+            <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-sky-50/60 shrink-0">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center">
                             <Target class="w-4 h-4" />
                         </div>
                         <div>
-                            <h3 class="text-sm font-black text-slate-900">Atur Target Sales</h3>
+                            <h3 class="text-sm font-black text-slate-900">Atur Target Sales per Item Produk</h3>
                             <p class="text-[10px] text-slate-500">Periode {{ monthLabel }}</p>
                         </div>
                     </div>
@@ -335,53 +373,27 @@ const getStatusBadge = (row) => {
                     </button>
                 </div>
 
-                <form @submit.prevent="submitTarget" class="p-6 space-y-4 text-xs">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1.5">Karyawan Sales</label>
-                        <select
-                            v-model="form.sales_id"
-                            required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-sky-500"
-                        >
-                            <option value="" disabled>-- Pilih Karyawan Sales --</option>
-                            <option v-for="s in salesUsers" :key="s.id" :value="s.id">
-                                {{ s.name }}
-                            </option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1.5">Periode Bulan</label>
-                        <input
-                            v-model="form.period_month"
-                            type="month"
-                            required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-sky-500"
-                        />
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
+                <form @submit.prevent="submitTarget" class="p-6 space-y-4 text-xs overflow-y-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1.5">Target Omset (Rp)</label>
-                            <input
-                                v-model.number="form.target_revenue"
-                                type="number"
-                                min="0"
-                                step="1000"
+                            <label class="block font-bold text-slate-700 mb-1.5">Karyawan Sales</label>
+                            <select
+                                v-model="form.sales_id"
                                 required
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500"
-                            />
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-sky-500"
+                            >
+                                <option value="" disabled>-- Pilih Karyawan Sales --</option>
+                                <option v-for="s in salesUsers" :key="s.id" :value="s.id">{{ s.name }}</option>
+                            </select>
                         </div>
 
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1.5">Target Qty (Galon/Dus)</label>
+                            <label class="block font-bold text-slate-700 mb-1.5">Periode Bulan</label>
                             <input
-                                v-model.number="form.target_qty"
-                                type="number"
-                                min="0"
-                                step="1"
+                                v-model="form.period_month"
+                                type="month"
                                 required
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:border-sky-500"
                             />
                         </div>
                     </div>
@@ -391,12 +403,96 @@ const getStatusBadge = (row) => {
                         <input
                             v-model="form.notes"
                             type="text"
-                            placeholder="Misal: Fokus area timur & pelanggan baru"
+                            placeholder="Misal: Fokus galon & kardus area timur"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
-                    <div class="pt-2 flex items-center justify-end gap-2">
+                    <!-- Per-Item Target Builder -->
+                    <div class="border-t border-slate-100 pt-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider">Target per Item Produk</h4>
+                                <p class="text-[10px] text-slate-400">Insentif per unit dihitung otomatis saat realisasi &ge; target qty.</p>
+                            </div>
+                            <button
+                                type="button"
+                                @click="addItemRow"
+                                class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                            >
+                                <Plus class="w-3.5 h-3.5" />
+                                <span>Tambah Item</span>
+                            </button>
+                        </div>
+
+                        <div v-if="form.items.length === 0" class="text-center py-6 bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-slate-400 text-xs">
+                            Belum ada item target. Klik <strong>+ Tambah Item</strong> untuk menetapkan target per barang (misal Galon Aqua, Aqua Kardus).
+                        </div>
+
+                        <div
+                            v-for="(item, idx) in form.items"
+                            :key="idx"
+                            class="bg-slate-50 border border-slate-200 rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end"
+                        >
+                            <div class="sm:col-span-4">
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">Produk</label>
+                                <select
+                                    v-model="item.product_id"
+                                    @change="item.product_unit_id = ''"
+                                    required
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900"
+                                >
+                                    <option v-for="p in products" :key="p.id" :value="p.id">{{ p.name }}</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-3">
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">Satuan</label>
+                                <select
+                                    v-model="item.product_unit_id"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-800"
+                                >
+                                    <option value="">Semua Satuan</option>
+                                    <option v-for="u in getProductUnits(item.product_id)" :key="u.id" :value="u.id">{{ u.unit_name }}</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">Target Qty</label>
+                                <input
+                                    v-model.number="item.target_qty"
+                                    type="number"
+                                    min="1"
+                                    required
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-black text-slate-900"
+                                />
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">Insentif / Unit (Rp)</label>
+                                <input
+                                    v-model.number="item.incentive_per_unit"
+                                    type="number"
+                                    min="0"
+                                    step="50"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-sky-700"
+                                />
+                            </div>
+
+                            <div class="sm:col-span-1 flex justify-end">
+                                <button
+                                    type="button"
+                                    @click="removeItemRow(idx)"
+                                    class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 cursor-pointer"
+                                    title="Hapus Baris"
+                                >
+                                    <Trash2 class="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
                         <button
                             type="button"
                             @click="isModalOpen = false"
@@ -418,4 +514,3 @@ const getStatusBadge = (row) => {
         </div>
     </MainLayout>
 </template>
-

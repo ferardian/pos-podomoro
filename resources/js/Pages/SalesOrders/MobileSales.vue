@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
 import { useForm, Link, router, Head } from '@inertiajs/vue3';
+import { PRICE_TIERS, getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     Zap, Search, ShoppingBag, Plus, Minus, Trash2, User, 
     Clock, CheckCircle, ArrowLeft, ArrowRight, Phone, MapPin, 
@@ -30,7 +31,7 @@ const newCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
-    tier: 'kontraktor',
+    tier: 'ecer',
     credit_limit: 0,
 });
 const toastMessage = ref('');
@@ -87,14 +88,15 @@ const orderForm = useForm({
     items: [],
 });
 
-const strataList = [
-    { key: 'eceran', label: 'Retail', short: 'Retail', icon: '🛒', activeClass: 'bg-slate-900 text-white shadow-xs font-black border-slate-900' },
-    { key: 'tukang', label: 'Bronze', short: 'Bronze', icon: '🥉', activeClass: 'bg-sky-700 text-white shadow-xs font-black border-sky-700' },
-    { key: 'kontraktor', label: 'Gold', short: 'Gold', icon: '🥇', activeClass: 'bg-sky-500 text-white shadow-xs font-black border-sky-500' },
-    { key: 'grosir', label: 'Diamond', short: 'Diamond', icon: '💎', activeClass: 'bg-sky-600 text-white shadow-xs font-black border-sky-600' },
-];
+const strataList = PRICE_TIERS.map(t => ({
+    key: t.id,
+    label: t.label,
+    short: t.shortLabel,
+    icon: '',
+    activeClass: `${t.activeClass} shadow-xs font-black`,
+}));
 
-const selectedStrata = ref(selectedCustomer.value?.tier || 'kontraktor');
+const selectedStrata = ref(normalizeTierCode(selectedCustomer.value?.tier));
 
 const setStrata = (tierKey) => {
     triggerHaptic();
@@ -106,33 +108,7 @@ const formatRupiah = (val) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val || 0);
 };
 
-const getUnitPrice = (unit, tier) => {
-    if (!unit) return 0;
-    if (tier === 'tukang') return Number(unit.price_technician || unit.price_retail || 0);
-    if (tier === 'kontraktor') return Number(unit.price_contractor || unit.price_retail || 0);
-    if (tier === 'grosir') return Number(unit.price_wholesale || unit.price_retail || 0);
-    return Number(unit.price_retail || 0);
-};
-
-const getTierLabel = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'Retail';
-        case 'tukang': return 'Bronze';
-        case 'kontraktor': return 'Gold';
-        case 'grosir': return 'Diamond';
-        default: return tier || 'Retail';
-    }
-};
-
-const getTierBadgeClass = (tier) => {
-    switch (tier) {
-        case 'eceran': return 'bg-slate-100 text-slate-800 border border-slate-200';
-        case 'tukang': return 'bg-sky-100 text-sky-900 border border-sky-300';
-        case 'kontraktor': return 'bg-sky-400/20 text-sky-950 border border-sky-400';
-        case 'grosir': return 'bg-sky-100 text-sky-900 border border-sky-300';
-        default: return 'bg-slate-100 text-slate-800';
-    }
-};
+const getUnitPrice = (unit, tier) => getUnitPriceByTier(unit, tier);
 
 const filteredProducts = computed(() => {
     return [...props.products]
@@ -898,6 +874,20 @@ const submitOrder = () => {
                             <span>{{ editingOrder?.id === ord.id ? 'Lanjut Edit' : 'Edit Order' }}</span>
                         </button>
                     </div>
+
+                    <!-- Action button for Confirmed/Packed/Delivered Order (Sales/Driver Delivery & Payment Confirmation) -->
+                    <div v-else-if="['confirmed', 'packed', 'delivered'].includes(ord.status)" class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[10px] text-slate-500">
+                            Driver: <strong class="text-sky-700">{{ ord.driver?.name || 'Belum ditugaskan' }}</strong>
+                        </span>
+                        <Link
+                            href="/driver/deliveries"
+                            class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition shadow-xs"
+                        >
+                            <CheckCircle class="w-3.5 h-3.5" />
+                            <span>Konfirmasi Terima & Bayar</span>
+                        </Link>
+                    </div>
                 </div>
             </div>
 
@@ -927,38 +917,13 @@ const submitOrder = () => {
                     <Target class="w-8 h-8 text-slate-300 mx-auto" />
                     <p class="text-xs font-bold text-slate-700">Target bulan ini belum diatur oleh Admin</p>
                     <p class="text-[11px] text-slate-400">
-                        Total penjualan selesai Anda bulan ini: <strong>{{ formatRupiah(myTarget?.actual_revenue || 0) }}</strong> ({{ myTarget?.actual_qty || 0 }} unit).
+                        Total penjualan selesai Anda bulan ini: <strong>{{ myTarget?.actual_qty || 0 }} unit</strong>.
                     </p>
                 </div>
 
                 <template v-else>
-                    <!-- Progress Omset -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                                <Wallet class="w-4 h-4 text-sky-600" />
-                                <span>Target Omset (Rp)</span>
-                            </span>
-                            <span class="text-xs font-black text-sky-700">{{ myTarget.revenue_percent }}%</span>
-                        </div>
-                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-                            <div
-                                :style="{ width: `${Math.min(100, myTarget.revenue_percent)}%` }"
-                                :class="myTarget.revenue_percent >= 100 ? 'bg-emerald-500' : 'bg-gradient-to-r from-sky-500 to-blue-600'"
-                                class="h-full rounded-full transition-all duration-500"
-                            ></div>
-                        </div>
-                        <div class="flex items-center justify-between text-[11px] text-slate-500">
-                            <span>Tercapai: <strong class="text-slate-900">{{ formatRupiah(myTarget.actual_revenue) }}</strong></span>
-                            <span>Target: <strong class="text-slate-700">{{ formatRupiah(myTarget.target_revenue) }}</strong></span>
-                        </div>
-                        <p v-if="myTarget.remaining_revenue > 0" class="text-[11px] font-bold text-sky-700 bg-sky-50 border border-sky-100 rounded-xl px-3 py-1.5">
-                            Kurang {{ formatRupiah(myTarget.remaining_revenue) }} lagi untuk mencapai target omset.
-                        </p>
-                    </div>
-
-                    <!-- Progress Kuantitas -->
-                    <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-xs">
+                    <!-- Progress Kuantitas Global (jika tanpa item spesifik) -->
+                    <div v-if="!myTarget.item_targets || myTarget.item_targets.length === 0" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-black text-slate-800 flex items-center gap-1.5">
                                 <Package class="w-4 h-4 text-cyan-600" />
@@ -977,9 +942,46 @@ const submitOrder = () => {
                             <span>Terjual: <strong class="text-slate-900">{{ myTarget.actual_qty }} unit</strong></span>
                             <span>Target: <strong class="text-slate-700">{{ myTarget.target_qty }} unit</strong></span>
                         </div>
-                        <p v-if="myTarget.remaining_qty > 0" class="text-[11px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-100 rounded-xl px-3 py-1.5">
-                            Kurang {{ myTarget.remaining_qty }} unit lagi untuk mencapai target kuantitas.
-                        </p>
+                    </div>
+
+                    <!-- Rincian Target Spesifik per Item Produk -->
+                    <div v-else class="space-y-2.5">
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-500">Target per Item Produk</span>
+                            <span v-if="myTarget.total_estimated_incentive > 0" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Estimasi Bonus: {{ formatRupiah(myTarget.total_estimated_incentive) }}
+                            </span>
+                        </div>
+                        <div
+                            v-for="it in myTarget.item_targets"
+                            :key="it.id"
+                            class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-xs"
+                        >
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="text-xs font-black text-slate-900 truncate">{{ it.product_name }}</p>
+                                    <p class="text-[10px] text-sky-700 font-bold">{{ it.unit_name }}</p>
+                                </div>
+                                <span
+                                    :class="it.is_achieved ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-sky-50 text-sky-700 border-sky-200'"
+                                    class="text-[10px] font-black px-2 py-0.5 rounded-full border shrink-0"
+                                >
+                                    {{ it.percent }}%
+                                </span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div
+                                    :style="{ width: `${Math.min(100, it.percent)}%` }"
+                                    :class="it.is_achieved ? 'bg-emerald-500' : 'bg-gradient-to-r from-cyan-400 to-sky-600'"
+                                    class="h-full rounded-full transition-all duration-500"
+                                ></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>Terjual: <strong class="text-slate-900">{{ it.actual_qty }}</strong> / {{ it.target_qty }}</span>
+                                <span v-if="it.remaining_qty > 0" class="text-sky-700 font-bold">Sisa {{ it.remaining_qty }}</span>
+                                <span v-else class="text-emerald-700 font-black">Tercapai!</span>
+                            </div>
+                        </div>
                     </div>
                 </template>
 
@@ -1237,19 +1239,14 @@ const submitOrder = () => {
                         </label>
                         <div class="grid grid-cols-2 gap-2">
                             <button 
-                                v-for="t in [
-                                    { id: 'eceran', label: '1. Retail' },
-                                    { id: 'tukang', label: '2. Bronze' },
-                                    { id: 'kontraktor', label: '3. Gold' },
-                                    { id: 'grosir', label: '4. Diamond' }
-                                ]" 
+                                v-for="(t, i) in PRICE_TIERS" 
                                 :key="t.id"
                                 type="button"
                                 @click="newCustomerForm.tier = t.id"
                                 :class="newCustomerForm.tier === t.id ? 'bg-slate-900 text-white font-black border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'"
                                 class="py-2 px-2.5 rounded-xl border text-[11px] text-center transition cursor-pointer"
                             >
-                                {{ t.label }}
+                                {{ i + 1 }}. {{ t.label }}
                             </button>
                         </div>
                     </div>

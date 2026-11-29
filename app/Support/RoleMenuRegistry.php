@@ -16,6 +16,7 @@ class RoleMenuRegistry
             ['key' => 'kasir', 'label' => 'Kasir', 'locked' => false],
             ['key' => 'gudang', 'label' => 'Gudang', 'locked' => false],
             ['key' => 'sales', 'label' => 'Sales', 'locked' => false],
+            ['key' => 'driver', 'label' => 'Driver', 'locked' => false],
         ];
     }
 
@@ -107,6 +108,13 @@ class RoleMenuRegistry
                 'default_roles' => ['admin'],
             ],
             [
+                'key' => 'payrolls',
+                'label' => 'Penggajian Karyawan',
+                'href' => '/payrolls',
+                'patterns' => ['payrolls*'],
+                'default_roles' => ['admin'],
+            ],
+            [
                 'key' => 'users',
                 'label' => 'Kelola Pengguna & Staff',
                 'href' => '/users',
@@ -127,6 +135,13 @@ class RoleMenuRegistry
                 'patterns' => ['mobile-sales*'],
                 'default_roles' => ['admin', 'sales'],
             ],
+            [
+                'key' => 'driver-deliveries',
+                'label' => 'Pengiriman Driver',
+                'href' => '/driver/deliveries',
+                'patterns' => ['driver*'],
+                'default_roles' => ['admin', 'driver'],
+            ],
         ];
     }
 
@@ -138,10 +153,11 @@ class RoleMenuRegistry
             'kasir' => [],
             'gudang' => [],
             'sales' => [],
+            'driver' => [],
         ];
 
         foreach (static::menus() as $menu) {
-            foreach (['kasir', 'gudang', 'sales'] as $role) {
+            foreach (['kasir', 'gudang', 'sales', 'driver'] as $role) {
                 if (in_array($role, $menu['default_roles'], true)) {
                     $result[$role][] = $menu['key'];
                 }
@@ -170,7 +186,7 @@ class RoleMenuRegistry
         $validKeys = array_column(static::menus(), 'key');
         $permissions = ['admin' => $validKeys];
 
-        foreach (['kasir', 'gudang', 'sales'] as $role) {
+        foreach (['kasir', 'gudang', 'sales', 'driver'] as $role) {
             $roleMenus = $decoded[$role] ?? $defaults[$role];
             $permissions[$role] = array_values(array_intersect($validKeys, is_array($roleMenus) ? $roleMenus : []));
         }

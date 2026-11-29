@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { Head, router, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
+import { getTierLabel } from '@/utils/priceTiers';
 import { 
     BarChart3, DollarSign, TrendingUp, Users, Clock, 
     ArrowUpRight, Package, UserCheck, CheckCircle2, 
@@ -53,16 +54,6 @@ const lastTransaction = ref(null);
 
 const formatRupiah = (val) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val || 0);
-};
-
-const getTierLabel = (tier) => {
-    const map = {
-        'eceran': 'Retail',
-        'tukang': 'Bronze',
-        'kontraktor': 'Gold',
-        'grosir': 'Diamond'
-    };
-    return map[tier] || tier || 'Retail';
 };
 
 const numberToWords = (num) => {

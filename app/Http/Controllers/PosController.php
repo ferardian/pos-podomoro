@@ -18,7 +18,7 @@ class PosController extends Controller
 {
     public function index()
     {
-        $products = Product::with(['category', 'brand', 'units'])->get();
+        $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->get();
         $customers = Customer::orderBy('name', 'asc')->get();
         $pendingOrdersCount = SalesOrder::where('status', 'pending')->count();
         $confirmedOrdersCount = SalesOrder::where('status', 'confirmed')->count();
