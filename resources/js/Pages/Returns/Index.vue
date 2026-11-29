@@ -37,12 +37,12 @@ const availableReturnTypes = computed(() => {
         ];
     } else if (role === 'kasir') {
         return [
-            { id: 'sales_pos', name: '1. Retur Kasir Toko', desc: 'Pembeli eceran bawa nota & refund dana', icon: ShoppingCart, activeClass: 'bg-amber-500 text-white' },
+            { id: 'sales_pos', name: '1. Retur Kasir Toko', desc: 'Pembeli eceran bawa nota & refund dana', icon: ShoppingCart, activeClass: 'bg-sky-500 text-white' },
             { id: 'sales_order', name: '2. Retur Sales Delivery (SO)', desc: 'Koreksi retur kiriman & potong tagihan bon', icon: Truck, activeClass: 'bg-purple-600 text-white' },
         ];
     } else {
         return [
-            { id: 'sales_pos', name: '1. Retur Kasir Toko', desc: 'Pembeli eceran bawa nota kembali', icon: ShoppingCart, activeClass: 'bg-amber-500 text-white' },
+            { id: 'sales_pos', name: '1. Retur Kasir Toko', desc: 'Pembeli eceran bawa nota kembali', icon: ShoppingCart, activeClass: 'bg-sky-500 text-white' },
             { id: 'sales_order', name: '2. Retur Sales Delivery (SO)', desc: 'Klaim galon bocor / retur barang agen', icon: Truck, activeClass: 'bg-purple-600 text-white' },
             { id: 'purchase_supplier', name: '3. Retur ke Supplier', desc: 'Klaim barang cacat ke pabrikan', icon: Building2, activeClass: 'bg-blue-600 text-white' },
         ];
@@ -700,7 +700,7 @@ const printDocument = () => {
                     @click="openAddModal"
                     class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition shadow-xs cursor-pointer justify-center shrink-0"
                 >
-                    <Plus class="w-4 h-4 text-amber-400" />
+                    <Plus class="w-4 h-4 text-sky-400" />
                     <span>Catat Retur Barang</span>
                 </button>
             </div>
@@ -713,11 +713,11 @@ const printDocument = () => {
                             {{ user?.role === 'gudang' ? 'Retur Sales Delivery (SO)' : 'Retur Penjualan (Toko & SO)' }}
                         </p>
                         <h3 class="text-xl font-black text-slate-900 mt-1">{{ totalSalesReturnsThisMonth }} Dokumen</h3>
-                        <p class="text-[10px] text-amber-700 font-bold mt-1 flex items-center gap-1">
+                        <p class="text-[10px] text-sky-700 font-bold mt-1 flex items-center gap-1">
                             <ShoppingCart class="w-3 h-3" /> Pelanggan & Kontraktor
                         </p>
                     </div>
-                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                         <ShoppingCart class="w-5 h-5" />
                     </div>
                 </div>
@@ -770,7 +770,7 @@ const printDocument = () => {
                             v-model="searchQuery"
                             type="text" 
                             placeholder="Cari no retur / nama..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                         />
                     </div>
                 </div>
@@ -806,7 +806,7 @@ const printDocument = () => {
                                 <td class="py-3.5 px-4 whitespace-nowrap">
                                     <span 
                                         v-if="ret.return_type === 'sales_pos'"
-                                        class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-amber-50 text-amber-800 border border-amber-200"
+                                        class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-sky-50 text-sky-800 border border-sky-200"
                                     >
                                         🛒 Retur Kasir Toko
                                     </span>
@@ -921,9 +921,9 @@ const printDocument = () => {
                     </div>
 
                     <!-- AUTO-POPULATE SOURCE DOCUMENT SELECTOR BANNER -->
-                    <div class="p-4 bg-amber-50/80 border border-amber-200/80 rounded-2xl space-y-2">
-                        <div class="flex items-center gap-2 text-amber-900 font-bold text-xs">
-                            <Sparkles class="w-4 h-4 text-amber-600 shrink-0" />
+                    <div class="p-4 bg-sky-50/80 border border-sky-200/80 rounded-2xl space-y-2">
+                        <div class="flex items-center gap-2 text-sky-900 font-bold text-xs">
+                            <Sparkles class="w-4 h-4 text-sky-600 shrink-0" />
                             <span>Tarik Otomatis dari Dokumen Asal (Penerimaan / Pesanan / Faktur):</span>
                         </div>
 
@@ -933,7 +933,7 @@ const printDocument = () => {
                             <select 
                                 v-model="selectedSourceDocumentId"
                                 @change="onSourceDocumentSelected($event.target.value)"
-                                class="sm:col-span-8 bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                                class="sm:col-span-8 bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
                             >
                                 <option value="">-- Pilih Dokumen Penerimaan Barang (Tarik Otomatis) --</option>
                                 <option v-for="gr in recentGoodsReceipts" :key="gr.id" :value="gr.id">
@@ -948,7 +948,7 @@ const printDocument = () => {
                             <select 
                                 v-model="selectedSourceDocumentId"
                                 @change="onSourceDocumentSelected($event.target.value)"
-                                class="sm:col-span-8 bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                                class="sm:col-span-8 bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
                             >
                                 <option value="">-- Pilih Dokumen Pesanan Sales Delivery (Tarik Otomatis) --</option>
                                 <option v-for="so in recentSalesOrders" :key="so.id" :value="so.id">
@@ -963,7 +963,7 @@ const printDocument = () => {
                             <select 
                                 v-model="selectedSourceDocumentId"
                                 @change="onSourceDocumentSelected($event.target.value)"
-                                class="sm:col-span-8 bg-white border border-amber-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                                class="sm:col-span-8 bg-white border border-sky-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
                             >
                                 <option value="">-- Pilih Faktur Penjualan Kasir (Tarik Otomatis) --</option>
                                 <option v-for="tx in recentTransactions" :key="tx.id" :value="tx.id">
@@ -1027,7 +1027,7 @@ const printDocument = () => {
                             <button 
                                 type="button" 
                                 @click="addItemRow" 
-                                class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                                class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-900 hover:bg-sky-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
                             >
                                 <Plus class="w-3.5 h-3.5" />
                                 <span>Tambah Baris Barang</span>
@@ -1047,7 +1047,7 @@ const printDocument = () => {
                                         <button 
                                             type="button"
                                             @click="activeProductDropdownIndex = (activeProductDropdownIndex === idx ? null : idx)"
-                                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-left text-xs font-bold text-slate-900 flex items-center justify-between hover:border-amber-400 transition"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-left text-xs font-bold text-slate-900 flex items-center justify-between hover:border-sky-400 transition"
                                         >
                                             <span class="truncate">{{ getProductById(it.product_id)?.name || 'Pilih Produk...' }}</span>
                                             <ChevronDown class="w-4 h-4 text-slate-400 shrink-0 ml-1" />
@@ -1073,7 +1073,7 @@ const printDocument = () => {
                                                     :key="p.id"
                                                     @click="selectProductForRow(idx, p)"
                                                     :class="[
-                                                        it.product_id === p.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50',
+                                                        it.product_id === p.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50',
                                                         'p-2 rounded-xl text-xs cursor-pointer flex items-center justify-between border transition'
                                                     ]"
                                                 >
@@ -1081,7 +1081,7 @@ const printDocument = () => {
                                                         <p class="font-bold text-slate-900">{{ p.name }}</p>
                                                         <p class="text-[10px] text-slate-400">{{ p.brand?.name || '-' }} &bull; Sedia: {{ p.stock_physical }} {{ p.units[0]?.unit_name }}</p>
                                                     </div>
-                                                    <Check v-if="it.product_id === p.id" class="w-4 h-4 text-amber-600 shrink-0" />
+                                                    <Check v-if="it.product_id === p.id" class="w-4 h-4 text-sky-600 shrink-0" />
                                                 </div>
                                             </div>
                                         </div>
@@ -1164,7 +1164,7 @@ const printDocument = () => {
                             required
                             rows="2" 
                             placeholder="Contoh: Galon bocor halus / tutup segel cacat pabrik / retur kirim..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                         ></textarea>
                     </div>
 
@@ -1439,7 +1439,7 @@ const printDocument = () => {
 
                 <div class="p-4 bg-slate-50 border-t flex justify-end gap-2 no-print">
                     <button @click="printDocument" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-md">
-                        <Printer class="w-4 h-4 text-amber-400" />
+                        <Printer class="w-4 h-4 text-sky-400" />
                         <span>Cetak Nota Retur ({{ selectedPrintFormat === 'dot_matrix' ? 'Dot Matrix' : 'HVS A4' }})</span>
                     </button>
                     <button @click="isDetailModalOpen = false" class="px-4 py-2.5 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Tutup</button>

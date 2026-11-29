@@ -168,7 +168,7 @@ const filteredTransactions = computed(() => {
                         @click="isTransferModalOpen = true"
                         class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-2xl text-xs flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95"
                     >
-                        <ArrowLeftRight class="w-4 h-4 text-amber-400" />
+                        <ArrowLeftRight class="w-4 h-4 text-sky-400" />
                         <span>Setor / Pindah Kas</span>
                     </button>
                 </div>
@@ -178,7 +178,7 @@ const filteredTransactions = computed(() => {
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                        <Sparkles class="w-4 h-4 text-amber-500" />
+                        <Sparkles class="w-4 h-4 text-sky-500" />
                         <span>Ringkasan Keuangan & Valuasi Usaha (Neraca Real-time)</span>
                     </h2>
                 </div>
@@ -201,15 +201,15 @@ const filteredTransactions = computed(() => {
                     </div>
 
                     <!-- 2. Nilai Produk (HPP Persediaan Stok) -->
-                    <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between hover:border-amber-300 transition">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between hover:border-sky-300 transition">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-bold text-slate-500">Nilai Aset Produk</span>
-                            <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+                            <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
                                 <Layers class="w-4 h-4" />
                             </div>
                         </div>
                         <div class="mt-3">
-                            <h3 class="text-lg font-black text-amber-600 truncate">
+                            <h3 class="text-lg font-black text-sky-600 truncate">
                                 {{ formatRupiah(inventoryValuation) }}
                             </h3>
                             <p class="text-[10px] text-slate-400 font-medium mt-0.5">Modal Persediaan Barang</p>
@@ -379,7 +379,7 @@ const filteredTransactions = computed(() => {
                                 class="py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[10px] flex items-center justify-center gap-1 transition cursor-pointer active:scale-95"
                                 title="Pindah Saldo / Setor Bank"
                             >
-                                <ArrowLeftRight class="w-3 h-3 text-amber-600" />
+                                <ArrowLeftRight class="w-3 h-3 text-sky-600" />
                                 <span>Pindah</span>
                             </button>
                         </div>
@@ -679,7 +679,7 @@ const filteredTransactions = computed(() => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl p-6 space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                        <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                             <ArrowLeftRight class="w-4 h-4" />
                         </div>
                         <div>
@@ -698,7 +698,7 @@ const filteredTransactions = computed(() => {
                         <select 
                             v-model="transferForm.from_cashbox_id"
                             required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                         >
                             <option v-for="cb in cashboxes" :key="cb.id" :value="cb.id">
                                 {{ cb.name }} (Saldo: {{ formatRupiah(cb.balance) }})
@@ -711,7 +711,7 @@ const filteredTransactions = computed(() => {
                         <select 
                             v-model="transferForm.to_cashbox_id"
                             required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                         >
                             <option v-for="cb in cashboxes" :key="cb.id" :value="cb.id">
                                 {{ cb.name }} (Saldo: {{ formatRupiah(cb.balance) }})
@@ -728,7 +728,7 @@ const filteredTransactions = computed(() => {
                             min="1"
                             placeholder="Contoh: 500000"
                             required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-black text-sm focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-black text-sm focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
@@ -738,7 +738,7 @@ const filteredTransactions = computed(() => {
                             v-model="transferForm.transaction_date"
                             type="date"
                             required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
@@ -747,7 +747,7 @@ const filteredTransactions = computed(() => {
                         <input 
                             v-model="transferForm.description"
                             placeholder="Contoh: Setoran hasil penjualan kasir ke rekening BCA..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-sky-500"
                         />
                     </div>
 

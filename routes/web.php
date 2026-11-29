@@ -10,6 +10,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\SalesOrderController;
+use App\Http\Controllers\SalesTargetController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StockTransferController;
 use App\Http\Controllers\UserController;
@@ -142,6 +143,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/export-excel', [ReportController::class, 'exportExcel'])->name('reports.exportExcel');
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::post('/settings/menu-permissions', [SettingController::class, 'updateMenuPermissions'])->name('settings.menuPermissions.update');
+        Route::post('/settings/menu-permissions/reset', [SettingController::class, 'resetMenuPermissions'])->name('settings.menuPermissions.reset');
 
         // User & Staff Management
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
@@ -150,5 +153,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/users/{id}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggleStatus');
         Route::post('/users/{id}/reset-password', [UserController::class, 'resetPassword'])->name('users.resetPassword');
         Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+
+        // Target & Performa Sales
+        Route::get('/sales-targets', [SalesTargetController::class, 'index'])->name('sales-targets.index');
+        Route::post('/sales-targets', [SalesTargetController::class, 'store'])->name('sales-targets.store');
+        Route::post('/sales-targets/copy-previous', [SalesTargetController::class, 'copyPrevious'])->name('sales-targets.copyPrevious');
+        Route::delete('/sales-targets/{id}', [SalesTargetController::class, 'destroy'])->name('sales-targets.destroy');
     });
 });

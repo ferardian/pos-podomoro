@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Setting;
+use App\Support\RoleMenuRegistry;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -12,6 +13,7 @@ class SettingController extends Controller
     {
         return Inertia::render('Settings/Index', [
             'settings' => Setting::getSettings(),
+            'roleMenuMatrix' => RoleMenuRegistry::getMatrix(),
         ]);
     }
 
@@ -65,6 +67,49 @@ class SettingController extends Controller
         Setting::set('kasir_can_access_products', $request->boolean('kasir_can_access_products') ? '1' : '0');
         Setting::set('kasir_can_see_cost_price', $request->boolean('kasir_can_see_cost_price') ? '1' : '0');
 
+        // Sinkronkan toggle kasir_can_access_products ke role_menu_permissions jika sudah ada
+        $permissions = RoleMenuRegistry::getPermissions();
+        if ($request->boolean('kasir_can_access_products')) {
+            if (!in_array('products', $permissions['kasir'], true)) {
+                $permissions['kasir'][] = 'products';
+            }
+        } else {
+            $permissions['kasir'] = array_values(array_filter($permissions['kasir'], fn ($k) => $k !== 'products'));
+        }
+        Setting::set(RoleMenuRegistry::SETTING_KEY, json_encode($permissions));
+
         return back()->with('success', 'Pengaturan toko, hak akses kasir, dan format cetak berhasil diperbarui.');
+    }
+
+    public function updateMenuPermissions(Request $request)
+    {
+        $validated = $request->validate([
+            'permissions' => 'required|array',
+            'permissions.kasir' => 'nullable|array',
+            'permissions.gudang' => 'nullable|array',
+            'permissions.sales' => 'nullable|array',
+        ]);
+
+        $validMenuKeys = array_column(RoleMenuRegistry::menus(), 'key');
+        $clean = ['admin' => $validMenuKeys];
+
+        foreach (['kasir', 'gudang', 'sales'] as $role) {
+            $items = $validated['permissions'][$role] ?? [];
+            $clean[$role] = array_values(array_intersect($validMenuKeys, is_array($items) ? $items : []));
+        }
+
+        Setting::set(RoleMenuRegistry::SETTING_KEY, json_encode($clean));
+        // Sinkronkan juga legacy flag kasir_can_access_products
+        Setting::set('kasir_can_access_products', in_array('products', $clean['kasir'], true) ? '1' : '0');
+
+        return back()->with('success', 'Hak akses menu per role berhasil disimpan dan langsung aktif.');
+    }
+
+    public function resetMenuPermissions()
+    {
+        Setting::where('key', RoleMenuRegistry::SETTING_KEY)->delete();
+        Setting::set('kasir_can_access_products', '0');
+
+        return back()->with('success', 'Hak akses menu per role dikembalikan ke pengaturan default.');
     }
 }

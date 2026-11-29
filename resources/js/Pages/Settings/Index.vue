@@ -1,17 +1,62 @@
 <script setup>
 import { ref } from 'vue';
-import { useForm, Head } from '@inertiajs/vue3';
+import { useForm, router, Head } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { 
     Settings, Store, Phone, MapPin, Mail, FileText, 
     CreditCard, Printer, Save, CheckCircle2, ShieldAlert,
     Sparkles, Receipt, HelpCircle, Image, Upload, Trash2,
-    RefreshCw, Lock, EyeOff, ShieldCheck
+    RefreshCw, Lock, EyeOff, ShieldCheck, KeyRound, RotateCcw
 } from 'lucide-vue-next';
 
 const props = defineProps({
     settings: Object,
+    roleMenuMatrix: Object,
 });
+
+const menuPermForm = useForm({
+    permissions: {
+        kasir: [...(props.roleMenuMatrix?.permissions?.kasir || [])],
+        gudang: [...(props.roleMenuMatrix?.permissions?.gudang || [])],
+        sales: [...(props.roleMenuMatrix?.permissions?.sales || [])],
+    },
+});
+
+const toggleMenuRole = (roleKey, menuKey) => {
+    if (roleKey === 'admin') return;
+    const list = menuPermForm.permissions[roleKey];
+    const idx = list.indexOf(menuKey);
+    if (idx > -1) {
+        list.splice(idx, 1);
+    } else {
+        list.push(menuKey);
+    }
+};
+
+const hasMenuRole = (roleKey, menuKey) => {
+    if (roleKey === 'admin') return true;
+    return (menuPermForm.permissions[roleKey] || []).includes(menuKey);
+};
+
+const saveMenuPermissions = () => {
+    menuPermForm.post('/settings/menu-permissions', {
+        preserveScroll: true,
+        onSuccess: () => {
+            const nextVal = menuPermForm.permissions.kasir.includes('products') ? '1' : '0';
+            form.kasir_can_access_products = nextVal;
+        },
+    });
+};
+
+const resetMenuPermissions = () => {
+    if (!confirm('Kembalikan semua hak akses menu ke pengaturan default?')) return;
+    router.post('/settings/menu-permissions/reset', {}, {
+        preserveScroll: true,
+        onSuccess: () => {
+            window.location.reload();
+        },
+    });
+};
 
 const logoPreview = ref(props.settings.store_logo || '/images/logo.png');
 const fileInput = ref(null);
@@ -76,7 +121,7 @@ const submit = () => {
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2.5">
-                        <Settings class="w-6 h-6 text-amber-500" />
+                        <Settings class="w-6 h-6 text-sky-500" />
                         <span>Pengaturan Toko & Format Cetak</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-1 font-medium">
@@ -89,7 +134,7 @@ const submit = () => {
                     :disabled="form.processing"
                     class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-md hover:shadow-lg transition cursor-pointer active:scale-95 disabled:opacity-50 shrink-0"
                 >
-                    <Save class="w-4 h-4 text-amber-400" />
+                    <Save class="w-4 h-4 text-sky-400" />
                     <span>{{ form.processing ? 'Menyimpan...' : 'Simpan Perubahan' }}</span>
                 </button>
             </div>
@@ -100,7 +145,7 @@ const submit = () => {
                     <!-- SECTION 1: Identitas Toko & Logo -->
                     <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-4">
                         <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black">
+                            <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-black">
                                 <Store class="w-4 h-4" />
                             </div>
                             <div>
@@ -132,7 +177,7 @@ const submit = () => {
                                         @click="triggerFileInput"
                                         class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs"
                                     >
-                                        <Upload class="w-3.5 h-3.5 text-amber-400" />
+                                        <Upload class="w-3.5 h-3.5 text-sky-400" />
                                         <span>Ganti Logo Toko</span>
                                     </button>
                                     <button 
@@ -157,7 +202,7 @@ const submit = () => {
                                     type="text" 
                                     required
                                     placeholder="Contoh: PODO MORO MINERAL"
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition"
                                 />
                             </div>
 
@@ -167,7 +212,7 @@ const submit = () => {
                                     v-model="form.store_tagline" 
                                     type="text" 
                                     placeholder="Contoh: Distribusi Air Minum Galon, Botol & Air Kemasan Higienis"
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                                 />
                             </div>
 
@@ -179,7 +224,7 @@ const submit = () => {
                                         type="text" 
                                         required
                                         placeholder="Contoh: 0812-3456-7890"
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                                     />
                                 </div>
                                 <div>
@@ -188,7 +233,7 @@ const submit = () => {
                                         v-model="form.store_email" 
                                         type="email" 
                                         placeholder="Contoh: podomoromineral@gmail.com"
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                                     />
                                 </div>
                             </div>
@@ -200,7 +245,7 @@ const submit = () => {
                                     rows="2" 
                                     required
                                     placeholder="Contoh: Jl. Raya Utama No. 88, Depo Air Minum Podo Moro"
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs"
                                 ></textarea>
                             </div>
                         </div>
@@ -224,7 +269,7 @@ const submit = () => {
                                 v-model="form.bank_info" 
                                 rows="3" 
                                 placeholder="BCA: 8830-123-456 a.n. PODO MORO MINERAL&#10;MANDIRI: 137-00-9876543-2 a.n. PODO MORO MINERAL"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 font-mono text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 font-mono text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition"
                             ></textarea>
                             <p class="text-[10px] text-slate-400">Tips: Buat 1 baris per rekening untuk keterbacaan yang rapi saat dicetak.</p>
                         </div>
@@ -249,7 +294,7 @@ const submit = () => {
                                     v-model="form.receipt_footer" 
                                     rows="3" 
                                     placeholder="Contoh: Terima kasih atas kunjungan Anda!&#10;Barang yang sudah dibeli dapat ditukar maksimal 3 hari..."
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition"
                                 ></textarea>
                             </div>
 
@@ -259,7 +304,7 @@ const submit = () => {
                                     v-model="form.invoice_terms" 
                                     rows="4" 
                                     placeholder="1. Pembayaran tempo wajib dilunasi sebelum tanggal jatuh tempo.&#10;2. Barang yang sudah diterima dalam kondisi baik..."
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition"
                                 ></textarea>
                             </div>
                         </div>
@@ -284,7 +329,7 @@ const submit = () => {
 
                         <div class="space-y-4">
                             <!-- Toggle 1: Akses Menu Master Produk -->
-                            <div class="p-4 rounded-2xl border transition" :class="form.kasir_can_access_products === '1' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50/50'">
+                            <div class="p-4 rounded-2xl border transition" :class="form.kasir_can_access_products === '1' ? 'border-sky-300 bg-sky-50/40' : 'border-slate-200 bg-slate-50/50'">
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="space-y-1">
                                         <div class="flex items-center gap-2">
@@ -298,7 +343,7 @@ const submit = () => {
                                     <button 
                                         type="button" 
                                         @click="form.kasir_can_access_products = (form.kasir_can_access_products === '1' ? '0' : '1')"
-                                        :class="form.kasir_can_access_products === '1' ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-600'"
+                                        :class="form.kasir_can_access_products === '1' ? 'bg-sky-500 text-white' : 'bg-slate-200 text-slate-600'"
                                         class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
                                     >
                                         <span 
@@ -310,7 +355,7 @@ const submit = () => {
                             </div>
 
                             <!-- Toggle 2: Visibilitas HPP (Harga Pokok Penjualan / Modal) -->
-                            <div class="p-4 rounded-2xl border transition" :class="form.kasir_can_see_cost_price === '1' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50/50'">
+                            <div class="p-4 rounded-2xl border transition" :class="form.kasir_can_see_cost_price === '1' ? 'border-sky-300 bg-sky-50/40' : 'border-slate-200 bg-slate-50/50'">
                                 <div class="flex items-start justify-between gap-4">
                                     <div class="space-y-1">
                                         <div class="flex items-center gap-2">
@@ -324,7 +369,7 @@ const submit = () => {
                                     <button 
                                         type="button" 
                                         @click="form.kasir_can_see_cost_price = (form.kasir_can_see_cost_price === '1' ? '0' : '1')"
-                                        :class="form.kasir_can_see_cost_price === '1' ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-600'"
+                                        :class="form.kasir_can_see_cost_price === '1' ? 'bg-sky-500 text-white' : 'bg-slate-200 text-slate-600'"
                                         class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
                                     >
                                         <span 
@@ -357,7 +402,7 @@ const submit = () => {
                                 v-for="fmt in printFormats" 
                                 :key="fmt.id"
                                 :class="[
-                                    form.default_print_format === fmt.id ? 'border-amber-500 bg-amber-50/60 ring-2 ring-amber-500/20' : 'border-slate-200 hover:border-slate-300 bg-slate-50/50',
+                                    form.default_print_format === fmt.id ? 'border-sky-500 bg-sky-50/60 ring-2 ring-sky-500/20' : 'border-slate-200 hover:border-slate-300 bg-slate-50/50',
                                     'p-3.5 rounded-2xl border flex items-start gap-3 cursor-pointer transition'
                                 ]"
                                 @click="form.default_print_format = fmt.id"
@@ -366,7 +411,7 @@ const submit = () => {
                                     type="radio" 
                                     :value="fmt.id" 
                                     v-model="form.default_print_format" 
-                                    class="mt-0.5 text-amber-600 focus:ring-amber-500" 
+                                    class="mt-0.5 text-sky-600 focus:ring-sky-500" 
                                 />
                                 <div>
                                     <p class="text-xs font-bold text-slate-900">{{ fmt.title }}</p>
@@ -379,7 +424,7 @@ const submit = () => {
                     <!-- Live Simulation Preview of Thermal Footer -->
                     <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-xl space-y-3">
                         <div class="flex items-center justify-between text-xs border-b border-slate-800 pb-2">
-                            <span class="text-[11px] font-bold text-amber-400 flex items-center gap-1.5">
+                            <span class="text-[11px] font-bold text-sky-400 flex items-center gap-1.5">
                                 <Receipt class="w-3.5 h-3.5" />
                                 <span>Simulasi Tampilan Struk</span>
                             </span>
@@ -416,6 +461,94 @@ const submit = () => {
                     </div>
                 </div>
             </form>
+
+            <!-- Manajemen Hak Akses Menu per Role (Dinamis) -->
+            <div v-if="roleMenuMatrix" class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0">
+                            <KeyRound class="w-5 h-5" />
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900">Manajemen Menu & Hak Akses per Role</h3>
+                            <p class="text-[11px] text-slate-500">
+                                Atur menu yang tampil di sidebar dan boleh diakses oleh masing-masing role secara dinamis. Perubahan langsung berlaku di navigasi maupun proteksi URL.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            @click="resetMenuPermissions"
+                            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                        >
+                            <RotateCcw class="w-3.5 h-3.5" />
+                            <span>Reset Default</span>
+                        </button>
+                        <button
+                            type="button"
+                            @click="saveMenuPermissions"
+                            :disabled="menuPermForm.processing"
+                            class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black flex items-center gap-1.5 transition shadow-sm cursor-pointer disabled:opacity-50"
+                        >
+                            <Save class="w-3.5 h-3.5" />
+                            <span>Simpan Hak Akses Menu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50/80 text-slate-600">
+                                <th class="text-left font-black py-3 px-4 rounded-tl-xl">Nama Menu / Modul</th>
+                                <th
+                                    v-for="role in roleMenuMatrix.roles"
+                                    :key="role.key"
+                                    class="text-center font-black py-3 px-3 min-w-[110px]"
+                                >
+                                    <span>{{ role.label }}</span>
+                                    <span v-if="role.locked" class="block text-[9px] font-semibold text-sky-600">Full Akses</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr
+                                v-for="menu in roleMenuMatrix.menus"
+                                :key="menu.key"
+                                class="hover:bg-sky-50/30 transition"
+                            >
+                                <td class="py-2.5 px-4">
+                                    <p class="font-bold text-slate-900">{{ menu.label }}</p>
+                                    <p class="text-[10px] text-slate-400 font-mono">{{ menu.href }}</p>
+                                </td>
+                                <td
+                                    v-for="role in roleMenuMatrix.roles"
+                                    :key="role.key"
+                                    class="py-2.5 px-3 text-center"
+                                >
+                                    <button
+                                        type="button"
+                                        :disabled="role.locked"
+                                        @click="toggleMenuRole(role.key, menu.key)"
+                                        :class="[
+                                            hasMenuRole(role.key, menu.key)
+                                                ? (role.locked ? 'bg-sky-200 text-sky-800 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-700 text-white cursor-pointer')
+                                                : 'bg-slate-200 hover:bg-slate-300 text-slate-500 cursor-pointer',
+                                            'w-7 h-7 rounded-lg inline-flex items-center justify-center transition font-black text-xs shadow-2xs'
+                                        ]"
+                                        :title="role.locked ? 'Admin selalu memiliki akses penuh' : `Toggle akses ${menu.label} untuk ${role.label}`"
+                                    >
+                                        <CheckCircle2 v-if="hasMenuRole(role.key, menu.key)" class="w-4 h-4" />
+                                        <span v-else class="text-[10px]">&mdash;</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </MainLayout>
 </template>

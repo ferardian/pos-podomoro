@@ -226,7 +226,7 @@ const printTransferSlip = (transfer) => {
                             <img src="${props.settings?.store_logo || '/images/logo.png'}" alt="Logo" style="width: 52px; height: 52px; object-fit: contain;" />
                             <div>
                                 <h1 style="margin: 0; font-size: 16px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">${props.settings?.store_name || 'PODO MORO MINERAL'}</h1>
-                                <div style="font-size: 10px; font-weight: bold; color: #d97706; text-transform: uppercase;">Logistik & Mutasi Stok Internal</div>
+                                <div style="font-size: 10px; font-weight: bold; color: #0284c7; text-transform: uppercase;">Logistik & Mutasi Stok Internal</div>
                                 <div style="font-size: 10px; color: #475569; margin-top: 1px;">${props.settings?.store_address || 'Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890'}</div>
                             </div>
                         </div>
@@ -244,7 +244,7 @@ const printTransferSlip = (transfer) => {
             <table style="width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 16px; font-size: 11px;">
                 <tr>
                     <td style="width: 50%; padding: 10px 14px; vertical-align: top;">
-                        <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #b45309;">DARI LOKASI ASAL:</div>
+                        <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #0369a1;">DARI LOKASI ASAL:</div>
                         <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 2px;">${transfer.from_location?.name} (${transfer.from_location?.code})</div>
                         <div style="font-size: 10px; color: #475569; margin-top: 1px;">${transfer.from_location?.address || 'Lokasi Toko'}</div>
                     </td>
@@ -353,7 +353,7 @@ const printTransferSlip = (transfer) => {
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                        <ArrowLeftRight class="w-6 h-6 text-amber-600" />
+                        <ArrowLeftRight class="w-6 h-6 text-sky-600" />
                         <span>Mutasi & Transfer Stok Antar Lokasi</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-1">
@@ -377,7 +377,7 @@ const printTransferSlip = (transfer) => {
                             :class="activeTab === 'stock_matrix' ? 'bg-slate-900 text-white font-black' : 'text-slate-600 hover:text-slate-900'"
                             class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                         >
-                            <Layers class="w-3.5 h-3.5 text-amber-500" />
+                            <Layers class="w-3.5 h-3.5 text-sky-500" />
                             <span>Stok per Lokasi</span>
                         </button>
                         <button 
@@ -394,7 +394,7 @@ const printTransferSlip = (transfer) => {
                         @click="isAddTransferModalOpen = true"
                         class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-2xl text-xs flex items-center gap-2 transition shadow-md cursor-pointer shrink-0"
                     >
-                        <Plus class="w-4 h-4 text-amber-400" />
+                        <Plus class="w-4 h-4 text-sky-400" />
                         <span>Buat Transfer Mutasi</span>
                     </button>
                 </div>
@@ -410,7 +410,7 @@ const printTransferSlip = (transfer) => {
                             <CheckCircle2 class="w-3 h-3" /> Status Selesai
                         </p>
                     </div>
-                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
                         <ArrowLeftRight class="w-5 h-5" />
                     </div>
                 </div>
@@ -449,7 +449,7 @@ const printTransferSlip = (transfer) => {
                             v-model="searchQuery"
                             type="text" 
                             placeholder="Cari No. Transfer, Lokasi, Petugas..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
                         />
                     </div>
                 </div>
@@ -477,7 +477,7 @@ const printTransferSlip = (transfer) => {
                                 </td>
                                 <td class="py-3 px-4">
                                     <div class="flex items-center gap-2">
-                                        <span class="px-2 py-0.5 bg-amber-50 border border-amber-200 text-amber-900 font-bold rounded-lg text-[10px]">
+                                        <span class="px-2 py-0.5 bg-sky-50 border border-sky-200 text-sky-900 font-bold rounded-lg text-[10px]">
                                             {{ t.from_location?.name }}
                                         </span>
                                         <ArrowRight class="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -513,7 +513,7 @@ const printTransferSlip = (transfer) => {
                                             class="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-[10px] flex items-center gap-1 transition cursor-pointer shadow-xs"
                                             title="Cetak Surat Jalan Mutasi"
                                         >
-                                            <Printer class="w-3.5 h-3.5 text-amber-400" />
+                                            <Printer class="w-3.5 h-3.5 text-sky-400" />
                                             <span>Cetak SJ</span>
                                         </button>
                                     </div>
@@ -545,7 +545,7 @@ const printTransferSlip = (transfer) => {
                             v-model="matrixSearchQuery"
                             type="text" 
                             placeholder="Cari Nama Barang, SKU, Merk..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
                         />
                     </div>
                 </div>
@@ -585,7 +585,7 @@ const printTransferSlip = (transfer) => {
                                 </td>
 
                                 <!-- Total Aggregate Stock -->
-                                <td class="py-3 px-4 text-center bg-slate-50/80 font-black text-xs text-amber-600">
+                                <td class="py-3 px-4 text-center bg-slate-50/80 font-black text-xs text-sky-600">
                                     {{ p.stock_physical }} {{ p.units?.[0]?.unit_name || 'Pcs' }}
                                 </td>
                             </tr>
@@ -603,7 +603,7 @@ const printTransferSlip = (transfer) => {
                     </div>
                     <button 
                         @click="isAddLocationModalOpen = true"
-                        class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs"
+                        class="bg-sky-500 hover:bg-sky-600 text-white font-black px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs"
                     >
                         <Plus class="w-4 h-4" />
                         <span>Tambah Lokasi Baru</span>
@@ -614,12 +614,12 @@ const printTransferSlip = (transfer) => {
                     <div 
                         v-for="loc in locations" 
                         :key="loc.id"
-                        class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5 relative hover:border-amber-400 transition"
+                        class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2.5 relative hover:border-sky-400 transition"
                     >
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
                                 <div 
-                                    :class="loc.type === 'warehouse' ? 'bg-amber-100 text-amber-900' : 'bg-blue-100 text-blue-900'"
+                                    :class="loc.type === 'warehouse' ? 'bg-sky-100 text-sky-900' : 'bg-blue-100 text-blue-900'"
                                     class="w-9 h-9 rounded-xl flex items-center justify-center font-bold"
                                 >
                                     <Warehouse v-if="loc.type === 'warehouse'" class="w-4 h-4" />
@@ -652,7 +652,7 @@ const printTransferSlip = (transfer) => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                 <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-white">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                        <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                             <ArrowLeftRight class="w-4 h-4" />
                         </div>
                         <div>
@@ -672,7 +672,7 @@ const printTransferSlip = (transfer) => {
                             <label class="block text-slate-700 font-bold mb-1">Dari Lokasi Asal *</label>
                             <select 
                                 v-model="transferForm.from_location_id"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                             >
                                 <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                     {{ loc.name }} ({{ loc.code }})
@@ -684,7 +684,7 @@ const printTransferSlip = (transfer) => {
                             <label class="block text-slate-700 font-bold mb-1">Ke Lokasi Tujuan *</label>
                             <select 
                                 v-model="transferForm.to_location_id"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                             >
                                 <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                     {{ loc.name }} ({{ loc.code }})
@@ -698,7 +698,7 @@ const printTransferSlip = (transfer) => {
                                 v-model="transferForm.transfer_date" 
                                 type="date"
                                 required
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                             />
                         </div>
                     </div>
@@ -713,7 +713,7 @@ const printTransferSlip = (transfer) => {
                             <button 
                                 type="button" 
                                 @click="addItemRow" 
-                                class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                                class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 hover:bg-sky-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
                             >
                                 <Plus class="w-3.5 h-3.5" />
                                 <span>Tambah Baris</span>
@@ -735,7 +735,7 @@ const printTransferSlip = (transfer) => {
                                         <button 
                                             type="button"
                                             @click="activeProductDropdownIndex = (activeProductDropdownIndex === idx ? null : idx)"
-                                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-left text-xs font-bold text-slate-900 flex items-center justify-between hover:border-amber-400 transition"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-left text-xs font-bold text-slate-900 flex items-center justify-between hover:border-sky-400 transition"
                                         >
                                             <span class="truncate">{{ getProductById(it.product_id)?.name || 'Pilih Produk...' }}</span>
                                             <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -752,7 +752,7 @@ const printTransferSlip = (transfer) => {
                                                     v-model="productSearchQueries[idx]"
                                                     type="text" 
                                                     placeholder="Ketik nama atau SKU..."
-                                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                                 />
                                             </div>
 
@@ -762,7 +762,7 @@ const printTransferSlip = (transfer) => {
                                                     :key="p.id"
                                                     @click="selectProductForRow(idx, p)"
                                                     :class="[
-                                                        it.product_id === p.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50',
+                                                        it.product_id === p.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50',
                                                         'p-2 rounded-xl text-xs cursor-pointer flex items-center justify-between'
                                                     ]"
                                                 >
@@ -770,7 +770,7 @@ const printTransferSlip = (transfer) => {
                                                         <p class="font-bold text-slate-900">{{ p.name }}</p>
                                                         <p class="text-[10px] text-slate-400 font-mono">SKU: {{ p.sku }} &bull; Sisa di Asal: {{ getProductStockAtFromLoc(p.id) }}</p>
                                                     </div>
-                                                    <Check v-if="it.product_id === p.id" class="w-4 h-4 text-amber-600 shrink-0" />
+                                                    <Check v-if="it.product_id === p.id" class="w-4 h-4 text-sky-600 shrink-0" />
                                                 </div>
                                             </div>
                                         </div>
@@ -828,7 +828,7 @@ const printTransferSlip = (transfer) => {
                         <input 
                             v-model="transferForm.notes" 
                             placeholder="Contoh: Pengisian rak display toko / pesanan customer ambil di toko..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
@@ -846,7 +846,7 @@ const printTransferSlip = (transfer) => {
                             :disabled="transferForm.processing"
                             class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-xl text-xs transition cursor-pointer shadow-md flex items-center gap-2 disabled:opacity-50"
                         >
-                            <CheckCircle2 class="w-4 h-4 text-amber-400" />
+                            <CheckCircle2 class="w-4 h-4 text-sky-400" />
                             <span>{{ transferForm.processing ? 'Memproses...' : 'Proses Transfer Stok' }}</span>
                         </button>
                     </div>
@@ -860,7 +860,7 @@ const printTransferSlip = (transfer) => {
                 <div class="flex justify-between items-start border-b border-slate-100 pb-3">
                     <div>
                         <h3 class="text-sm font-black text-slate-900">Rincian Dokumen Mutasi</h3>
-                        <p class="text-xs font-mono font-bold text-amber-700">{{ selectedTransfer.transfer_number }}</p>
+                        <p class="text-xs font-mono font-bold text-sky-700">{{ selectedTransfer.transfer_number }}</p>
                     </div>
                     <button @click="isDetailModalOpen = false" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
                         <X class="w-5 h-5" />
@@ -907,7 +907,7 @@ const printTransferSlip = (transfer) => {
                         @click="printTransferSlip(selectedTransfer)"
                         class="px-4 py-2 bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
-                        <Printer class="w-4 h-4 text-amber-400" />
+                        <Printer class="w-4 h-4 text-sky-400" />
                         <span>Cetak Surat Jalan Mutasi</span>
                     </button>
                     <button 
@@ -937,7 +937,7 @@ const printTransferSlip = (transfer) => {
                             v-model="locationForm.name" 
                             placeholder="Contoh: Depo Barat / Mobil Pick Up Delivery 1"
                             required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
@@ -947,7 +947,7 @@ const printTransferSlip = (transfer) => {
                             v-model="locationForm.code" 
                             placeholder="Contoh: GDG-02 / TKO-02"
                             required
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono text-xs focus:outline-none focus:border-amber-500 uppercase"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono text-xs focus:outline-none focus:border-sky-500 uppercase"
                         />
                     </div>
 
@@ -955,7 +955,7 @@ const printTransferSlip = (transfer) => {
                         <label class="block text-slate-700 font-bold mb-1">Tipe Titik Lokasi *</label>
                         <select 
                             v-model="locationForm.type"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                         >
                             <option value="warehouse">Gudang Penyimpanan (Warehouse)</option>
                             <option value="store">Toko Retail / Display (Store)</option>
@@ -968,7 +968,7 @@ const printTransferSlip = (transfer) => {
                         <input 
                             v-model="locationForm.address" 
                             placeholder="Contoh: Jl. Industri No. 45"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 text-xs focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
@@ -983,7 +983,7 @@ const printTransferSlip = (transfer) => {
                         <button 
                             type="submit" 
                             :disabled="locationForm.processing"
-                            class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs transition cursor-pointer shadow-md disabled:opacity-50"
+                            class="px-5 py-2 bg-sky-500 hover:bg-sky-600 text-white font-black rounded-xl text-xs transition cursor-pointer shadow-md disabled:opacity-50"
                         >
                             Simpan Lokasi
                         </button>

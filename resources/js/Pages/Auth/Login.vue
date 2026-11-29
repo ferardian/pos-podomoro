@@ -15,11 +15,11 @@ const submit = () => {
 
 <template>
     <Head title="Masuk Sistem - Podo Moro Mineral" />
-    <div class="min-h-screen bg-gradient-to-br from-slate-100 via-white to-amber-50/40 flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-white border border-slate-200/80 rounded-3xl p-8 shadow-xl space-y-6">
+    <div class="min-h-screen bg-gradient-to-br from-sky-100 via-white to-cyan-50/70 flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white border border-sky-200/70 rounded-3xl p-8 shadow-xl shadow-sky-900/5 space-y-6">
             <!-- Brand Header -->
             <div class="text-center space-y-3">
-                <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-50 border border-amber-200/60 p-2 flex items-center justify-center shadow-xs">
+                <div class="w-16 h-16 mx-auto rounded-3xl bg-sky-50 border border-sky-200/70 p-2 flex items-center justify-center shadow-xs">
                     <img :src="$page.props.settings?.store_logo || '/images/logo.png'" alt="Logo" class="w-full h-full object-contain" />
                 </div>
                 <div>
@@ -39,7 +39,7 @@ const submit = () => {
                             type="email" 
                             required 
                             placeholder="nama@podomoromineral.com"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition shadow-xs"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition shadow-xs"
                         />
                     </div>
                 </div>
@@ -53,7 +53,7 @@ const submit = () => {
                             type="password" 
                             required 
                             placeholder="••••••••"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition shadow-xs"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition shadow-xs"
                         />
                     </div>
                 </div>
@@ -65,16 +65,16 @@ const submit = () => {
                 <button 
                     type="submit" 
                     :disabled="form.processing"
-                    class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-slate-900/10 cursor-pointer text-xs mt-2"
+                    class="w-full bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-black py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-sky-600/20 cursor-pointer text-xs mt-2"
                 >
                     <span>Masuk ke Sistem</span>
-                    <ArrowRight class="w-4 h-4 text-amber-400" />
+                    <ArrowRight class="w-4 h-4 text-cyan-200" />
                 </button>
             </form>
 
             <div class="pt-4 border-t border-slate-100 text-center">
                 <p class="text-[11px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
-                    <ShieldCheck class="w-3.5 h-3.5 text-emerald-600" />
+                    <ShieldCheck class="w-3.5 h-3.5 text-sky-600" />
                     <span>Sistem Terproteksi Hak Akses Resmi</span>
                 </p>
             </div>

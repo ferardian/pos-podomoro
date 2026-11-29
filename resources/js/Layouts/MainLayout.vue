@@ -6,7 +6,7 @@ import {
     Smartphone, LogOut, CheckCircle, AlertTriangle, Shield,
     Truck, RotateCcw, Settings, Menu, X, ArrowLeftRight,
     LayoutDashboard, Wallet, UserCog,
-    PanelLeftClose, PanelLeftOpen, Boxes
+    PanelLeftClose, PanelLeftOpen, Boxes, Target
 } from 'lucide-vue-next';
 
 const page = usePage();
@@ -30,23 +30,41 @@ const toggleSidebar = () => {
 };
 
 const allNavigation = [
-    { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, roles: ['admin', 'kasir'] },
-    { name: 'Kasir POS', href: '/pos', icon: ShoppingCart, roles: ['admin', 'kasir'] },
-    { name: 'Stok Gudang & Opname', href: '/warehouse-inventory', icon: Boxes, roles: ['admin', 'gudang'] },
-    { name: 'Penerimaan Barang', href: '/goods-receipts', icon: Truck, roles: ['admin', 'kasir', 'gudang'] },
-    { name: 'Mutasi & Transfer Stok', href: '/stock-transfers', icon: ArrowLeftRight, roles: ['admin', 'kasir', 'gudang'] },
-    { name: 'Pesanan Sales (SO)', href: '/sales-orders', icon: ClipboardList, badge: page.props.pendingOrdersCount, roles: ['admin', 'kasir', 'gudang'] },
-    { name: 'Manajemen Retur', href: '/returns', icon: RotateCcw, roles: ['admin', 'kasir', 'gudang'] },
-    { name: 'Master Produk & Stok', href: '/products', icon: Package, roles: ['admin', 'kasir'] },
-    { name: 'Pelanggan & Piutang', href: '/customers', icon: Users, roles: ['admin', 'kasir'] },
-    { name: 'Buku Kas & Cashbox', href: '/cashboxes', icon: Wallet, roles: ['admin', 'kasir'] },
-    { name: 'Laporan & Omset', href: '/reports', icon: BarChart3, roles: ['admin'] },
-    { name: 'Kelola Pengguna & Staff', href: '/users', icon: UserCog, roles: ['admin'] },
-    { name: 'Pengaturan Toko', href: '/settings', icon: Settings, roles: ['admin'] },
+    { key: 'dashboard', name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, roles: ['admin', 'kasir'] },
+    { key: 'pos', name: 'Kasir POS', href: '/pos', icon: ShoppingCart, roles: ['admin', 'kasir'] },
+    { key: 'warehouse-inventory', name: 'Stok Gudang & Opname', href: '/warehouse-inventory', icon: Boxes, roles: ['admin', 'gudang'] },
+    { key: 'goods-receipts', name: 'Penerimaan Barang', href: '/goods-receipts', icon: Truck, roles: ['admin', 'kasir', 'gudang'] },
+    { key: 'stock-transfers', name: 'Mutasi & Transfer Stok', href: '/stock-transfers', icon: ArrowLeftRight, roles: ['admin', 'kasir', 'gudang'] },
+    { key: 'sales-orders', name: 'Pesanan Sales (SO)', href: '/sales-orders', icon: ClipboardList, badge: page.props.pendingOrdersCount, roles: ['admin', 'kasir', 'gudang'] },
+    { key: 'sales-targets', name: 'Target Sales', href: '/sales-targets', icon: Target, roles: ['admin'] },
+    { key: 'returns', name: 'Manajemen Retur', href: '/returns', icon: RotateCcw, roles: ['admin', 'kasir', 'gudang'] },
+    { key: 'products', name: 'Master Produk & Stok', href: '/products', icon: Package, roles: ['admin', 'kasir'] },
+    { key: 'customers', name: 'Pelanggan & Piutang', href: '/customers', icon: Users, roles: ['admin', 'kasir'] },
+    { key: 'cashboxes', name: 'Buku Kas & Cashbox', href: '/cashboxes', icon: Wallet, roles: ['admin', 'kasir'] },
+    { key: 'reports', name: 'Laporan & Omset', href: '/reports', icon: BarChart3, roles: ['admin'] },
+    { key: 'users', name: 'Kelola Pengguna & Staff', href: '/users', icon: UserCog, roles: ['admin'] },
+    { key: 'settings', name: 'Pengaturan Toko', href: '/settings', icon: Settings, roles: ['admin'] },
 ];
+
+const allowedMenus = computed(() => page.props.allowedMenus || []);
+
+const canAccessMobileSales = computed(() => {
+    const role = user.value.role || 'kasir';
+    if (role === 'admin') return true;
+    if (allowedMenus.value.length > 0) {
+        return allowedMenus.value.includes('mobile-sales');
+    }
+    return role === 'sales';
+});
 
 const navigation = computed(() => {
     const role = user.value.role || 'kasir';
+    if (role === 'admin') return allNavigation;
+
+    if (allowedMenus.value.length > 0) {
+        return allNavigation.filter(item => allowedMenus.value.includes(item.key));
+    }
+
     return allNavigation.filter(item => {
         if (item.href === '/products' && role === 'kasir') {
             const canAccess = settings.value?.kasir_can_access_products;
@@ -89,7 +107,7 @@ watch(currentUrl, () => {
                         <h1 class="text-xs font-black tracking-tight text-slate-900 leading-tight truncate">
                             {{ settings.store_name || 'PODO MORO MINERAL' }}
                         </h1>
-                        <p class="text-[9px] text-amber-600 font-extrabold uppercase truncate">
+                        <p class="text-[9px] text-sky-600 font-extrabold uppercase truncate">
                             {{ settings.store_tagline || 'Distributor Air Minum Galon & Kemasan' }}
                         </p>
                     </div>
@@ -98,9 +116,9 @@ watch(currentUrl, () => {
 
             <div class="flex items-center gap-1.5 shrink-0">
                 <Link 
-                    v-if="user.role === 'admin' || user.role === 'sales'"
+                    v-if="canAccessMobileSales"
                     href="/mobile-sales"
-                    class="px-2 py-1 rounded-lg text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 flex items-center gap-1 shrink-0"
+                    class="px-2 py-1 rounded-lg text-[10px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-200 flex items-center gap-1 shrink-0"
                 >
                     <Smartphone class="w-3.5 h-3.5" />
                     <span class="hidden sm:inline">Mode Sales</span>
@@ -155,7 +173,7 @@ watch(currentUrl, () => {
                                     <h2 class="text-xs font-black tracking-tight text-slate-900 truncate">
                                         {{ settings.store_name || 'PODO MORO MINERAL' }}
                                     </h2>
-                                    <p class="text-[9px] text-amber-600 font-extrabold uppercase truncate">
+                                    <p class="text-[9px] text-sky-600 font-extrabold uppercase truncate">
                                         {{ settings.store_tagline || 'Distributor Air Minum Galon & Kemasan' }}
                                     </p>
                                 </div>
@@ -186,13 +204,13 @@ watch(currentUrl, () => {
                                     @click="isMobileMenuOpen = false"
                                     :class="[
                                         currentUrl.startsWith(item.href) 
-                                            ? 'bg-amber-50 text-amber-700 font-bold border border-amber-200/80 shadow-xs' 
+                                            ? 'bg-sky-50 text-sky-700 font-bold border border-sky-200/80 shadow-xs' 
                                             : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent',
                                         'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150'
                                     ]"
                                 >
                                     <div class="flex items-center gap-3">
-                                        <component :is="item.icon" :class="currentUrl.startsWith(item.href) ? 'text-amber-600' : 'text-slate-400'" class="w-4 h-4 shrink-0" />
+                                        <component :is="item.icon" :class="currentUrl.startsWith(item.href) ? 'text-sky-600' : 'text-slate-400'" class="w-4 h-4 shrink-0" />
                                         <span>{{ item.name }}</span>
                                     </div>
                                     <span 
@@ -205,14 +223,14 @@ watch(currentUrl, () => {
                             </template>
 
                             <!-- Mobile Mode Link -->
-                            <div v-if="user.role === 'admin' || user.role === 'sales'" class="pt-4 mt-4 border-t border-slate-100">
+                            <div v-if="canAccessMobileSales" class="pt-4 mt-4 border-t border-slate-100">
                                 <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Tampilan Lapangan</div>
                                 <Link 
                                     href="/mobile-sales"
                                     @click="isMobileMenuOpen = false"
-                                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 transition-all mt-1 shadow-xs"
+                                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-cyan-700 bg-cyan-50 border border-cyan-200/80 hover:bg-cyan-100 transition-all mt-1 shadow-xs"
                                 >
-                                    <Smartphone class="w-4 h-4 text-emerald-600 shrink-0" />
+                                    <Smartphone class="w-4 h-4 text-cyan-600 shrink-0" />
                                     <span>Mode Sales HP</span>
                                 </Link>
                             </div>
@@ -223,12 +241,12 @@ watch(currentUrl, () => {
                     <div class="p-4 border-t border-slate-100 bg-slate-50/70">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="w-9 h-9 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-600 to-blue-700 text-white flex items-center justify-center font-bold text-xs shadow-xs">
                                     {{ user.name ? user.name.charAt(0) : 'U' }}
                                 </div>
                                 <div class="truncate">
                                     <p class="text-xs font-bold text-slate-900 truncate">{{ user.name }}</p>
-                                    <p class="text-[10px] text-amber-600 font-extrabold uppercase">{{ user.role }}</p>
+                                    <p class="text-[10px] text-sky-600 font-extrabold uppercase">{{ user.role }}</p>
                                 </div>
                             </div>
                             <Link 
@@ -268,7 +286,7 @@ watch(currentUrl, () => {
                             <h1 class="text-xs font-black tracking-tight text-slate-900 leading-tight truncate">
                                 {{ settings.store_name || 'PODO MORO MINERAL' }}
                             </h1>
-                            <p class="text-[9px] text-amber-600 font-extrabold tracking-wider uppercase truncate">
+                            <p class="text-[9px] text-sky-600 font-extrabold tracking-wider uppercase truncate">
                                 {{ settings.store_tagline || 'Distributor Air Minum Galon & Kemasan' }}
                             </p>
                         </div>
@@ -312,7 +330,7 @@ watch(currentUrl, () => {
                             :title="isSidebarCollapsed ? item.name : undefined"
                             :class="[
                                 currentUrl.startsWith(item.href) 
-                                    ? 'bg-amber-50 text-amber-700 font-bold border border-amber-200/80 shadow-xs' 
+                                    ? 'bg-sky-50 text-sky-700 font-bold border border-sky-200/80 shadow-xs' 
                                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent',
                                 isSidebarCollapsed 
                                     ? 'p-2.5 flex items-center justify-center relative rounded-xl transition-all duration-150 group'
@@ -320,7 +338,7 @@ watch(currentUrl, () => {
                             ]"
                         >
                             <div :class="isSidebarCollapsed ? 'flex items-center justify-center relative' : 'flex items-center gap-3'">
-                                <component :is="item.icon" :class="currentUrl.startsWith(item.href) ? 'text-amber-600' : 'text-slate-400 group-hover:text-slate-700'" class="w-4 h-4 shrink-0" />
+                                <component :is="item.icon" :class="currentUrl.startsWith(item.href) ? 'text-sky-600' : 'text-slate-400 group-hover:text-slate-700'" class="w-4 h-4 shrink-0" />
                                 <span v-if="!isSidebarCollapsed">{{ item.name }}</span>
                                 <span 
                                     v-if="isSidebarCollapsed && item.badge > 0" 
@@ -339,14 +357,14 @@ watch(currentUrl, () => {
                     </template>
 
                     <!-- Mobile Mode Link (Admin and Sales) -->
-                    <div v-if="user.role === 'admin' || user.role === 'sales'" :class="isSidebarCollapsed ? 'pt-3 mt-3 border-t border-slate-100 flex justify-center' : 'pt-4 mt-4 border-t border-slate-100'">
+                    <div v-if="canAccessMobileSales" :class="isSidebarCollapsed ? 'pt-3 mt-3 border-t border-slate-100 flex justify-center' : 'pt-4 mt-4 border-t border-slate-100'">
                         <div v-if="!isSidebarCollapsed" class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1">Tampilan Lapangan</div>
                         <Link 
                             href="/mobile-sales"
                             :title="isSidebarCollapsed ? 'Mode Sales HP' : undefined"
-                            :class="isSidebarCollapsed ? 'p-2.5 rounded-xl text-emerald-700 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 flex items-center justify-center' : 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 transition-all mt-1 shadow-xs'"
+                            :class="isSidebarCollapsed ? 'p-2.5 rounded-xl text-cyan-700 bg-cyan-50 border border-cyan-200/80 hover:bg-cyan-100 flex items-center justify-center' : 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-cyan-700 bg-cyan-50 border border-cyan-200/80 hover:bg-cyan-100 transition-all mt-1 shadow-xs'"
                         >
-                            <Smartphone class="w-4 h-4 text-emerald-600 shrink-0" />
+                            <Smartphone class="w-4 h-4 text-cyan-600 shrink-0" />
                             <span v-if="!isSidebarCollapsed">Mode Sales HP</span>
                         </Link>
                     </div>
@@ -357,12 +375,12 @@ watch(currentUrl, () => {
             <div :class="isSidebarCollapsed ? 'p-2 border-t border-slate-100 bg-slate-50/70 flex flex-col items-center gap-2' : 'p-4 border-t border-slate-100 bg-slate-50/70'">
                 <div v-if="!isSidebarCollapsed" class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
+                        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-600 to-blue-700 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0">
                             {{ user.name ? user.name.charAt(0) : 'U' }}
                         </div>
                         <div class="truncate">
                             <p class="text-xs font-bold text-slate-900 truncate">{{ user.name }}</p>
-                            <p class="text-[10px] text-amber-600 font-extrabold uppercase">{{ user.role }}</p>
+                            <p class="text-[10px] text-sky-600 font-extrabold uppercase">{{ user.role }}</p>
                         </div>
                     </div>
                     <Link 
@@ -378,7 +396,7 @@ watch(currentUrl, () => {
 
                 <div v-else class="flex flex-col items-center gap-2">
                     <div 
-                        class="w-9 h-9 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0 cursor-default"
+                        class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-600 to-blue-700 text-white flex items-center justify-center font-bold text-xs shadow-xs shrink-0 cursor-default"
                         :title="`${user.name || 'User'} (${user.role || ''})`"
                     >
                         {{ user.name ? user.name.charAt(0) : 'U' }}

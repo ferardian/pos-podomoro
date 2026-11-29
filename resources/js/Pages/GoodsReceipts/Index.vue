@@ -223,7 +223,7 @@ const openDetail = (receipt) => {
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-xs">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                        <Truck class="w-6 h-6 text-amber-600" />
+                        <Truck class="w-6 h-6 text-sky-600" />
                         <span>Penerimaan Barang & Master Supplier</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-0.5">
@@ -238,7 +238,7 @@ const openDetail = (receipt) => {
                         @click="isAddModalOpen = true"
                         class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition shadow-xs cursor-pointer justify-center"
                     >
-                        <Plus class="w-4 h-4 text-amber-400" />
+                        <Plus class="w-4 h-4 text-sky-400" />
                         <span>Catat Penerimaan Barang</span>
                     </button>
 
@@ -247,7 +247,7 @@ const openDetail = (receipt) => {
                         @click="isAddSupplierModalOpen = true"
                         class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition shadow-xs cursor-pointer justify-center"
                     >
-                        <Building2 class="w-4 h-4 text-amber-400" />
+                        <Building2 class="w-4 h-4 text-sky-400" />
                         <span>+ Tambah Supplier Baru</span>
                     </button>
 
@@ -283,7 +283,7 @@ const openDetail = (receipt) => {
                             <PackageCheck class="w-3 h-3" /> Bulan Berjalan
                         </p>
                     </div>
-                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
                         <Truck class="w-5 h-5" />
                     </div>
                 </div>
@@ -322,7 +322,7 @@ const openDetail = (receipt) => {
                             v-model="searchQuery"
                             type="text" 
                             placeholder="Cari No GR, supplier, surat jalan..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
                         />
                     </div>
                 </div>
@@ -401,7 +401,7 @@ const openDetail = (receipt) => {
                         @click="isAddSupplierModalOpen = true"
                         class="px-3 py-1.5 bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
                     >
-                        <Plus class="w-3.5 h-3.5 text-amber-400" />
+                        <Plus class="w-3.5 h-3.5 text-sky-400" />
                         <span>Tambah Supplier</span>
                     </button>
                 </div>
@@ -420,7 +420,7 @@ const openDetail = (receipt) => {
                             <tr v-for="s in suppliers" :key="s.id" class="hover:bg-slate-50">
                                 <td class="py-3.5 px-4 font-bold text-slate-900">
                                     <div class="flex items-center gap-2">
-                                        <Building2 class="w-4 h-4 text-amber-600 shrink-0" />
+                                        <Building2 class="w-4 h-4 text-sky-600 shrink-0" />
                                         <span>{{ s.name }}</span>
                                     </div>
                                 </td>
@@ -439,7 +439,7 @@ const openDetail = (receipt) => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                 <div class="p-5 border-b border-slate-100 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                        <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                             <Truck class="w-4 h-4" />
                         </div>
                         <div>
@@ -461,7 +461,7 @@ const openDetail = (receipt) => {
                             <button 
                                 type="button"
                                 @click="isSupplierDropdownOpen = !isSupplierDropdownOpen"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-left font-bold text-slate-900 flex items-center justify-between hover:border-amber-400 transition"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-left font-bold text-slate-900 flex items-center justify-between hover:border-sky-400 transition"
                             >
                                 <span class="truncate">{{ form.supplier_name || 'Pilih Supplier...' }}</span>
                                 <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -478,7 +478,7 @@ const openDetail = (receipt) => {
                                         v-model="supplierSearchQuery" 
                                         type="text" 
                                         placeholder="Cari atau ketik nama supplier baru..."
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                     />
                                 </div>
 
@@ -488,7 +488,7 @@ const openDetail = (receipt) => {
                                         :key="s.id"
                                         @click="selectSupplier(s)"
                                         :class="[
-                                            form.supplier_id === s.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50',
+                                            form.supplier_id === s.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50',
                                             'p-2 rounded-xl text-xs cursor-pointer flex items-center justify-between'
                                         ]"
                                     >
@@ -496,16 +496,16 @@ const openDetail = (receipt) => {
                                             <p class="font-bold text-slate-900">{{ s.name }}</p>
                                             <p class="text-[10px] text-slate-400">{{ s.contact_person || 'Distributor' }} &bull; {{ s.phone || '-' }}</p>
                                         </div>
-                                        <Check v-if="form.supplier_id === s.id" class="w-4 h-4 text-amber-600 shrink-0" />
+                                        <Check v-if="form.supplier_id === s.id" class="w-4 h-4 text-sky-600 shrink-0" />
                                     </div>
 
                                     <!-- Inline Quick Add New Supplier -->
                                     <div 
                                         v-if="!isSupplierExactMatch && supplierSearchQuery.trim()" 
                                         @click="createAndSelectSupplier"
-                                        class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-amber-200 mt-1"
+                                        class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-xl font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-sky-200 mt-1"
                                     >
-                                        <PlusCircle class="w-4 h-4 text-amber-700" />
+                                        <PlusCircle class="w-4 h-4 text-sky-700" />
                                         <span>+ Daftarkan Supplier: "<strong>{{ supplierSearchQuery }}</strong>"</span>
                                     </div>
                                 </div>
@@ -517,7 +517,7 @@ const openDetail = (receipt) => {
                             <label class="block text-slate-700 font-bold mb-1">Lokasi Masuk Barang *</label>
                             <select 
                                 v-model="form.location_id"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                             >
                                 <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                     {{ loc.name }} ({{ loc.code }})
@@ -530,7 +530,7 @@ const openDetail = (receipt) => {
                             <input 
                                 v-model="form.supplier_invoice_number" 
                                 placeholder="Contoh: SJ-DIST-8891"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono text-xs focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-mono text-xs focus:outline-none focus:border-sky-500"
                             />
                         </div>
 
@@ -540,7 +540,7 @@ const openDetail = (receipt) => {
                                 v-model="form.receipt_date" 
                                 type="date"
                                 required 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold text-xs focus:outline-none focus:border-sky-500"
                             />
                         </div>
                     </div>
@@ -555,7 +555,7 @@ const openDetail = (receipt) => {
                             <button 
                                 type="button" 
                                 @click="addItemRow" 
-                                class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+                                class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-900 hover:bg-sky-200 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
                             >
                                 <Plus class="w-3.5 h-3.5" />
                                 <span>Tambah Baris Barang</span>
@@ -575,7 +575,7 @@ const openDetail = (receipt) => {
                                         <button 
                                             type="button"
                                             @click="activeProductDropdownIndex = (activeProductDropdownIndex === idx ? null : idx)"
-                                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-left text-xs font-bold text-slate-900 flex items-center justify-between hover:border-amber-400 transition"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-left text-xs font-bold text-slate-900 flex items-center justify-between hover:border-sky-400 transition"
                                         >
                                             <span class="truncate">{{ getProductById(it.product_id)?.name || 'Pilih Produk Air Minum...' }}</span>
                                             <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -592,7 +592,7 @@ const openDetail = (receipt) => {
                                                     v-model="productSearchQueries[idx]"
                                                     type="text" 
                                                     placeholder="Ketik nama produk, galon, botol, cup..."
-                                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                                 />
                                             </div>
 
@@ -602,7 +602,7 @@ const openDetail = (receipt) => {
                                                     :key="p.id"
                                                     @click="selectProductForRow(idx, p)"
                                                     :class="[
-                                                        it.product_id === p.id ? 'bg-amber-50 text-amber-900 font-bold border-amber-200' : 'text-slate-700 hover:bg-slate-50 border-transparent',
+                                                        it.product_id === p.id ? 'bg-sky-50 text-sky-900 font-bold border-sky-200' : 'text-slate-700 hover:bg-slate-50 border-transparent',
                                                         'p-2 rounded-xl text-xs cursor-pointer flex items-center justify-between border transition'
                                                     ]"
                                                 >
@@ -610,7 +610,7 @@ const openDetail = (receipt) => {
                                                         <p class="font-bold text-slate-900">{{ p.name }}</p>
                                                         <p class="text-[10px] text-slate-400">{{ p.brand?.name || '-' }} &bull; Stok Sedia: {{ p.stock_physical }} {{ p.units[0]?.unit_name }}</p>
                                                     </div>
-                                                    <Check v-if="it.product_id === p.id" class="w-4 h-4 text-amber-600 shrink-0" />
+                                                    <Check v-if="it.product_id === p.id" class="w-4 h-4 text-sky-600 shrink-0" />
                                                 </div>
                                             </div>
                                         </div>
@@ -679,7 +679,7 @@ const openDetail = (receipt) => {
                             v-model="form.notes" 
                             rows="2" 
                             placeholder="Contoh: Barang diterima lengkap dalam kondisi kardus segel baik..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                         ></textarea>
                     </div>
 
@@ -708,7 +708,7 @@ const openDetail = (receipt) => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-md overflow-hidden shadow-2xl p-6 space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2">
-                        <Building2 class="w-5 h-5 text-amber-600" />
+                        <Building2 class="w-5 h-5 text-sky-600" />
                         <h3 class="text-sm font-black text-slate-900">Tambah Data Supplier Baru</h3>
                     </div>
                     <button @click="isAddSupplierModalOpen = false" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
@@ -751,7 +751,7 @@ const openDetail = (receipt) => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl p-6 space-y-4">
                 <div class="flex justify-between items-start border-b border-slate-100 pb-3">
                     <div>
-                        <span class="font-mono text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        <span class="font-mono text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
                             {{ selectedReceipt.receipt_number }}
                         </span>
                         <h3 class="text-base font-black text-slate-900 mt-1">Bukti Penerimaan Barang Masuk</h3>

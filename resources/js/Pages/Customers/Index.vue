@@ -114,8 +114,8 @@ const getTierLabel = (tier) => {
 const getTierBadgeClass = (tier) => {
     switch (tier) {
         case 'eceran': return 'bg-slate-100 text-slate-700 border-slate-300';
-        case 'tukang': return 'bg-amber-800 text-white border-amber-900 shadow-2xs font-black';
-        case 'kontraktor': return 'bg-amber-300 text-amber-950 border-amber-500 shadow-2xs font-black';
+        case 'tukang': return 'bg-sky-800 text-white border-sky-900 shadow-2xs font-black';
+        case 'kontraktor': return 'bg-sky-300 text-sky-950 border-sky-500 shadow-2xs font-black';
         case 'grosir': return 'bg-sky-600 text-white border-sky-700 shadow-2xs font-black';
         default: return 'bg-slate-100 text-slate-700 border-slate-300';
     }
@@ -304,7 +304,7 @@ const handleConfirmAction = () => {
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                        <Users class="w-6 h-6 text-amber-600" />
+                        <Users class="w-6 h-6 text-sky-600" />
                         <span>Pelanggan & Buku Piutang Usaha</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-1">
@@ -317,7 +317,7 @@ const handleConfirmAction = () => {
                         @click="isAddModalOpen = true"
                         class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition shadow-xs cursor-pointer"
                     >
-                        <UserPlus class="w-4 h-4 text-amber-400" />
+                        <UserPlus class="w-4 h-4 text-sky-400" />
                         <span>Tambah Pelanggan</span>
                     </button>
                 </div>
@@ -346,12 +346,12 @@ const handleConfirmAction = () => {
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex items-center gap-3.5">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                         <Clock class="w-5 h-5" />
                     </div>
                     <div>
                         <p class="text-[11px] text-slate-500 font-medium">Pelanggan Memiliki Piutang Aktif</p>
-                        <p class="text-lg font-black text-amber-700">{{ customersWithDebtCount }} <span class="text-xs font-normal text-slate-500">Pelanggan</span></p>
+                        <p class="text-lg font-black text-sky-700">{{ customersWithDebtCount }} <span class="text-xs font-normal text-slate-500">Pelanggan</span></p>
                     </div>
                 </div>
             </div>
@@ -364,7 +364,7 @@ const handleConfirmAction = () => {
                         v-model="searchQuery" 
                         type="text" 
                         placeholder="Cari nama, nomor HP, atau alamat..." 
-                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                     />
                 </div>
 
@@ -372,7 +372,7 @@ const handleConfirmAction = () => {
                     <!-- Tier Filter -->
                     <select 
                         v-model="selectedTierFilter" 
-                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-amber-500"
+                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-sky-500"
                     >
                         <option value="all">Semua Kategori (Tier)</option>
                         <option value="eceran">1. Retail</option>
@@ -384,7 +384,7 @@ const handleConfirmAction = () => {
                     <!-- Debt Status Filter -->
                     <select 
                         v-model="selectedDebtFilter" 
-                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-amber-500"
+                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-sky-500"
                     >
                         <option value="all">Semua Status Piutang</option>
                         <option value="has_debt">Ada Piutang (Belum Lunas)</option>
@@ -415,7 +415,7 @@ const handleConfirmAction = () => {
                                 <button 
                                     @click="openEditCustomer(customer)"
                                     title="Edit Data Pelanggan"
-                                    class="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
+                                    class="p-1.5 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition cursor-pointer"
                                 >
                                     <Edit3 class="w-4 h-4" />
                                 </button>
@@ -429,7 +429,7 @@ const handleConfirmAction = () => {
                                 <button 
                                     @click="openDeleteConfirm(customer)"
                                     :title="customer.name === 'Pelanggan Umum' ? 'Akun sistem kasir tidak dapat dihapus' : (Number(customer.current_debt) > 0 ? 'Pelanggan masih memiliki sisa piutang aktif' : 'Hapus Pelanggan')"
-                                    :class="customer.name === 'Pelanggan Umum' ? 'text-slate-300 hover:text-slate-500 hover:bg-slate-100' : (Number(customer.current_debt) > 0 ? 'text-amber-500 hover:text-amber-700 hover:bg-amber-50' : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50')"
+                                    :class="customer.name === 'Pelanggan Umum' ? 'text-slate-300 hover:text-slate-500 hover:bg-slate-100' : (Number(customer.current_debt) > 0 ? 'text-sky-500 hover:text-sky-700 hover:bg-sky-50' : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50')"
                                     class="p-1.5 rounded-lg transition cursor-pointer"
                                 >
                                     <Trash2 class="w-4 h-4" />
@@ -496,9 +496,9 @@ const handleConfirmAction = () => {
                         </button>
                         <button 
                             @click="openAdjustDebt(customer)"
-                            class="flex-1 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer"
+                            class="flex-1 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer"
                         >
-                            <Wallet class="w-3.5 h-3.5 text-amber-700" />
+                            <Wallet class="w-3.5 h-3.5 text-sky-700" />
                             <span>Kelola Piutang</span>
                         </button>
                     </div>
@@ -526,22 +526,22 @@ const handleConfirmAction = () => {
                 <form @submit.prevent="submitAddCustomer" class="space-y-3.5 text-xs">
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Nama Pelanggan / Toko / Agen / Kantor <span class="text-rose-500">*</span></label>
-                        <input v-model="addCustomerForm.name" required placeholder="Contoh: Warung / Agen Galon Sejahtera" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model="addCustomerForm.name" required placeholder="Contoh: Warung / Agen Galon Sejahtera" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.name" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.name }}</p>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">No. WhatsApp / HP</label>
-                        <input v-model="addCustomerForm.phone" placeholder="081234567890" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model="addCustomerForm.phone" placeholder="081234567890" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.phone" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.phone }}</p>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Alamat / Lokasi</label>
-                        <input v-model="addCustomerForm.address" placeholder="Jl. Raya Utama No. 12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model="addCustomerForm.address" placeholder="Jl. Raya Utama No. 12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.address" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.address }}</p>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Klasifikasi Harga (Tier Pelanggan)</label>
-                        <select v-model="addCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-amber-500">
+                        <select v-model="addCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
                             <option value="eceran">1. Retail</option>
                             <option value="tukang">2. Bronze</option>
                             <option value="kontraktor">3. Gold</option>
@@ -551,7 +551,7 @@ const handleConfirmAction = () => {
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Batas Plafon Kredit Piutang (Rp)</label>
-                        <input v-model.number="addCustomerForm.credit_limit" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model.number="addCustomerForm.credit_limit" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.credit_limit" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.credit_limit }}</p>
                     </div>
 
@@ -578,22 +578,22 @@ const handleConfirmAction = () => {
                 <form @submit.prevent="submitEditCustomer" class="space-y-3.5 text-xs">
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Nama Pelanggan / Toko <span class="text-rose-500">*</span></label>
-                        <input v-model="editCustomerForm.name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition font-bold" />
+                        <input v-model="editCustomerForm.name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition font-bold" />
                         <p v-if="editCustomerForm.errors.name" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.name }}</p>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">No. WhatsApp / HP</label>
-                        <input v-model="editCustomerForm.phone" placeholder="081234567890" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model="editCustomerForm.phone" placeholder="081234567890" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="editCustomerForm.errors.phone" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.phone }}</p>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Alamat / Lokasi</label>
-                        <input v-model="editCustomerForm.address" placeholder="Jl. Raya Utama No. 12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model="editCustomerForm.address" placeholder="Jl. Raya Utama No. 12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="editCustomerForm.errors.address" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.address }}</p>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Klasifikasi Harga (Tier Pelanggan)</label>
-                        <select v-model="editCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-amber-500">
+                        <select v-model="editCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
                             <option value="eceran">1. Retail</option>
                             <option value="tukang">2. Bronze</option>
                             <option value="kontraktor">3. Gold</option>
@@ -603,7 +603,7 @@ const handleConfirmAction = () => {
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Batas Plafon Kredit Piutang (Rp)</label>
-                        <input v-model.number="editCustomerForm.credit_limit" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model.number="editCustomerForm.credit_limit" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="editCustomerForm.errors.credit_limit" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.credit_limit }}</p>
                     </div>
 
@@ -669,7 +669,7 @@ const handleConfirmAction = () => {
                         <button 
                             type="button" 
                             @click="adjustDebtForm.type = 'set'"
-                            :class="adjustDebtForm.type === 'set' ? 'bg-amber-600 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
+                            :class="adjustDebtForm.type === 'set' ? 'bg-sky-600 text-white font-black shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'"
                             class="py-2 rounded-xl transition cursor-pointer font-bold"
                         >
                             = Sesuaikan Saldo
@@ -687,7 +687,7 @@ const handleConfirmAction = () => {
                             type="number" 
                             min="0" 
                             required 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-black text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-black text-sm focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                         />
                     </div>
 
@@ -697,7 +697,7 @@ const handleConfirmAction = () => {
                             v-model="adjustDebtForm.due_date" 
                             type="date" 
                             required 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-amber-500" 
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500" 
                         />
                     </div>
 
@@ -706,7 +706,7 @@ const handleConfirmAction = () => {
                         <input 
                             v-model="adjustDebtForm.notes" 
                             placeholder="Contoh: Piutang kiriman 20 galon toko/agen Bojong" 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                         />
                     </div>
 
@@ -742,7 +742,7 @@ const handleConfirmAction = () => {
 
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Jumlah Pembayaran (Rp)</label>
-                        <input v-model.number="payDebtForm.amount" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-black text-sm focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model.number="payDebtForm.amount" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-black text-sm focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                     </div>
 
                     <div>
@@ -763,7 +763,7 @@ const handleConfirmAction = () => {
 
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Catatan Pembayaran (Opsional)</label>
-                        <input v-model="payDebtForm.notes" placeholder="Contoh: Cicilan tahap 1 via transfer BCA" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" />
+                        <input v-model="payDebtForm.notes" placeholder="Contoh: Cicilan tahap 1 via transfer BCA" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                     </div>
 
                     <button @click="submitPayDebt" :disabled="payDebtForm.processing" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-2.5 rounded-xl transition text-xs mt-2 cursor-pointer shadow-md">
@@ -785,7 +785,7 @@ const handleConfirmAction = () => {
                         <div 
                             :class="[
                                 confirmModal.type === 'danger' ? 'bg-rose-100 text-rose-600 shadow-rose-500/20' : 
-                                (confirmModal.type === 'warning' ? 'bg-amber-100 text-amber-700 shadow-amber-500/20' : 'bg-sky-100 text-sky-600 shadow-sky-500/20'),
+                                (confirmModal.type === 'warning' ? 'bg-sky-100 text-sky-700 shadow-sky-500/20' : 'bg-sky-100 text-sky-600 shadow-sky-500/20'),
                                 'w-14 h-14 rounded-2xl flex items-center justify-center mx-auto shadow-lg'
                             ]"
                         >
@@ -797,7 +797,7 @@ const handleConfirmAction = () => {
                         <!-- Title & Subtitle -->
                         <div>
                             <h3 class="text-base font-black text-slate-900">{{ confirmModal.title }}</h3>
-                            <p v-if="confirmModal.subtitle" class="text-xs font-bold text-amber-800 mt-1">{{ confirmModal.subtitle }}</p>
+                            <p v-if="confirmModal.subtitle" class="text-xs font-bold text-sky-800 mt-1">{{ confirmModal.subtitle }}</p>
                         </div>
 
                         <!-- Highlight Customer Card -->
@@ -837,7 +837,7 @@ const handleConfirmAction = () => {
                             type="button"
                             @click="handleConfirmAction" 
                             :class="[
-                                confirmModal.actionType === 'open_debt' ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-600/25' : 'bg-rose-600 hover:bg-rose-700 shadow-rose-600/25',
+                                confirmModal.actionType === 'open_debt' ? 'bg-sky-600 hover:bg-sky-700 shadow-sky-600/25' : 'bg-rose-600 hover:bg-rose-700 shadow-rose-600/25',
                                 'px-5 py-2.5 text-white font-black rounded-xl text-xs transition cursor-pointer active:scale-95 shadow-md flex items-center gap-1.5'
                             ]"
                         >

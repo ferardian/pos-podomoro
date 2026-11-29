@@ -145,8 +145,8 @@ const getTierLabel = (tier) => {
 const getTierBadgeClass = (tier) => {
     switch (tier) {
         case 'eceran': return 'bg-slate-100 text-slate-700 border-slate-300';
-        case 'tukang': return 'bg-amber-800 text-white border-amber-900 shadow-2xs font-black';
-        case 'kontraktor': return 'bg-amber-300 text-amber-950 border-amber-500 shadow-2xs font-black';
+        case 'tukang': return 'bg-sky-800 text-white border-sky-900 shadow-2xs font-black';
+        case 'kontraktor': return 'bg-sky-300 text-sky-950 border-sky-500 shadow-2xs font-black';
         case 'grosir': return 'bg-sky-600 text-white border-sky-700 shadow-2xs font-black';
         default: return 'bg-slate-100 text-slate-700 border-slate-300';
     }
@@ -935,7 +935,7 @@ const buildPrintReceiptHtml = (trx, format, st, user) => {
             <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 16px;">
                 <div>
                     <h1 style="margin: 0 0 2px 0; font-size: 18px; font-weight: 900; text-transform: uppercase; color: #0f172a;">${storeName}</h1>
-                    <div style="font-size: 11px; font-weight: bold; color: #d97706;">${storeTagline}</div>
+                    <div style="font-size: 11px; font-weight: bold; color: #0284c7;">${storeTagline}</div>
                     <div style="font-size: 10px; color: #64748b; margin-top: 2px;">${storeAddress}</div>
                     <div style="font-size: 10px; color: #475569; font-weight: 600;">Telp: ${storePhone} ${storeEmail ? `| Email: ${storeEmail}` : ''}</div>
                 </div>
@@ -1006,7 +1006,7 @@ const buildPrintReceiptHtml = (trx, format, st, user) => {
                     ` : ''}
                     <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 14px; border-top: 2px solid #cbd5e1; padding-top: 8px; color: #0f172a; margin-top: 4px;">
                         <span>TOTAL TAGIHAN:</span>
-                        <span style="color: #d97706;">${formatRupiah(trx.total_net)}</span>
+                        <span style="color: #0284c7;">${formatRupiah(trx.total_net)}</span>
                     </div>
                     <div style="margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 9px; color: #475569;">
                         Terbilang: <strong style="color: #0f172a;">${numberToWords(trx.total_net)}</strong>
@@ -1312,7 +1312,7 @@ onUnmounted(() => {
                             autocapitalize="off"
                             spellcheck="false"
                             placeholder="Ketik langsung untuk cari barang / scan barcode (F2)..." 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-16 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition font-medium"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-16 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition font-medium"
                         />
                         <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
                             <button 
@@ -1332,7 +1332,7 @@ onUnmounted(() => {
                         <!-- Mobile Cart Toggle Button in Toolbar -->
                         <button 
                             @click="isMobileCartOpen = true"
-                            class="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition cursor-pointer active:scale-95 shrink-0 shadow-xs"
+                            class="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs transition cursor-pointer active:scale-95 shrink-0 shadow-xs"
                             title="Buka Keranjang Belanja"
                         >
                             <ShoppingCart class="w-4 h-4" />
@@ -1345,7 +1345,7 @@ onUnmounted(() => {
                             class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer active:scale-95 shrink-0 border border-slate-200"
                             title="Riwayat Transaksi & Cetak Ulang Faktur (Tekan F9)"
                         >
-                            <History class="w-4 h-4 text-amber-600" />
+                            <History class="w-4 h-4 text-sky-600" />
                             <span class="hidden sm:inline">Riwayat (F9)</span>
                             <span class="sm:hidden">Riwayat</span>
                         </button>
@@ -1371,9 +1371,9 @@ onUnmounted(() => {
                         <!-- Customer Selector Pill -->
                         <button 
                             @click="isCustomerModalOpen = true"
-                            class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-amber-400 hover:shadow-xs transition text-left cursor-pointer active:scale-95 shrink-0"
+                            class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-sky-400 hover:shadow-xs transition text-left cursor-pointer active:scale-95 shrink-0"
                         >
-                            <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+                            <div class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xs shrink-0">
                                 <User class="w-4 h-4" />
                             </div>
                             <div class="min-w-0">
@@ -1410,13 +1410,13 @@ onUnmounted(() => {
                     <div 
                         v-for="product in filteredProducts" 
                         :key="product.id"
-                        :class="getItemQtyInCart(product.id) > 0 ? 'border-amber-400 bg-amber-50/25 ring-1 ring-amber-400 shadow-sm' : 'border-slate-200/90 bg-white hover:border-amber-300'"
+                        :class="getItemQtyInCart(product.id) > 0 ? 'border-sky-400 bg-sky-50/25 ring-1 ring-sky-400 shadow-sm' : 'border-slate-200/90 bg-white hover:border-sky-300'"
                         class="rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between transition duration-150 hover:shadow-md group shadow-xs border relative"
                     >
                         <!-- In-Cart Top Floating Badge -->
                         <div 
                             v-if="getItemQtyInCart(product.id) > 0" 
-                            class="absolute -top-2 -right-2 bg-amber-500 text-slate-950 font-black text-[10px] px-2 py-0.5 rounded-full shadow-md flex items-center gap-1 border-2 border-white z-10 animate-in fade-in zoom-in duration-150"
+                            class="absolute -top-2 -right-2 bg-sky-500 text-white font-black text-[10px] px-2 py-0.5 rounded-full shadow-md flex items-center gap-1 border-2 border-white z-10 animate-in fade-in zoom-in duration-150"
                         >
                             <Check class="w-3 h-3 stroke-[3]" />
                             <span>{{ getItemQtyInCart(product.id) }} di Keranjang</span>
@@ -1435,7 +1435,7 @@ onUnmounted(() => {
                             </div>
 
                             <!-- Product Name -->
-                            <h3 :class="getItemQtyInCart(product.id) > 0 ? 'text-amber-950 font-black' : 'text-slate-900 font-bold'" class="text-xs group-hover:text-amber-600 transition line-clamp-2 leading-snug mb-1.5">
+                            <h3 :class="getItemQtyInCart(product.id) > 0 ? 'text-sky-950 font-black' : 'text-slate-900 font-bold'" class="text-xs group-hover:text-sky-600 transition line-clamp-2 leading-snug mb-1.5">
                                 {{ product.name }}
                             </h3>
 
@@ -1449,18 +1449,18 @@ onUnmounted(() => {
                                 <!-- CASE A: Unit is in Cart under current activePriceTier (Show Stepper) -->
                                 <div 
                                     v-if="getItemQtyInCart(product.id, unit.id, activePriceTier) > 0"
-                                    class="p-2 rounded-xl bg-amber-50/90 border-2 border-amber-500 flex items-center justify-between shadow-xs transition-all"
+                                    class="p-2 rounded-xl bg-sky-50/90 border-2 border-sky-500 flex items-center justify-between shadow-xs transition-all"
                                 >
                                     <div class="min-w-0 pr-1">
                                         <div class="flex items-center gap-1">
-                                            <p class="text-[11px] font-bold text-amber-950 truncate">{{ unit.unit_name }}</p>
-                                            <span class="text-[8px] font-black px-1 rounded uppercase bg-amber-500 text-slate-950">
+                                            <p class="text-[11px] font-bold text-sky-950 truncate">{{ unit.unit_name }}</p>
+                                            <span class="text-[8px] font-black px-1 rounded uppercase bg-sky-500 text-white">
                                                 {{ getTierLabel(activePriceTier) }}
                                             </span>
                                         </div>
-                                        <p class="text-[10px] text-amber-900 font-black">{{ formatRupiah(getUnitPrice(unit, activePriceTier)) }}</p>
+                                        <p class="text-[10px] text-sky-900 font-black">{{ formatRupiah(getUnitPrice(unit, activePriceTier)) }}</p>
                                     </div>
-                                    <div class="flex items-center gap-1 bg-white border border-amber-300 rounded-lg p-0.5 shadow-2xs shrink-0">
+                                    <div class="flex items-center gap-1 bg-white border border-sky-300 rounded-lg p-0.5 shadow-2xs shrink-0">
                                         <button 
                                             @click.stop="updateUnitQtyInCatalog(product, unit, -1)" 
                                             class="w-5 h-5 rounded bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 flex items-center justify-center active:scale-75 transition cursor-pointer"
@@ -1471,7 +1471,7 @@ onUnmounted(() => {
                                         <span class="w-5 text-center text-xs font-black text-slate-900">{{ getItemQtyInCart(product.id, unit.id, activePriceTier) }}</span>
                                         <button 
                                             @click.stop="updateUnitQtyInCatalog(product, unit, 1)" 
-                                            class="w-5 h-5 rounded bg-amber-500 text-slate-950 flex items-center justify-center active:scale-75 transition cursor-pointer shadow-xs font-black"
+                                            class="w-5 h-5 rounded bg-sky-500 text-white flex items-center justify-center active:scale-75 transition cursor-pointer shadow-xs font-black"
                                             title="Tambah"
                                         >
                                             <Plus class="w-3 h-3 stroke-[2.5]" />
@@ -1483,7 +1483,7 @@ onUnmounted(() => {
                                 <div 
                                     v-else
                                     @click="addToCart(product, unit)"
-                                    class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-amber-400 hover:bg-amber-50 cursor-pointer transition text-xs group/unit"
+                                    class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-sky-400 hover:bg-sky-50 cursor-pointer transition text-xs group/unit"
                                 >
                                     <div class="flex items-center gap-1 min-w-0">
                                         <span class="text-slate-700 font-semibold group-hover/unit:text-slate-900 truncate">{{ unit.unit_name }}</span>
@@ -1507,12 +1507,12 @@ onUnmounted(() => {
                 class="lg:hidden fixed bottom-3 left-3 right-3 z-40 bg-slate-900 text-white p-3 rounded-2xl shadow-2xl flex items-center justify-between border border-slate-700 animate-in fade-in slide-in-from-bottom-3 duration-200"
             >
                 <button @click="isMobileCartOpen = true" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs">
                         {{ cart.reduce((sum, item) => sum + item.qty, 0) }}
                     </div>
                     <div class="truncate">
                         <p class="text-[10px] text-slate-400 font-bold uppercase">{{ cart.length }} Jenis &bull; {{ getTierLabel(activePriceTier) }}</p>
-                        <p class="text-xs font-black text-amber-400 truncate">{{ formatRupiah(totalNet) }}</p>
+                        <p class="text-xs font-black text-sky-400 truncate">{{ formatRupiah(totalNet) }}</p>
                     </div>
                 </button>
 
@@ -1525,7 +1525,7 @@ onUnmounted(() => {
                     </button>
                     <button 
                         @click="openCheckout" 
-                        class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md cursor-pointer active:scale-95"
+                        class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs flex items-center gap-1.5 shadow-md cursor-pointer active:scale-95"
                     >
                         <span>Bayar</span>
                         <ArrowRight class="w-3.5 h-3.5" />
@@ -1549,7 +1549,7 @@ onUnmounted(() => {
                         >
                             <X class="w-5 h-5" />
                         </button>
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                        <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
                             <ShoppingCart class="w-4 h-4" />
                         </div>
                         <div>
@@ -1606,7 +1606,7 @@ onUnmounted(() => {
                             <select 
                                 :value="item.unit.id"
                                 @change="changeItemUnit(index, $event.target.value)"
-                                class="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none focus:border-amber-500"
+                                class="bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
                             >
                                 <option 
                                     v-for="u in item.product.units" 
@@ -1691,7 +1691,7 @@ onUnmounted(() => {
                         </div>
                         <div class="flex justify-between text-base font-black text-slate-900 pt-2 border-t border-slate-100">
                             <span>Total Bayar</span>
-                            <span class="text-amber-600 text-lg font-black">{{ formatRupiah(totalNet) }}</span>
+                            <span class="text-sky-600 text-lg font-black">{{ formatRupiah(totalNet) }}</span>
                         </div>
                     </div>
 
@@ -1702,7 +1702,7 @@ onUnmounted(() => {
                         class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-4 rounded-xl shadow-lg shadow-slate-900/10 flex items-center justify-between transition-all transform active:scale-98 disabled:opacity-40 cursor-pointer"
                     >
                         <div class="flex items-center gap-2">
-                            <DollarSign class="w-4 h-4 text-amber-400" />
+                            <DollarSign class="w-4 h-4 text-sky-400" />
                             <span class="text-xs tracking-wide">BAYAR (F8)</span>
                         </div>
                         <span class="text-xs font-bold bg-white/10 px-2.5 py-1 rounded-lg">{{ formatRupiah(totalNet) }}</span>
@@ -1724,8 +1724,8 @@ onUnmounted(() => {
                         >
                             <ArrowLeft class="w-5 h-5" />
                         </button>
-                        <div v-else class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
-                            <User class="w-4 h-4 text-amber-700" />
+                        <div v-else class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
+                            <User class="w-4 h-4 text-sky-700" />
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">
@@ -1755,7 +1755,7 @@ onUnmounted(() => {
                                 autocapitalize="off"
                                 spellcheck="false"
                                 placeholder="Cari nama pelanggan, toko, agen, nomor HP..." 
-                                class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 shadow-xs transition"
+                                class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-xs transition"
                             />
                             <button 
                                 v-if="searchCustomerQuery" 
@@ -1770,7 +1770,7 @@ onUnmounted(() => {
                         <button 
                             @click="isAddingNewCustomer = true; newCustomerForm.name = searchCustomerQuery;"
                             type="button"
-                            class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs active:scale-[0.99]"
+                            class="w-full py-2.5 bg-sky-500 hover:bg-sky-600 text-white font-black rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs active:scale-[0.99]"
                         >
                             <Plus class="w-4 h-4 stroke-[3]" />
                             <span>Tambah Pelanggan Baru</span>
@@ -1785,8 +1785,8 @@ onUnmounted(() => {
                             @click="selectCustomer(cust)"
                             :class="[
                                 selectedCustomer?.id === cust.id 
-                                    ? 'bg-amber-50/80 border-amber-400 ring-1 ring-amber-400 shadow-xs' 
-                                    : 'bg-white border-slate-200 hover:border-amber-300 hover:bg-slate-50/50',
+                                    ? 'bg-sky-50/80 border-sky-400 ring-1 ring-sky-400 shadow-xs' 
+                                    : 'bg-white border-slate-200 hover:border-sky-300 hover:bg-slate-50/50',
                                 'p-3.5 rounded-2xl border cursor-pointer transition flex items-center justify-between text-xs'
                             ]"
                         >
@@ -1822,7 +1822,7 @@ onUnmounted(() => {
                             <p class="text-xs">Pelanggan tidak ditemukan.</p>
                             <button 
                                 @click="isAddingNewCustomer = true; newCustomerForm.name = searchCustomerQuery;"
-                                class="text-xs font-bold text-amber-600 hover:underline cursor-pointer"
+                                class="text-xs font-bold text-sky-600 hover:underline cursor-pointer"
                             >
                                 Tambah "{{ searchCustomerQuery }}" sebagai pelanggan baru
                             </button>
@@ -1840,7 +1840,7 @@ onUnmounted(() => {
                             v-model="newCustomerForm.name" 
                             type="text" 
                             placeholder="Contoh: Toko Berkah Mandiri / Pak Budi"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
                             required
                         />
                     </div>
@@ -1853,7 +1853,7 @@ onUnmounted(() => {
                             v-model="newCustomerForm.phone" 
                             type="tel" 
                             placeholder="Contoh: 08123456789"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
                         />
                     </div>
 
@@ -1865,7 +1865,7 @@ onUnmounted(() => {
                             v-model="newCustomerForm.address" 
                             rows="2" 
                             placeholder="Contoh: Jl. Raya Pekalongan No. 12, Toko Sembako / Kantor Graha"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white resize-none"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white resize-none"
                         ></textarea>
                     </div>
 
@@ -1900,7 +1900,7 @@ onUnmounted(() => {
                             v-model.number="newCustomerForm.credit_limit" 
                             type="number" 
                             placeholder="0 jika tidak boleh bon"
-                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
                         />
                     </div>
 
@@ -1916,7 +1916,7 @@ onUnmounted(() => {
                             type="button" 
                             @click="submitNewCustomer" 
                             :disabled="newCustomerForm.processing"
-                            class="w-2/3 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-xs transition cursor-pointer shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50"
+                            class="w-2/3 py-2.5 bg-sky-500 hover:bg-sky-600 text-white font-black rounded-xl text-xs transition cursor-pointer shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50"
                         >
                             <CheckCircle class="w-4 h-4" />
                             <span>{{ newCustomerForm.processing ? 'Menyimpan...' : 'Simpan & Pilih' }}</span>
@@ -1931,7 +1931,7 @@ onUnmounted(() => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[88vh]">
                 <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                        <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                             <History class="w-4 h-4" />
                         </div>
                         <div>
@@ -1956,7 +1956,7 @@ onUnmounted(() => {
                             autocapitalize="off"
                             spellcheck="false"
                             placeholder="Cari nomor faktur / nama pelanggan / nama barang..." 
-                            class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 transition"
+                            class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 transition"
                         />
                     </div>
                 </div>
@@ -1972,7 +1972,7 @@ onUnmounted(() => {
                     <div 
                         v-for="trx in filteredHistoryTransactions" 
                         :key="trx.id"
-                        class="bg-white border border-slate-200 hover:border-amber-300 rounded-2xl p-3.5 shadow-xs transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        class="bg-white border border-slate-200 hover:border-sky-300 rounded-2xl p-3.5 shadow-xs transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                         <div class="space-y-1 min-w-0">
                             <div class="flex items-center gap-2">
@@ -1980,7 +1980,7 @@ onUnmounted(() => {
                                 <span 
                                     :class="[
                                         trx.payment_method === 'cash' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
-                                        trx.payment_method === 'tempo' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+                                        trx.payment_method === 'tempo' ? 'bg-sky-50 text-sky-800 border-sky-200' :
                                         'bg-blue-50 text-blue-800 border-blue-200',
                                         'px-2 py-0.5 rounded text-[9px] font-black uppercase border'
                                     ]"
@@ -2008,7 +2008,7 @@ onUnmounted(() => {
                                 @click="openReprint(trx)"
                                 class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition cursor-pointer active:scale-95"
                             >
-                                <Printer class="w-3.5 h-3.5 text-amber-400" />
+                                <Printer class="w-3.5 h-3.5 text-sky-400" />
                                 <span>Cetak Ulang</span>
                             </button>
                         </div>
@@ -2070,7 +2070,7 @@ onUnmounted(() => {
                         <input 
                             v-model.number="checkoutForm.paid_amount"
                             type="number" 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-lg font-black text-slate-900 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-lg font-black text-slate-900 focus:outline-none focus:border-sky-500"
                         />
 
                         <!-- Quick Cash Buttons -->
@@ -2089,8 +2089,8 @@ onUnmounted(() => {
                     </div>
 
                     <!-- Tempo Form Details -->
-                    <div v-if="checkoutForm.payment_method === 'tempo'" class="p-4 bg-amber-50 border border-amber-200 rounded-2xl space-y-3">
-                        <div class="flex items-center gap-2 text-amber-800 text-xs font-bold">
+                    <div v-if="checkoutForm.payment_method === 'tempo'" class="p-4 bg-sky-50 border border-sky-200 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-sky-800 text-xs font-bold">
                             <Clock class="w-4 h-4" />
                             <span>Pencatatan Nota Piutang (Bon Agen / Kantor)</span>
                         </div>
@@ -2109,7 +2109,7 @@ onUnmounted(() => {
                         :disabled="checkoutForm.processing"
                         class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-4 rounded-xl shadow-lg shadow-slate-900/10 flex items-center justify-center gap-2 transition text-xs cursor-pointer disabled:opacity-50"
                     >
-                        <CheckCircle class="w-4 h-4 text-amber-400" />
+                        <CheckCircle class="w-4 h-4 text-sky-400" />
                         <span>SELESAIKAN & CETAK STRUK</span>
                     </button>
                 </div>
@@ -2147,7 +2147,7 @@ onUnmounted(() => {
                             :title="fmt.title"
                             :class="[
                                 selectedPrintFormat === fmt.id 
-                                    ? 'bg-amber-500 text-slate-950 font-black shadow-xs' 
+                                    ? 'bg-sky-500 text-white font-black shadow-xs' 
                                     : 'text-slate-300 hover:text-white hover:bg-slate-700/60',
                                 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer'
                             ]"
@@ -2255,7 +2255,7 @@ onUnmounted(() => {
                             class="p-6 font-sans text-slate-900 bg-white border border-slate-300 rounded-2xl leading-normal space-y-3 print:border-none print:p-0 select-text max-w-3xl mx-auto shadow-sm"
                         >
                             <!-- Reprint Badge -->
-                            <div v-if="lastTransaction?.is_reprint" class="text-center font-black text-[10px] tracking-widest text-amber-900 bg-amber-50 border border-amber-300 py-1 rounded-lg uppercase">
+                            <div v-if="lastTransaction?.is_reprint" class="text-center font-black text-[10px] tracking-widest text-sky-900 bg-sky-50 border border-sky-300 py-1 rounded-lg uppercase">
                                 *** SALINAN FAKTUR / CETAK ULANG (REPRINT) ***
                             </div>
 
@@ -2397,7 +2397,7 @@ onUnmounted(() => {
                             class="p-8 font-sans text-xs text-slate-800 bg-white border border-slate-200 rounded-2xl shadow-xs print:border-none print:p-0 space-y-6 select-text"
                         >
                             <!-- Reprint Badge for Invoice A4 -->
-                            <div v-if="lastTransaction?.is_reprint" class="p-2 bg-amber-50 border border-amber-300 text-amber-900 font-black text-center text-[11px] uppercase tracking-widest rounded-xl">
+                            <div v-if="lastTransaction?.is_reprint" class="p-2 bg-sky-50 border border-sky-300 text-sky-900 font-black text-center text-[11px] uppercase tracking-widest rounded-xl">
                                 *** SALINAN FAKTUR RESMI / CETAK ULANG (REPRINT) ***
                             </div>
 
@@ -2407,7 +2407,7 @@ onUnmounted(() => {
                                     <img :src="settings.store_logo || '/images/logo.png'" alt="Logo" class="w-14 h-14 object-contain" />
                                     <div>
                                         <h1 class="text-lg font-black text-slate-900 uppercase tracking-tight">{{ settings.store_name || 'PODO MORO MINERAL' }}</h1>
-                                        <p class="text-xs text-amber-600 font-bold">{{ settings.store_tagline || 'Distribusi Air Minum Galon & Kemasan' }}</p>
+                                        <p class="text-xs text-sky-600 font-bold">{{ settings.store_tagline || 'Distribusi Air Minum Galon & Kemasan' }}</p>
                                         <p class="text-[11px] text-slate-500 mt-0.5">{{ settings.store_address }}</p>
                                         <p class="text-[11px] text-slate-600 font-semibold">Telp: {{ settings.store_phone }} | Email: {{ settings.store_email }}</p>
                                     </div>
@@ -2417,7 +2417,7 @@ onUnmounted(() => {
                                     <span class="text-xl font-black text-slate-900 tracking-wider uppercase block">INVOICE</span>
                                     <p class="font-mono font-bold text-xs text-slate-700 mt-1">{{ lastTransaction?.invoice_number }}</p>
                                     <span 
-                                        :class="lastTransaction?.payment_method === 'tempo' ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'"
+                                        :class="lastTransaction?.payment_method === 'tempo' ? 'bg-sky-100 text-sky-900 border-sky-300' : 'bg-emerald-100 text-emerald-900 border-emerald-300'"
                                         class="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase border mt-2"
                                     >
                                         {{ lastTransaction?.payment_method === 'tempo' ? 'STATUS: TEMPO / PIUTANG' : 'STATUS: LUNAS' }}
@@ -2547,7 +2547,7 @@ onUnmounted(() => {
                             @click="printReceipt"
                             class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-xl flex items-center gap-2 shadow-md hover:shadow-lg transition text-xs cursor-pointer active:scale-95"
                         >
-                            <Printer class="w-4 h-4 text-amber-400" />
+                            <Printer class="w-4 h-4 text-sky-400" />
                             <span>Cetak (Print)</span>
                         </button>
                     </div>

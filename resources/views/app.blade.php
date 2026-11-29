@@ -26,7 +26,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @inertiaHead
 </head>
-<body class="bg-slate-50 font-sans antialiased text-slate-900 selection:bg-amber-500 selection:text-white">
+<body class="bg-slate-50 font-sans antialiased text-slate-900 selection:bg-sky-500 selection:text-white">
     @inertia
 
     <!-- PWA Service Worker Registration -->

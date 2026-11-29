@@ -203,7 +203,7 @@ const formatDate = (dateStr) => {
             <!-- Top Header & Actions -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
                 <div class="flex items-start gap-3.5">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0 border border-amber-500/20">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0 border border-sky-500/20">
                         <Boxes class="w-6 h-6" />
                     </div>
                     <div>
@@ -261,9 +261,9 @@ const formatDate = (dateStr) => {
                 <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
                     <div class="flex items-center justify-between text-slate-500 mb-1.5">
                         <span class="text-xs font-semibold uppercase tracking-wider">Booked SO</span>
-                        <Clock class="w-4 h-4 text-amber-500" />
+                        <Clock class="w-4 h-4 text-sky-500" />
                     </div>
-                    <div class="text-2xl font-black text-amber-600">
+                    <div class="text-2xl font-black text-sky-600">
                         {{ (stats.total_booked_stock || 0).toLocaleString('id-ID') }}
                     </div>
                     <span class="text-[11px] text-slate-400">Tertahan di order sales</span>
@@ -287,7 +287,7 @@ const formatDate = (dateStr) => {
                         <span class="text-xs font-semibold uppercase tracking-wider">Stok Kritis</span>
                         <AlertTriangle class="w-4 h-4 text-amber-500" />
                     </div>
-                    <div class="text-2xl font-black text-amber-600">
+                    <div class="text-2xl font-black text-sky-600">
                         {{ (stats.low_stock_count || 0).toLocaleString('id-ID') }}
                     </div>
                     <span class="text-[11px] text-slate-400">&le; batas minimum stok</span>
@@ -314,7 +314,7 @@ const formatDate = (dateStr) => {
                     :class="[
                         'pb-3 text-sm font-bold flex items-center gap-2 border-b-2 transition cursor-pointer',
                         activeTab === 'inventory'
-                            ? 'border-amber-500 text-amber-600'
+                            ? 'border-sky-500 text-sky-600'
                             : 'border-transparent text-slate-500 hover:text-slate-800'
                     ]"
                 >
@@ -331,7 +331,7 @@ const formatDate = (dateStr) => {
                     :class="[
                         'pb-3 text-sm font-bold flex items-center gap-2 border-b-2 transition cursor-pointer',
                         activeTab === 'history'
-                            ? 'border-amber-500 text-amber-600'
+                            ? 'border-sky-500 text-sky-600'
                             : 'border-transparent text-slate-500 hover:text-slate-800'
                     ]"
                 >
@@ -356,7 +356,7 @@ const formatDate = (dateStr) => {
                                 v-model="searchQuery"
                                 type="text"
                                 placeholder="Cari nama barang, barcode, SKU, merk..."
-                                class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition"
+                                class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition"
                             />
                             <button 
                                 v-if="searchQuery" 
@@ -371,7 +371,7 @@ const formatDate = (dateStr) => {
                         <div class="w-full sm:w-44">
                             <select
                                 v-model="selectedCategory"
-                                class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition cursor-pointer"
+                                class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition cursor-pointer"
                             >
                                 <option value="all">Semua Kategori</option>
                                 <option v-for="cat in categories" :key="cat.id" :value="cat.id">
@@ -384,7 +384,7 @@ const formatDate = (dateStr) => {
                         <div class="w-full sm:w-40">
                             <select
                                 v-model="selectedBrand"
-                                class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition cursor-pointer"
+                                class="w-full py-2 px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition cursor-pointer"
                             >
                                 <option value="all">Semua Merk</option>
                                 <option v-for="b in brands" :key="b.id" :value="b.id">
@@ -426,8 +426,8 @@ const formatDate = (dateStr) => {
                             :class="[
                                 'px-3 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap cursor-pointer',
                                 stockStatusFilter === 'low'
-                                    ? 'bg-amber-500 text-white'
-                                    : 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+                                    ? 'bg-sky-500 text-white'
+                                    : 'bg-sky-50 text-sky-700 hover:bg-sky-100'
                             ]"
                         >
                             Kritis (&le; Min)
@@ -458,7 +458,7 @@ const formatDate = (dateStr) => {
                                     <th class="py-3.5 px-4">Nama Barang & Merk</th>
                                     <th class="py-3.5 px-4">Kategori</th>
                                     <th class="py-3.5 px-4 text-center bg-sky-50/40 text-sky-900">Stok Fisik</th>
-                                    <th class="py-3.5 px-4 text-center bg-amber-50/40 text-amber-900">Booked SO</th>
+                                    <th class="py-3.5 px-4 text-center bg-sky-50/40 text-sky-900">Booked SO</th>
                                     <th class="py-3.5 px-4 text-center bg-emerald-50/40 text-emerald-900">Sisa Tersedia</th>
                                     <th class="py-3.5 px-4 text-center">Status</th>
                                     <th class="py-3.5 px-4 text-right">Aksi</th>
@@ -495,7 +495,7 @@ const formatDate = (dateStr) => {
                                             {{ product.name }}
                                         </div>
                                         <div class="flex items-center gap-2 mt-0.5 text-xs text-slate-500">
-                                            <span v-if="product.brand" class="font-medium text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200/60">
+                                            <span v-if="product.brand" class="font-medium text-sky-700 bg-sky-50 px-1.5 py-0.2 rounded border border-sky-200/60">
                                                 {{ product.brand.name }}
                                             </span>
                                             <span class="text-slate-400">Satuan: <strong class="text-slate-600 font-semibold">{{ getBaseUnit(product) }}</strong></span>
@@ -516,17 +516,17 @@ const formatDate = (dateStr) => {
                                     </td>
 
                                     <!-- Booked SO -->
-                                    <td class="py-3.5 px-4 text-center bg-amber-50/20">
+                                    <td class="py-3.5 px-4 text-center bg-sky-50/20">
                                         <div 
                                             :class="[
                                                 'inline-flex items-center px-2.5 py-1 rounded-lg font-bold text-sm',
                                                 (Number(product.stock_booked) || 0) > 0
-                                                    ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                                                    ? 'bg-sky-100 text-sky-800 border border-sky-200'
                                                     : 'text-slate-400'
                                             ]"
                                         >
                                             {{ Number(product.stock_booked) || 0 }}
-                                            <span v-if="(Number(product.stock_booked) || 0) > 0" class="text-[10px] font-normal text-amber-700 ml-1">{{ getBaseUnit(product) }}</span>
+                                            <span v-if="(Number(product.stock_booked) || 0) > 0" class="text-[10px] font-normal text-sky-700 ml-1">{{ getBaseUnit(product) }}</span>
                                         </div>
                                     </td>
 
@@ -538,7 +538,7 @@ const formatDate = (dateStr) => {
                                                 (Number(product.stock_available) || 0) <= 0
                                                     ? 'bg-rose-50 text-rose-700 border-rose-200'
                                                     : (Number(product.stock_available) || 0) <= (Number(product.min_stock) || 0)
-                                                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                                        ? 'bg-sky-50 text-sky-800 border-sky-200'
                                                         : 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                             ]"
                                         >
@@ -557,7 +557,7 @@ const formatDate = (dateStr) => {
                                         </span>
                                         <span 
                                             v-else-if="(Number(product.stock_available) || 0) <= (Number(product.min_stock) || 0)"
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800"
+                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800"
                                         >
                                             Menipis
                                         </span>
@@ -574,7 +574,7 @@ const formatDate = (dateStr) => {
                                         <button
                                             type="button"
                                             @click="openAdjustModal(product)"
-                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-bold text-xs shadow-xs transition cursor-pointer"
                                         >
                                             <RefreshCw class="w-3.5 h-3.5" />
                                             <span>Opname / Sesuaikan</span>
@@ -696,7 +696,7 @@ const formatDate = (dateStr) => {
                 <!-- Modal Header -->
                 <div class="p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-400/30">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center border border-sky-400/30">
                             <RefreshCw class="w-5 h-5" />
                         </div>
                         <div>
@@ -717,7 +717,7 @@ const formatDate = (dateStr) => {
                     
                     <!-- Selected Product Summary Box -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-                        <div class="text-xs font-mono font-bold text-amber-700">{{ selectedProduct.sku }}</div>
+                        <div class="text-xs font-mono font-bold text-sky-700">{{ selectedProduct.sku }}</div>
                         <div class="font-bold text-slate-900 text-base leading-tight mt-0.5">{{ selectedProduct.name }}</div>
                         <div class="flex items-center gap-4 mt-3 pt-3 border-t border-slate-200 text-xs">
                             <div>
@@ -726,7 +726,7 @@ const formatDate = (dateStr) => {
                             </div>
                             <div>
                                 <span class="text-slate-500 block">Booked SO:</span>
-                                <strong class="text-amber-600 text-sm font-black">{{ selectedProduct.stock_booked }} {{ getBaseUnit(selectedProduct) }}</strong>
+                                <strong class="text-sky-600 text-sm font-black">{{ selectedProduct.stock_booked }} {{ getBaseUnit(selectedProduct) }}</strong>
                             </div>
                             <div>
                                 <span class="text-slate-500 block">Sisa Tersedia:</span>
@@ -803,12 +803,12 @@ const formatDate = (dateStr) => {
                             min="0"
                             required
                             placeholder="Masukkan jumlah..."
-                            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition"
+                            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-lg font-black text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition"
                         />
                     </div>
 
                     <!-- Preview Calculation Box -->
-                    <div class="p-3 bg-amber-50/60 border border-amber-200/80 rounded-xl text-xs space-y-1.5">
+                    <div class="p-3 bg-sky-50/60 border border-sky-200/80 rounded-xl text-xs space-y-1.5">
                         <div class="flex items-center justify-between text-slate-600">
                             <span>Estimasi Stok Fisik Baru:</span>
                             <strong class="font-black text-slate-900 text-sm">
@@ -826,7 +826,7 @@ const formatDate = (dateStr) => {
                                 {{ previewDifference > 0 ? '+' : '' }}{{ previewDifference }} {{ getBaseUnit(selectedProduct) }}
                             </strong>
                         </div>
-                        <div class="flex items-center justify-between pt-1 border-t border-amber-200/60 text-slate-700">
+                        <div class="flex items-center justify-between pt-1 border-t border-sky-200/60 text-slate-700">
                             <span>Estimasi Sisa Siap Jual (Tersedia):</span>
                             <strong class="font-black text-emerald-700 text-sm">
                                 {{ previewNewAvailableStock }} {{ getBaseUnit(selectedProduct) }}
@@ -841,7 +841,7 @@ const formatDate = (dateStr) => {
                         </label>
                         <select
                             v-model="adjustForm.location_id"
-                            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition cursor-pointer"
+                            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition cursor-pointer"
                         >
                             <option v-for="loc in locations" :key="loc.id" :value="loc.id">
                                 {{ loc.name }} ({{ loc.code }}) {{ loc.is_default ? '— Utama' : '' }}
@@ -856,7 +856,7 @@ const formatDate = (dateStr) => {
                         </label>
                         <select
                             v-model="adjustForm.reason_preset"
-                            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition cursor-pointer"
+                            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition cursor-pointer"
                         >
                             <option value="Opname Rutin Fisik">Opname Rutin Fisik</option>
                             <option value="Barang Rusak / Pecah di Rak">Barang Rusak / Pecah di Rak</option>
@@ -870,7 +870,7 @@ const formatDate = (dateStr) => {
                             v-model="adjustForm.reason_note"
                             rows="2"
                             placeholder="Tambahan keterangan atau catatan detail (opsional)..."
-                            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition"
+                            class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition"
                         ></textarea>
                     </div>
 
@@ -886,7 +886,7 @@ const formatDate = (dateStr) => {
                         <button
                             type="submit"
                             :disabled="adjustForm.processing || adjustForm.qty === ''"
-                            class="px-5 py-2 text-sm font-bold bg-amber-500 hover:bg-amber-600 active:scale-95 disabled:opacity-50 text-white rounded-xl shadow-xs transition cursor-pointer flex items-center gap-2"
+                            class="px-5 py-2 text-sm font-bold bg-sky-500 hover:bg-sky-600 active:scale-95 disabled:opacity-50 text-white rounded-xl shadow-xs transition cursor-pointer flex items-center gap-2"
                         >
                             <Check class="w-4 h-4" />
                             <span>{{ adjustForm.processing ? 'Menyimpan...' : 'Simpan Perubahan Stok' }}</span>

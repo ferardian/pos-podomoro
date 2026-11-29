@@ -6,7 +6,7 @@ import {
     LayoutDashboard, Wallet, Receipt, Package, TrendingUp, 
     ArrowUpRight, ArrowDownRight, Calendar, ShoppingCart, 
     AlertTriangle, Users, ClipboardList, Clock, CheckCircle2,
-    Sparkles, ArrowRight, RefreshCw
+    Sparkles, ArrowRight, RefreshCw, Target
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -25,6 +25,7 @@ const props = defineProps({
     criticalStockCount: Number,
     pendingOrdersCount: Number,
     recentTransactions: Array,
+    salesTargetsProgress: Array,
     user: Object,
 });
 
@@ -59,19 +60,28 @@ const reloadPage = () => {
 
         <div class="p-6 w-full space-y-6 max-w-7xl mx-auto">
             <!-- Welcome Header Banner -->
-            <div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 rounded-3xl p-6 sm:p-7 text-white shadow-lg relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1.5 relative z-10">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-emerald-100 text-xs font-bold">
-                        <Sparkles class="w-3.5 h-3.5 text-amber-300" />
-                        <span>Dasbor Ringkasan Bisnis</span>
+            <div class="bg-gradient-to-r from-sky-800 via-blue-700 to-cyan-700 rounded-3xl p-6 sm:p-7 text-white shadow-lg shadow-sky-900/15 relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4 sm:gap-5 relative z-10 min-w-0">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 p-2 shadow-md ring-2 ring-white/30 flex items-center justify-center shrink-0">
+                        <img
+                            :src="$page.props.settings?.store_logo || '/images/logo.png'"
+                            alt="Logo Podo Moro Mineral"
+                            class="w-full h-full object-contain"
+                        />
                     </div>
-                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
-                        Selamat Datang, {{ user?.name || 'Owner' }}!
-                    </h1>
-                    <p class="text-xs sm:text-sm text-emerald-100/90 flex items-center gap-1.5">
-                        <Calendar class="w-4 h-4 text-emerald-200" />
-                        <span>Ringkasan performa penjualan & operasional per <strong>{{ currentDateFormatted }}</strong></span>
-                    </p>
+                    <div class="space-y-1.5 min-w-0">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-sky-100 text-xs font-bold">
+                            <Sparkles class="w-3.5 h-3.5 text-cyan-300" />
+                            <span>Dasbor Ringkasan Bisnis</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+                            Selamat Datang, {{ user?.name || 'Owner' }}!
+                        </h1>
+                        <p class="text-xs sm:text-sm text-sky-100/90 flex items-center gap-1.5">
+                            <Calendar class="w-4 h-4 text-sky-200 shrink-0" />
+                            <span>Ringkasan performa penjualan & operasional per <strong>{{ currentDateFormatted }}</strong></span>
+                        </p>
+                    </div>
                 </div>
 
                 <div class="flex items-center gap-2 relative z-10">
@@ -85,7 +95,7 @@ const reloadPage = () => {
                     </button>
                     <Link 
                         href="/pos" 
-                        class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-4 py-2.5 rounded-2xl text-xs flex items-center gap-2 transition shadow-md active:scale-95"
+                        class="bg-cyan-300 hover:bg-cyan-200 text-sky-950 font-black px-4 py-2.5 rounded-2xl text-xs flex items-center gap-2 transition shadow-md active:scale-95"
                     >
                         <ShoppingCart class="w-4 h-4" />
                         <span>Buka Kasir POS</span>
@@ -93,14 +103,14 @@ const reloadPage = () => {
                 </div>
 
                 <!-- Decorative Background Pattern -->
-                <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -right-8 -bottom-8 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
             </div>
 
             <!-- SECTION 1: RINGKASAN HARI INI -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <h2 class="text-sm font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
                         <span>Ringkasan Hari Ini</span>
                     </h2>
                     <span class="text-[11px] font-bold text-slate-400">Live Transaksi Toko</span>
@@ -108,10 +118,10 @@ const reloadPage = () => {
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                     <!-- Pendapatan Hari Ini -->
-                    <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between hover:border-sky-300 transition">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-bold text-slate-500">Pendapatan</span>
-                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold">
                                 <Wallet class="w-4.5 h-4.5" />
                             </div>
                         </div>
@@ -140,10 +150,10 @@ const reloadPage = () => {
                     </div>
 
                     <!-- Item Terjual Hari Ini -->
-                    <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between hover:border-amber-300 transition">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between hover:border-cyan-300 transition">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-bold text-slate-500">Item Terjual</span>
-                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+                            <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold">
                                 <Package class="w-4.5 h-4.5" />
                             </div>
                         </div>
@@ -244,7 +254,7 @@ const reloadPage = () => {
                             <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Tren Penjualan (7 Hari Terakhir)</h3>
                             <p class="text-[11px] text-slate-500">Grafik omset harian kasir & delivery sales</p>
                         </div>
-                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                        <span class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
                             Live Sinkron
                         </span>
                     </div>
@@ -258,7 +268,7 @@ const reloadPage = () => {
                                 class="flex-1 flex flex-col items-center gap-2 group h-full justify-end"
                             >
                                 <!-- Value Tooltip on top of bar -->
-                                <div class="text-[9px] font-bold text-slate-600 text-center truncate max-w-full group-hover:text-emerald-700 transition">
+                                <div class="text-[9px] font-bold text-slate-600 text-center truncate max-w-full group-hover:text-sky-700 transition">
                                     {{ day.total > 0 ? (day.total >= 1000000 ? (day.total / 1000000).toFixed(1) + 'M' : (day.total / 1000).toFixed(0) + 'k') : 'Rp 0' }}
                                 </div>
 
@@ -266,7 +276,7 @@ const reloadPage = () => {
                                 <div class="w-full bg-slate-100 rounded-xl overflow-hidden flex flex-col justify-end h-32 relative">
                                     <div 
                                         :style="{ height: `${Math.max(8, (day.total / maxChartValue) * 100)}%` }"
-                                        :class="day.total > 0 ? 'bg-emerald-600 group-hover:bg-emerald-500' : 'bg-slate-200'"
+                                        :class="day.total > 0 ? 'bg-gradient-to-t from-blue-600 to-sky-400 group-hover:from-blue-500 group-hover:to-cyan-400' : 'bg-slate-200'"
                                         class="w-full rounded-xl transition-all duration-500 relative"
                                     >
                                     </div>
@@ -288,7 +298,7 @@ const reloadPage = () => {
                             <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Produk Terlaris Bulan Ini</h3>
                             <p class="text-[11px] text-slate-500">Ranking barang paling banyak terjual</p>
                         </div>
-                        <Link href="/reports" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                        <Link href="/reports" class="text-[11px] font-bold text-sky-700 hover:text-sky-800 flex items-center gap-1">
                             <span>Lihat Semua</span>
                             <ArrowRight class="w-3.5 h-3.5" />
                         </Link>
@@ -314,7 +324,7 @@ const reloadPage = () => {
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
-                                <span class="text-xs font-black text-emerald-700 font-mono">{{ formatRupiah(prod.total_revenue) }}</span>
+                                <span class="text-xs font-black text-sky-700 font-mono">{{ formatRupiah(prod.total_revenue) }}</span>
                             </div>
                         </div>
 
@@ -377,6 +387,73 @@ const reloadPage = () => {
                     </div>
                     <ArrowRight class="w-4 h-4 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition" />
                 </Link>
+            </div>
+
+            <!-- SECTION 5: PENCAPAIAN TARGET SALES BULAN INI -->
+            <div v-if="salesTargetsProgress && salesTargetsProgress.length > 0" class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                            <Target class="w-4 h-4" />
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">Pencapaian Target Sales Bulan Ini</h3>
+                            <p class="text-[11px] text-slate-500">Progres omset & kuantitas dari Sales Order berstatus Selesai</p>
+                        </div>
+                    </div>
+                    <Link
+                        v-if="user?.role === 'admin'"
+                        href="/sales-targets"
+                        class="text-[11px] font-bold text-sky-700 hover:text-sky-800 flex items-center gap-1"
+                    >
+                        <span>Kelola Target</span>
+                        <ArrowRight class="w-3.5 h-3.5" />
+                    </Link>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <div
+                        v-for="item in salesTargetsProgress"
+                        :key="item.sales_id"
+                        class="border border-slate-200/80 rounded-2xl p-4 bg-slate-50/50 space-y-2.5"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-slate-900 truncate">{{ item.sales_name }}</span>
+                            <span
+                                :class="item.is_achieved ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-sky-50 text-sky-700 border-sky-200'"
+                                class="text-[10px] font-black px-2 py-0.5 rounded-full border shrink-0"
+                            >
+                                {{ item.overall_percent }}%
+                            </span>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>Omset: <strong class="text-slate-800">{{ formatRupiah(item.actual_revenue) }}</strong></span>
+                                <span v-if="item.target_revenue > 0">/ {{ formatRupiah(item.target_revenue) }}</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div
+                                    :style="{ width: `${Math.min(100, item.revenue_percent)}%` }"
+                                    class="h-full bg-sky-600 rounded-full"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] text-slate-500">
+                                <span>Qty: <strong class="text-slate-800">{{ item.actual_qty }} unit</strong></span>
+                                <span v-if="item.target_qty > 0">/ {{ item.target_qty }} unit</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div
+                                    :style="{ width: `${Math.min(100, item.qty_percent)}%` }"
+                                    class="h-full bg-cyan-500 rounded-full"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </MainLayout>

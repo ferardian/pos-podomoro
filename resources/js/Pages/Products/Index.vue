@@ -491,7 +491,7 @@ const printPriceList = () => {
             <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 6px; margin-bottom: 8px;">
                 <div>
                     <h1 style="font-size: 14pt; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">PODO MORO MINERAL</h1>
-                    <p style="font-size: 9pt; font-weight: bold; color: #d97706;">KATALOG & DAFTAR HARGA BARANG (PRICE LIST RESMI)</p>
+                    <p style="font-size: 9pt; font-weight: bold; color: #0284c7;">KATALOG & DAFTAR HARGA BARANG (PRICE LIST RESMI)</p>
                     <p style="font-size: 7.5pt; color: #64748b;">Dokumen Backup Darurat Saat Sistem Offline</p>
                 </div>
                 <div style="text-align: right; font-size: 8pt;">
@@ -1112,7 +1112,7 @@ const printBarcodeStickers = () => {
                     font-size: 7pt !important;
                     font-weight: bold !important;
                     text-transform: uppercase !important;
-                    color: #b45309 !important;
+                    color: #0369a1 !important;
                 }
                 .pname-std {
                     font-size: 7pt !important;
@@ -1416,13 +1416,13 @@ const submitNewUnit = () => {
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                        <Package class="w-6 h-6 text-amber-600" />
+                        <Package class="w-6 h-6 text-sky-600" />
                         <span>Master Produk & Stok Opname</span>
                     </h1>
                     <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1">
                         <span>Katalog produk air minum, audit hitung fisik (Stok Opname), dan pencetakan stiker label barcode.</span>
                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 font-bold text-[11px]">
-                            <Package class="w-3 h-3 text-amber-600" />
+                            <Package class="w-3 h-3 text-sky-600" />
                             <span>Total Master: <strong>{{ products.length }}</strong> Barang</span>
                         </span>
                     </div>
@@ -1444,7 +1444,7 @@ const submitNewUnit = () => {
                         :class="activeTab === 'opname' ? 'bg-slate-900 text-white font-black' : 'text-slate-600 hover:text-slate-900'"
                         class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                     >
-                        <ClipboardCheck class="w-3.5 h-3.5 text-amber-400" />
+                        <ClipboardCheck class="w-3.5 h-3.5 text-sky-400" />
                         <span>Audit Stok Opname</span>
                     </button>
                     <button 
@@ -1462,7 +1462,7 @@ const submitNewUnit = () => {
                         :class="activeTab === 'categories_brands' ? 'bg-slate-900 text-white font-black' : 'text-slate-600 hover:text-slate-900'"
                         class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
                     >
-                        <Tag class="w-3.5 h-3.5 text-amber-400" />
+                        <Tag class="w-3.5 h-3.5 text-sky-400" />
                         <span>Kategori, Merk & Satuan</span>
                     </button>
                 </div>
@@ -1479,12 +1479,12 @@ const submitNewUnit = () => {
                                 v-model="searchQuery"
                                 type="text" 
                                 placeholder="Cari Barcode / SKU / Nama..."
-                                class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 shadow-xs"
+                                class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 shadow-xs"
                             />
                         </div>
                         <div class="px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-[11px] font-bold text-slate-700 shrink-0">
                             Total: <strong class="text-slate-900">{{ products.length }}</strong> Barang
-                            <span v-if="searchQuery.trim()" class="text-amber-700 ml-1">
+                            <span v-if="searchQuery.trim()" class="text-sky-700 ml-1">
                                 (Ditemukan {{ filteredProducts.length }})
                             </span>
                         </div>
@@ -1515,7 +1515,7 @@ const submitNewUnit = () => {
                             @click="isMasterCategoryBrandModalOpen = true"
                             class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition shadow-xs shrink-0 cursor-pointer w-full sm:w-auto justify-center"
                         >
-                            <Tag class="w-4 h-4 text-amber-500" />
+                            <Tag class="w-4 h-4 text-sky-500" />
                             <span>Kelola Master Data</span>
                         </button>
 
@@ -1524,7 +1524,7 @@ const submitNewUnit = () => {
                             @click="openAddProductModal"
                             class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition shadow-xs shrink-0 cursor-pointer w-full sm:w-auto justify-center"
                         >
-                            <PackagePlus class="w-4 h-4 text-amber-400" />
+                            <PackagePlus class="w-4 h-4 text-sky-400" />
                             <span>Tambah Barang Baru</span>
                         </button>
                     </div>
@@ -1557,7 +1557,7 @@ const submitNewUnit = () => {
                                         <div class="font-bold text-slate-900 text-xs">{{ product.name }}</div>
                                         <div class="flex items-center gap-2 mt-0.5">
                                             <span class="text-[10px] font-mono text-slate-400">{{ product.sku }}</span>
-                                            <span v-if="product.barcode" class="text-[10px] font-mono text-amber-700 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200">
+                                            <span v-if="product.barcode" class="text-[10px] font-mono text-sky-700 bg-sky-50 px-1.5 py-0.2 rounded border border-sky-200">
                                                 ||| {{ product.barcode }}
                                             </span>
                                         </div>
@@ -1581,7 +1581,7 @@ const submitNewUnit = () => {
                                             </span>
                                             <div class="text-[10px] text-slate-500 font-medium flex items-center gap-1.5">
                                                 <span>Fisik: <strong>{{ product.stock_physical }}</strong></span>
-                                                <span v-if="product.stock_booked > 0" class="text-amber-600 font-bold">
+                                                <span v-if="product.stock_booked > 0" class="text-sky-600 font-bold">
                                                     (Booked: {{ product.stock_booked }})
                                                 </span>
                                             </div>
@@ -1609,7 +1609,7 @@ const submitNewUnit = () => {
                                     </td>
                                     <td class="py-3.5 px-4 space-y-1">
                                         <div v-for="u in product.units" :key="u.id" class="text-[11px]">
-                                            <span class="text-amber-700 font-bold">{{ formatRupiah(u.price_contractor) }}</span>
+                                            <span class="text-sky-700 font-bold">{{ formatRupiah(u.price_contractor) }}</span>
                                         </div>
                                     </td>
                                     <td class="py-3.5 px-4 space-y-1">
@@ -1630,10 +1630,10 @@ const submitNewUnit = () => {
                                             </button>
                                             <button 
                                                 @click="openBarcodeModal(product)"
-                                                class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer active:scale-95"
+                                                class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer active:scale-95"
                                                 title="Cetak Stiker Barcode & Harga"
                                             >
-                                                <Barcode class="w-3.5 h-3.5 text-amber-700" />
+                                                <Barcode class="w-3.5 h-3.5 text-sky-700" />
                                                 <span>Barcode</span>
                                             </button>
                                             <button 
@@ -1656,14 +1656,14 @@ const submitNewUnit = () => {
 
             <!-- TAB 2: AUDIT STOK OPNAME KERJA TOKO -->
             <div v-if="activeTab === 'opname'" class="space-y-4">
-                <div class="bg-amber-50 border border-amber-200 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-start gap-3">
-                        <div class="w-9 h-9 rounded-2xl bg-amber-200 text-amber-800 flex items-center justify-center font-black shrink-0">
+                        <div class="w-9 h-9 rounded-2xl bg-sky-200 text-sky-800 flex items-center justify-center font-black shrink-0">
                             <ClipboardCheck class="w-5 h-5" />
                         </div>
                         <div>
-                            <h3 class="text-sm font-black text-amber-950">Lembar Kerja Audit Stok Opname (Hitung Fisik Aktual)</h3>
-                            <p class="text-xs text-amber-800 mt-0.5">
+                            <h3 class="text-sm font-black text-sky-950">Lembar Kerja Audit Stok Opname (Hitung Fisik Aktual)</h3>
+                            <p class="text-xs text-sky-800 mt-0.5">
                                 Hitung seluruh fisik barang di toko/gudang. Stok Sistem di bawah ini adalah <strong>Stok Fisik Aktual Total</strong>.
                             </p>
                         </div>
@@ -1671,7 +1671,7 @@ const submitNewUnit = () => {
 
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold text-slate-600">Filter Kategori:</span>
-                        <select v-model="opnameCategoryFilter" class="bg-white border border-amber-300 rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold">
+                        <select v-model="opnameCategoryFilter" class="bg-white border border-sky-300 rounded-xl px-3 py-1.5 text-xs text-slate-900 font-bold">
                             <option value="all">Semua Kategori</option>
                             <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
                         </select>
@@ -1707,7 +1707,7 @@ const submitNewUnit = () => {
                                             <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 font-black text-xs">
                                                 {{ product.stock_physical }} {{ product.units[0]?.unit_name }}
                                             </span>
-                                            <span v-if="product.stock_booked > 0" class="text-[9px] text-amber-700 font-bold mt-0.5">
+                                            <span v-if="product.stock_booked > 0" class="text-[9px] text-sky-700 font-bold mt-0.5">
                                                 (Di-booking SO: {{ product.stock_booked }})
                                             </span>
                                         </div>
@@ -1721,7 +1721,7 @@ const submitNewUnit = () => {
                                                 type="number"
                                                 step="0.1"
                                                 min="0"
-                                                class="w-20 bg-slate-50 border border-slate-300 focus:border-amber-500 rounded-xl px-2.5 py-1.5 text-center font-black text-xs text-slate-900"
+                                                class="w-20 bg-slate-50 border border-slate-300 focus:border-sky-500 rounded-xl px-2.5 py-1.5 text-center font-black text-xs text-slate-900"
                                             />
                                             <span class="text-[11px] text-slate-500 font-semibold">{{ product.units[0]?.unit_name }}</span>
                                         </div>
@@ -1759,7 +1759,7 @@ const submitNewUnit = () => {
                                         <button 
                                             @click="submitSingleOpname(product)"
                                             :disabled="opnameInputs[product.id]?.processing || calculateDiff(product) === 0"
-                                            :class="calculateDiff(product) !== 0 ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'"
+                                            :class="calculateDiff(product) !== 0 ? 'bg-sky-500 hover:bg-sky-600 text-white shadow-xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed'"
                                             class="px-3 py-1.5 rounded-xl font-bold text-[11px] transition flex items-center gap-1 mx-auto cursor-pointer"
                                         >
                                             <Check class="w-3.5 h-3.5" />
@@ -1844,7 +1844,7 @@ const submitNewUnit = () => {
                 <!-- Summary Header -->
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-black shrink-0">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-black shrink-0">
                             <Tag class="w-5 h-5" />
                         </div>
                         <div>
@@ -1871,7 +1871,7 @@ const submitNewUnit = () => {
                     <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs space-y-4 flex flex-col">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                             <div class="flex items-center gap-2">
-                                <Shapes class="w-4 h-4 text-amber-600" />
+                                <Shapes class="w-4 h-4 text-sky-600" />
                                 <h3 class="text-sm font-black text-slate-900">Master Kategori</h3>
                             </div>
                             <span class="text-[11px] font-bold text-slate-400">{{ filteredMasterCategories.length }} Item</span>
@@ -1884,14 +1884,14 @@ const submitNewUnit = () => {
                                 type="text"
                                 required
                                 placeholder="Nama kategori baru..."
-                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:bg-white transition"
                             />
                             <button 
                                 type="submit"
                                 :disabled="isCreatingCategory || !newCategoryNameInput.trim()"
                                 class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1 shrink-0 transition disabled:opacity-50 cursor-pointer shadow-xs"
                             >
-                                <Plus class="w-3.5 h-3.5 text-amber-400" />
+                                <Plus class="w-3.5 h-3.5 text-sky-400" />
                                 <span>{{ isCreatingCategory ? '...' : 'Tambah' }}</span>
                             </button>
                         </form>
@@ -1903,7 +1903,7 @@ const submitNewUnit = () => {
                                 v-model="masterCategorySearch"
                                 type="text"
                                 placeholder="Cari nama kategori..."
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                             />
                         </div>
 
@@ -1938,7 +1938,7 @@ const submitNewUnit = () => {
                                                 <input 
                                                     v-model="editCategoryNameInput"
                                                     type="text"
-                                                    class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none ring-1 ring-amber-300"
+                                                    class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none ring-1 ring-sky-300"
                                                     @keyup.enter="saveEditCategory(cat)"
                                                     @keyup.esc="cancelEditCategory"
                                                     autofocus
@@ -1975,7 +1975,7 @@ const submitNewUnit = () => {
                                                 <button 
                                                     @click="startEditCategory(cat, $event)"
                                                     type="button"
-                                                    class="p-1 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded transition cursor-pointer"
+                                                    class="p-1 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded transition cursor-pointer"
                                                     title="Edit Nama Kategori"
                                                 >
                                                     <Pencil class="w-3.5 h-3.5" />
@@ -2013,14 +2013,14 @@ const submitNewUnit = () => {
                                 type="text"
                                 required
                                 placeholder="Nama merk baru..."
-                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:bg-white transition"
                             />
                             <button 
                                 type="submit"
                                 :disabled="isCreatingBrand || !newBrandNameInput.trim()"
                                 class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1 shrink-0 transition disabled:opacity-50 cursor-pointer shadow-xs"
                             >
-                                <Plus class="w-3.5 h-3.5 text-amber-400" />
+                                <Plus class="w-3.5 h-3.5 text-sky-400" />
                                 <span>{{ isCreatingBrand ? '...' : 'Tambah' }}</span>
                             </button>
                         </form>
@@ -2032,7 +2032,7 @@ const submitNewUnit = () => {
                                 v-model="masterBrandSearch"
                                 type="text"
                                 placeholder="Cari nama merk / brand..."
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                             />
                         </div>
 
@@ -2067,7 +2067,7 @@ const submitNewUnit = () => {
                                                 <input 
                                                     v-model="editBrandNameInput"
                                                     type="text"
-                                                    class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none ring-1 ring-amber-300"
+                                                    class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none ring-1 ring-sky-300"
                                                     @keyup.enter="saveEditBrand(brand)"
                                                     @keyup.esc="cancelEditBrand"
                                                     autofocus
@@ -2104,7 +2104,7 @@ const submitNewUnit = () => {
                                                 <button 
                                                     @click="startEditBrand(brand, $event)"
                                                     type="button"
-                                                    class="p-1 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded transition cursor-pointer"
+                                                    class="p-1 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded transition cursor-pointer"
                                                     title="Edit Nama Merk"
                                                 >
                                                     <Pencil class="w-3.5 h-3.5" />
@@ -2142,14 +2142,14 @@ const submitNewUnit = () => {
                                 type="text"
                                 required
                                 placeholder="Nama satuan baru (misal: Roll)..."
-                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:bg-white transition"
                             />
                             <button 
                                 type="submit"
                                 :disabled="isCreatingUnit || !newUnitNameInput.trim()"
                                 class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1 shrink-0 transition disabled:opacity-50 cursor-pointer shadow-xs"
                             >
-                                <Plus class="w-3.5 h-3.5 text-amber-400" />
+                                <Plus class="w-3.5 h-3.5 text-sky-400" />
                                 <span>{{ isCreatingUnit ? '...' : 'Tambah' }}</span>
                             </button>
                         </form>
@@ -2161,7 +2161,7 @@ const submitNewUnit = () => {
                                 v-model="masterUnitSearch"
                                 type="text"
                                 placeholder="Cari nama satuan..."
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                             />
                         </div>
 
@@ -2196,7 +2196,7 @@ const submitNewUnit = () => {
                                                 <input 
                                                     v-model="editUnitNameInput"
                                                     type="text"
-                                                    class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none ring-1 ring-amber-300"
+                                                    class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none ring-1 ring-sky-300"
                                                     @keyup.enter="saveEditUnit(unit)"
                                                     @keyup.esc="cancelEditUnit"
                                                     autofocus
@@ -2233,7 +2233,7 @@ const submitNewUnit = () => {
                                                 <button 
                                                     @click="startEditUnit(unit, $event)"
                                                     type="button"
-                                                    class="p-1 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded transition cursor-pointer"
+                                                    class="p-1 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded transition cursor-pointer"
                                                     title="Edit Nama Satuan"
                                                 >
                                                     <Pencil class="w-3.5 h-3.5" />
@@ -2262,7 +2262,7 @@ const submitNewUnit = () => {
             <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                 <div class="p-5 border-b border-slate-100 flex items-center justify-between no-print bg-white">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                        <div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                             <Barcode class="w-4 h-4" />
                         </div>
                         <div>
@@ -2344,7 +2344,7 @@ const submitNewUnit = () => {
                                     <span class="text-[6.5px] font-black tracking-tight text-slate-900 uppercase truncate max-w-[65%] text-left">
                                         {{ barcodeProduct?.name }}
                                     </span>
-                                    <span class="text-[6px] text-amber-700 font-black uppercase truncate max-w-[35%] text-right">
+                                    <span class="text-[6px] text-sky-700 font-black uppercase truncate max-w-[35%] text-right">
                                         {{ barcodeProduct?.brand?.name || 'MINERAL' }}
                                     </span>
                                 </div>
@@ -2372,7 +2372,7 @@ const submitNewUnit = () => {
                             <template v-else-if="barcodePaperType === 'thermal_50x30'">
                                 <div class="w-full flex items-center justify-between border-b border-slate-200 pb-0.5 mb-0.5 leading-none">
                                     <span class="text-[9px] font-black tracking-tight text-slate-900 uppercase truncate">PODO MORO MINERAL</span>
-                                    <span class="text-[8px] text-amber-700 font-black uppercase truncate">{{ barcodeProduct?.brand?.name || 'MINERAL' }}</span>
+                                    <span class="text-[8px] text-sky-700 font-black uppercase truncate">{{ barcodeProduct?.brand?.name || 'MINERAL' }}</span>
                                 </div>
 
                                 <div class="text-[9px] font-black text-slate-900 leading-tight line-clamp-2 min-h-[22px] w-full text-center uppercase">
@@ -2400,7 +2400,7 @@ const submitNewUnit = () => {
                             <template v-else>
                                 <div class="w-full flex items-center justify-between border-b border-slate-200 pb-1 mb-1">
                                     <span class="text-[8px] font-black tracking-tight text-slate-900 uppercase truncate">PODO MORO MINERAL</span>
-                                    <span class="text-[7px] text-amber-700 font-bold uppercase truncate">{{ barcodeProduct?.brand?.name || 'MINERAL' }}</span>
+                                    <span class="text-[7px] text-sky-700 font-bold uppercase truncate">{{ barcodeProduct?.brand?.name || 'MINERAL' }}</span>
                                 </div>
 
                                 <div class="text-[9px] font-black text-slate-900 leading-tight line-clamp-2 min-h-[22px] w-full text-center">
@@ -2437,7 +2437,7 @@ const submitNewUnit = () => {
                             @click="printBarcodeStickers" 
                             class="px-6 py-2 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-md"
                         >
-                            <Printer class="w-4 h-4 text-amber-400" />
+                            <Printer class="w-4 h-4 text-sky-400" />
                             <span>Cetak Barcode</span>
                         </button>
                     </div>
@@ -2466,17 +2466,17 @@ const submitNewUnit = () => {
                                 <button 
                                     type="button" 
                                     @click="autoGenerateSku" 
-                                    class="text-[10px] font-bold text-amber-700 hover:text-amber-900 flex items-center gap-1 cursor-pointer shrink-0"
+                                    class="text-[10px] font-bold text-sky-700 hover:text-sky-900 flex items-center gap-1 cursor-pointer shrink-0"
                                     title="Generate ulang kode SKU otomatis"
                                 >
-                                    <Sparkles class="w-3 h-3 text-amber-600" />
+                                    <Sparkles class="w-3 h-3 text-sky-600" />
                                     <span>⚡ Auto SKU</span>
                                 </button>
                             </div>
                             <input 
                                 v-model="addProductForm.sku" 
                                 placeholder="Auto (misal: ELK-0001)" 
-                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs" 
+                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs" 
                             />
                         </div>
                         <div>
@@ -2495,7 +2495,7 @@ const submitNewUnit = () => {
                             <input 
                                 v-model="addProductForm.barcode" 
                                 placeholder="Scan kemasan / auto" 
-                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs" 
+                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs" 
                             />
                         </div>
                         <div>
@@ -2506,7 +2506,7 @@ const submitNewUnit = () => {
                                 v-model.number="addProductForm.stock_physical" 
                                 type="number" 
                                 placeholder="0" 
-                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-bold placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs" 
+                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-bold placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs" 
                             />
                         </div>
                     </div>
@@ -2523,7 +2523,7 @@ const submitNewUnit = () => {
                             <button 
                                 type="button"
                                 @click="isCategoryDropdownOpen = !isCategoryDropdownOpen; isBrandDropdownOpen = false;"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-amber-400 transition"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-sky-400 transition"
                             >
                                 <span class="truncate">{{ selectedCategoryName }}</span>
                                 <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -2539,7 +2539,7 @@ const submitNewUnit = () => {
                                         v-model="categorySearchQuery"
                                         type="text" 
                                         placeholder="Cari atau ketik nama kategori..."
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                     />
                                 </div>
 
@@ -2549,7 +2549,7 @@ const submitNewUnit = () => {
                                         :key="cat.id"
                                         class="group/item rounded-lg text-xs transition px-2.5 py-1.5 flex items-center justify-between"
                                         :class="[
-                                            addProductForm.category_id === cat.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                                            addProductForm.category_id === cat.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
                                         ]"
                                     >
                                         <!-- Inline Edit Mode -->
@@ -2557,7 +2557,7 @@ const submitNewUnit = () => {
                                             <input 
                                                 v-model="editCategoryNameInput"
                                                 type="text"
-                                                class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
+                                                class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
                                                 @keyup.enter="saveEditCategory(cat)"
                                                 @keyup.esc="cancelEditCategory"
                                                 autofocus
@@ -2577,11 +2577,11 @@ const submitNewUnit = () => {
                                                 <span v-if="cat.products_count !== undefined" class="text-[10px] text-slate-400 font-normal">({{ cat.products_count }})</span>
                                             </div>
                                             <div class="flex items-center gap-1 shrink-0 ml-2">
-                                                <Check v-if="addProductForm.category_id === cat.id" class="w-3.5 h-3.5 text-amber-600 mr-1" />
+                                                <Check v-if="addProductForm.category_id === cat.id" class="w-3.5 h-3.5 text-sky-600 mr-1" />
                                                 <button 
                                                     @click.stop="startEditCategory(cat, $event)" 
                                                     type="button" 
-                                                    class="p-1 text-slate-400 hover:text-amber-600 hover:bg-white rounded transition cursor-pointer" 
+                                                    class="p-1 text-slate-400 hover:text-sky-600 hover:bg-white rounded transition cursor-pointer" 
                                                     title="Edit Nama Kategori"
                                                 >
                                                     <Pencil class="w-3 h-3" />
@@ -2601,9 +2601,9 @@ const submitNewUnit = () => {
                                     <div 
                                         v-if="!isCategoryExactMatch && categorySearchQuery.trim()" 
                                         @click="createAndSelectCategory"
-                                        class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-amber-200 mt-1"
+                                        class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-sky-200 mt-1"
                                     >
-                                        <PlusCircle class="w-4 h-4 text-amber-700" />
+                                        <PlusCircle class="w-4 h-4 text-sky-700" />
                                         <span>+ Tambah Kategori: "<strong>{{ categorySearchQuery }}</strong>"</span>
                                     </div>
                                 </div>
@@ -2613,7 +2613,7 @@ const submitNewUnit = () => {
                                     <button 
                                         type="button" 
                                         @click="isMasterCategoryBrandModalOpen = true; isCategoryDropdownOpen = false; masterTab = 'categories';" 
-                                        class="text-amber-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
+                                        class="text-sky-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
                                     >
                                         <SlidersHorizontal class="w-3 h-3" />
                                         <span>Kelola Master</span>
@@ -2627,7 +2627,7 @@ const submitNewUnit = () => {
                             <button 
                                 type="button"
                                 @click="isBrandDropdownOpen = !isBrandDropdownOpen; isCategoryDropdownOpen = false;"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-amber-400 transition"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-sky-400 transition"
                             >
                                 <span class="truncate">{{ selectedBrandName }}</span>
                                 <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -2643,7 +2643,7 @@ const submitNewUnit = () => {
                                         v-model="brandSearchQuery"
                                         type="text" 
                                         placeholder="Cari atau ketik nama merk..."
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                     />
                                 </div>
 
@@ -2653,7 +2653,7 @@ const submitNewUnit = () => {
                                         :key="brand.id"
                                         class="group/item rounded-lg text-xs transition px-2.5 py-1.5 flex items-center justify-between"
                                         :class="[
-                                            addProductForm.brand_id === brand.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                                            addProductForm.brand_id === brand.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
                                         ]"
                                     >
                                         <!-- Inline Edit Mode -->
@@ -2661,7 +2661,7 @@ const submitNewUnit = () => {
                                             <input 
                                                 v-model="editBrandNameInput"
                                                 type="text"
-                                                class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
+                                                class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
                                                 @keyup.enter="saveEditBrand(brand)"
                                                 @keyup.esc="cancelEditBrand"
                                                 autofocus
@@ -2681,11 +2681,11 @@ const submitNewUnit = () => {
                                                 <span v-if="brand.products_count !== undefined" class="text-[10px] text-slate-400 font-normal">({{ brand.products_count }})</span>
                                             </div>
                                             <div class="flex items-center gap-1 shrink-0 ml-2">
-                                                <Check v-if="addProductForm.brand_id === brand.id" class="w-3.5 h-3.5 text-amber-600 mr-1" />
+                                                <Check v-if="addProductForm.brand_id === brand.id" class="w-3.5 h-3.5 text-sky-600 mr-1" />
                                                 <button 
                                                     @click.stop="startEditBrand(brand, $event)" 
                                                     type="button" 
-                                                    class="p-1 text-slate-400 hover:text-amber-600 hover:bg-white rounded transition cursor-pointer" 
+                                                    class="p-1 text-slate-400 hover:text-sky-600 hover:bg-white rounded transition cursor-pointer" 
                                                     title="Edit Nama Merk"
                                                 >
                                                     <Pencil class="w-3 h-3" />
@@ -2705,9 +2705,9 @@ const submitNewUnit = () => {
                                     <div 
                                         v-if="!isBrandExactMatch && brandSearchQuery.trim()" 
                                         @click="createAndSelectBrand"
-                                        class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-amber-200 mt-1"
+                                        class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-sky-200 mt-1"
                                     >
-                                        <PlusCircle class="w-4 h-4 text-amber-700" />
+                                        <PlusCircle class="w-4 h-4 text-sky-700" />
                                         <span>+ Tambah Merk: "<strong>{{ brandSearchQuery }}</strong>"</span>
                                     </div>
                                 </div>
@@ -2717,7 +2717,7 @@ const submitNewUnit = () => {
                                     <button 
                                         type="button" 
                                         @click="isMasterCategoryBrandModalOpen = true; isBrandDropdownOpen = false; masterTab = 'brands';" 
-                                        class="text-amber-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
+                                        class="text-sky-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
                                     >
                                         <SlidersHorizontal class="w-3 h-3" />
                                         <span>Kelola Master</span>
@@ -2737,7 +2737,7 @@ const submitNewUnit = () => {
                             <button 
                                 type="button" 
                                 @click="addUnitRow" 
-                                class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
+                                class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 hover:bg-sky-200 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
                             >
                                 <Plus class="w-3.5 h-3.5" />
                                 <span>Tambah Satuan Lain (Misal: Roll / Dus)</span>
@@ -2758,7 +2758,7 @@ const submitNewUnit = () => {
                                                 v-model="unit.unit_name" 
                                                 list="master-units-datalist"
                                                 placeholder="Pilih / ketik satuan..." 
-                                                class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold w-36 focus:outline-none focus:border-amber-500 shadow-xs" 
+                                                class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold w-36 focus:outline-none focus:border-sky-500 shadow-xs" 
                                             />
                                         </div>
                                         <span v-if="unit.is_base_unit" class="text-[9px] font-black uppercase px-2 py-0.5 bg-slate-200 text-slate-700 rounded font-mono shrink-0">Satuan Dasar</span>
@@ -2770,7 +2770,7 @@ const submitNewUnit = () => {
                                                 :key="u.id" 
                                                 type="button" 
                                                 @click="unit.unit_name = u.name" 
-                                                :class="unit.unit_name === u.name ? 'bg-amber-500 text-white font-black border-amber-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 font-medium'" 
+                                                :class="unit.unit_name === u.name ? 'bg-sky-500 text-white font-black border-sky-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 font-medium'" 
                                                 class="px-2 py-0.5 rounded-md border text-[10px] transition cursor-pointer"
                                             >
                                                 {{ u.name }}
@@ -2801,8 +2801,8 @@ const submitNewUnit = () => {
                                         <input v-model.number="unit.price_retail" type="number" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-900 font-black" />
                                     </div>
                                     <div>
-                                        <label class="block text-[10px] font-bold text-amber-700 mb-0.5">2. Bronze</label>
-                                        <input v-model.number="unit.price_technician" type="number" class="w-full bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs text-amber-900 font-black" />
+                                        <label class="block text-[10px] font-bold text-sky-700 mb-0.5">2. Bronze</label>
+                                        <input v-model.number="unit.price_technician" type="number" class="w-full bg-white border border-sky-200 rounded-lg px-2 py-1.5 text-xs text-sky-900 font-black" />
                                     </div>
                                     <div>
                                         <label class="block text-[10px] font-bold text-yellow-700 mb-0.5">3. Gold</label>
@@ -2851,7 +2851,7 @@ const submitNewUnit = () => {
                             <input 
                                 v-model="editProductForm.sku" 
                                 required 
-                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs" 
+                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs" 
                             />
                         </div>
                         <div>
@@ -2870,7 +2870,7 @@ const submitNewUnit = () => {
                             <input 
                                 v-model="editProductForm.barcode" 
                                 placeholder="Scan kemasan / auto" 
-                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs" 
+                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-mono font-bold placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs" 
                             />
                         </div>
                         <div>
@@ -2881,7 +2881,7 @@ const submitNewUnit = () => {
                                 v-model.number="editProductForm.min_stock" 
                                 type="number" 
                                 required 
-                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition text-xs" 
+                                class="w-full h-9 bg-slate-50 border border-slate-200 rounded-xl px-3 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition text-xs" 
                             />
                         </div>
                     </div>
@@ -2898,7 +2898,7 @@ const submitNewUnit = () => {
                             <button 
                                 type="button"
                                 @click="isEditCategoryDropdownOpen = !isEditCategoryDropdownOpen; isEditBrandDropdownOpen = false;"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-amber-400 transition"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-sky-400 transition"
                             >
                                 <span class="truncate">{{ selectedEditCategoryName }}</span>
                                 <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -2914,7 +2914,7 @@ const submitNewUnit = () => {
                                         v-model="editCategorySearchQuery"
                                         type="text" 
                                         placeholder="Cari atau ketik nama kategori..."
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                     />
                                 </div>
 
@@ -2924,7 +2924,7 @@ const submitNewUnit = () => {
                                         :key="cat.id"
                                         class="group/item rounded-lg text-xs transition px-2.5 py-1.5 flex items-center justify-between"
                                         :class="[
-                                            editProductForm.category_id === cat.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                                            editProductForm.category_id === cat.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
                                         ]"
                                     >
                                         <!-- Inline Edit Mode -->
@@ -2932,7 +2932,7 @@ const submitNewUnit = () => {
                                             <input 
                                                 v-model="editCategoryNameInput"
                                                 type="text"
-                                                class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
+                                                class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
                                                 @keyup.enter="saveEditCategory(cat)"
                                                 @keyup.esc="cancelEditCategory"
                                                 autofocus
@@ -2952,11 +2952,11 @@ const submitNewUnit = () => {
                                                 <span v-if="cat.products_count !== undefined" class="text-[10px] text-slate-400 font-normal">({{ cat.products_count }})</span>
                                             </div>
                                             <div class="flex items-center gap-1 shrink-0 ml-2">
-                                                <Check v-if="editProductForm.category_id === cat.id" class="w-3.5 h-3.5 text-amber-600 mr-1" />
+                                                <Check v-if="editProductForm.category_id === cat.id" class="w-3.5 h-3.5 text-sky-600 mr-1" />
                                                 <button 
                                                     @click.stop="startEditCategory(cat, $event)" 
                                                     type="button" 
-                                                    class="p-1 text-slate-400 hover:text-amber-600 hover:bg-white rounded transition cursor-pointer" 
+                                                    class="p-1 text-slate-400 hover:text-sky-600 hover:bg-white rounded transition cursor-pointer" 
                                                     title="Edit Nama Kategori"
                                                 >
                                                     <Pencil class="w-3 h-3" />
@@ -2976,9 +2976,9 @@ const submitNewUnit = () => {
                                     <div 
                                         v-if="!isEditCategoryExactMatch && editCategorySearchQuery.trim()" 
                                         @click="createAndSelectEditCategory"
-                                        class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-amber-200 mt-1"
+                                        class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-sky-200 mt-1"
                                     >
-                                        <PlusCircle class="w-4 h-4 text-amber-700" />
+                                        <PlusCircle class="w-4 h-4 text-sky-700" />
                                         <span>+ Tambah Kategori: "<strong>{{ editCategorySearchQuery }}</strong>"</span>
                                     </div>
                                 </div>
@@ -2988,7 +2988,7 @@ const submitNewUnit = () => {
                                     <button 
                                         type="button" 
                                         @click="isMasterCategoryBrandModalOpen = true; isEditCategoryDropdownOpen = false; masterTab = 'categories';" 
-                                        class="text-amber-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
+                                        class="text-sky-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
                                     >
                                         <SlidersHorizontal class="w-3 h-3" />
                                         <span>Kelola Master</span>
@@ -3002,7 +3002,7 @@ const submitNewUnit = () => {
                             <button 
                                 type="button"
                                 @click="isEditBrandDropdownOpen = !isEditBrandDropdownOpen; isEditCategoryDropdownOpen = false;"
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-amber-400 transition"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-slate-800 flex items-center justify-between hover:border-sky-400 transition"
                             >
                                 <span class="truncate">{{ selectedEditBrandName }}</span>
                                 <ChevronDown class="w-4 h-4 text-slate-400 shrink-0" />
@@ -3018,7 +3018,7 @@ const submitNewUnit = () => {
                                         v-model="editBrandSearchQuery"
                                         type="text" 
                                         placeholder="Cari atau ketik nama merk..."
-                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                     />
                                 </div>
 
@@ -3028,7 +3028,7 @@ const submitNewUnit = () => {
                                         :key="brand.id"
                                         class="group/item rounded-lg text-xs transition px-2.5 py-1.5 flex items-center justify-between"
                                         :class="[
-                                            editProductForm.brand_id === brand.id ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                                            editProductForm.brand_id === brand.id ? 'bg-sky-50 text-sky-900 font-bold' : 'text-slate-700 hover:bg-slate-50'
                                         ]"
                                     >
                                         <!-- Inline Edit Mode -->
@@ -3036,7 +3036,7 @@ const submitNewUnit = () => {
                                             <input 
                                                 v-model="editBrandNameInput"
                                                 type="text"
-                                                class="flex-1 bg-white border border-amber-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
+                                                class="flex-1 bg-white border border-sky-400 rounded px-2 py-0.5 text-xs text-slate-900 font-bold focus:outline-none"
                                                 @keyup.enter="saveEditBrand(brand)"
                                                 @keyup.esc="cancelEditBrand"
                                                 autofocus
@@ -3056,11 +3056,11 @@ const submitNewUnit = () => {
                                                 <span v-if="brand.products_count !== undefined" class="text-[10px] text-slate-400 font-normal">({{ brand.products_count }})</span>
                                             </div>
                                             <div class="flex items-center gap-1 shrink-0 ml-2">
-                                                <Check v-if="editProductForm.brand_id === brand.id" class="w-3.5 h-3.5 text-amber-600 mr-1" />
+                                                <Check v-if="editProductForm.brand_id === brand.id" class="w-3.5 h-3.5 text-sky-600 mr-1" />
                                                 <button 
                                                     @click.stop="startEditBrand(brand, $event)" 
                                                     type="button" 
-                                                    class="p-1 text-slate-400 hover:text-amber-600 hover:bg-white rounded transition cursor-pointer" 
+                                                    class="p-1 text-slate-400 hover:text-sky-600 hover:bg-white rounded transition cursor-pointer" 
                                                     title="Edit Nama Merk"
                                                 >
                                                     <Pencil class="w-3 h-3" />
@@ -3080,9 +3080,9 @@ const submitNewUnit = () => {
                                     <div 
                                         v-if="!isEditBrandExactMatch && editBrandSearchQuery.trim()" 
                                         @click="createAndSelectEditBrand"
-                                        class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-amber-200 mt-1"
+                                        class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-900 rounded-lg font-bold text-xs cursor-pointer flex items-center gap-1.5 border border-sky-200 mt-1"
                                     >
-                                        <PlusCircle class="w-4 h-4 text-amber-700" />
+                                        <PlusCircle class="w-4 h-4 text-sky-700" />
                                         <span>+ Tambah Merk: "<strong>{{ editBrandSearchQuery }}</strong>"</span>
                                     </div>
                                 </div>
@@ -3092,7 +3092,7 @@ const submitNewUnit = () => {
                                     <button 
                                         type="button" 
                                         @click="isMasterCategoryBrandModalOpen = true; isEditBrandDropdownOpen = false; masterTab = 'brands';" 
-                                        class="text-amber-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
+                                        class="text-sky-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
                                     >
                                         <SlidersHorizontal class="w-3 h-3" />
                                         <span>Kelola Master</span>
@@ -3112,7 +3112,7 @@ const submitNewUnit = () => {
                             <button 
                                 type="button" 
                                 @click="addEditUnitRow" 
-                                class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
+                                class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 hover:bg-sky-200 font-bold text-[11px] flex items-center gap-1 transition cursor-pointer"
                             >
                                 <Plus class="w-3.5 h-3.5" />
                                 <span>Tambah Satuan Lain</span>
@@ -3133,7 +3133,7 @@ const submitNewUnit = () => {
                                                 v-model="unit.unit_name" 
                                                 list="master-units-datalist"
                                                 placeholder="Pilih / ketik satuan..." 
-                                                class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold w-36 focus:outline-none focus:border-amber-500 shadow-xs" 
+                                                class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold w-36 focus:outline-none focus:border-sky-500 shadow-xs" 
                                             />
                                         </div>
                                         <span v-if="unit.is_base_unit" class="text-[9px] font-black uppercase px-2 py-0.5 bg-slate-200 text-slate-700 rounded font-mono shrink-0">Satuan Dasar</span>
@@ -3145,7 +3145,7 @@ const submitNewUnit = () => {
                                                 :key="u.id" 
                                                 type="button" 
                                                 @click="unit.unit_name = u.name" 
-                                                :class="unit.unit_name === u.name ? 'bg-amber-500 text-white font-black border-amber-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 font-medium'" 
+                                                :class="unit.unit_name === u.name ? 'bg-sky-500 text-white font-black border-sky-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100 font-medium'" 
                                                 class="px-2 py-0.5 rounded-md border text-[10px] transition cursor-pointer"
                                             >
                                                 {{ u.name }}
@@ -3176,8 +3176,8 @@ const submitNewUnit = () => {
                                         <input v-model.number="unit.price_retail" type="number" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs text-slate-900 font-black" />
                                     </div>
                                     <div>
-                                        <label class="block text-[10px] font-bold text-amber-700 mb-0.5">2. Bronze</label>
-                                        <input v-model.number="unit.price_technician" type="number" class="w-full bg-white border border-amber-200 rounded-lg px-2 py-1.5 text-xs text-amber-900 font-black" />
+                                        <label class="block text-[10px] font-bold text-sky-700 mb-0.5">2. Bronze</label>
+                                        <input v-model.number="unit.price_technician" type="number" class="w-full bg-white border border-sky-200 rounded-lg px-2 py-1.5 text-xs text-sky-900 font-black" />
                                     </div>
                                     <div>
                                         <label class="block text-[10px] font-bold text-yellow-700 mb-0.5">3. Gold</label>
@@ -3256,7 +3256,7 @@ const submitNewUnit = () => {
                             type="number"
                             step="0.1"
                             min="0.1"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-amber-500 font-bold"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-bold"
                         />
                     </div>
 
@@ -3266,7 +3266,7 @@ const submitNewUnit = () => {
                             v-model="adjustForm.reason"
                             type="text"
                             placeholder="Contoh: Barang datang dari distributor / opname..."
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                         />
                     </div>
 
@@ -3287,7 +3287,7 @@ const submitNewUnit = () => {
                 <!-- Modal Header -->
                 <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-white">
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                        <div class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                             <Tag class="w-4 h-4" />
                         </div>
                         <div>
@@ -3343,14 +3343,14 @@ const submitNewUnit = () => {
                                     type="text"
                                     required
                                     placeholder="Nama kategori baru..."
-                                    class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500 focus:bg-white"
+                                    class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:bg-white"
                                 />
                                 <button 
                                     type="submit"
                                     :disabled="isCreatingCategory || !newCategoryNameInput.trim()"
                                     class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shrink-0 transition disabled:opacity-50 cursor-pointer shadow-xs"
                                 >
-                                    <Plus class="w-3.5 h-3.5 text-amber-400" />
+                                    <Plus class="w-3.5 h-3.5 text-sky-400" />
                                     <span>{{ isCreatingCategory ? 'Menyimpan...' : 'Tambah' }}</span>
                                 </button>
                             </form>
@@ -3361,7 +3361,7 @@ const submitNewUnit = () => {
                                     v-model="masterCategorySearch"
                                     type="text"
                                     placeholder="Cari kategori..."
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                 />
                             </div>
                         </div>
@@ -3396,7 +3396,7 @@ const submitNewUnit = () => {
                                                 <input 
                                                     v-model="editCategoryNameInput"
                                                     type="text"
-                                                    class="flex-1 bg-white border border-amber-400 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold focus:outline-none ring-2 ring-amber-200"
+                                                    class="flex-1 bg-white border border-sky-400 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold focus:outline-none ring-2 ring-sky-200"
                                                     @keyup.enter="saveEditCategory(cat)"
                                                     @keyup.esc="cancelEditCategory"
                                                     autofocus
@@ -3422,7 +3422,7 @@ const submitNewUnit = () => {
                                                 <button 
                                                     @click="startEditCategory(cat, $event)"
                                                     type="button"
-                                                    class="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
+                                                    class="p-1.5 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition cursor-pointer"
                                                     title="Edit Nama Kategori"
                                                 >
                                                     <Pencil class="w-3.5 h-3.5" />
@@ -3453,14 +3453,14 @@ const submitNewUnit = () => {
                                     type="text"
                                     required
                                     placeholder="Nama merk / brand baru..."
-                                    class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500 focus:bg-white"
+                                    class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:bg-white"
                                 />
                                 <button 
                                     type="submit"
                                     :disabled="isCreatingBrand || !newBrandNameInput.trim()"
                                     class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shrink-0 transition disabled:opacity-50 cursor-pointer shadow-xs"
                                 >
-                                    <Plus class="w-3.5 h-3.5 text-amber-400" />
+                                    <Plus class="w-3.5 h-3.5 text-sky-400" />
                                     <span>{{ isCreatingBrand ? 'Menyimpan...' : 'Tambah' }}</span>
                                 </button>
                             </form>
@@ -3471,7 +3471,7 @@ const submitNewUnit = () => {
                                     v-model="masterBrandSearch"
                                     type="text"
                                     placeholder="Cari merk / brand..."
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                 />
                             </div>
                         </div>
@@ -3506,7 +3506,7 @@ const submitNewUnit = () => {
                                                 <input 
                                                     v-model="editBrandNameInput"
                                                     type="text"
-                                                    class="flex-1 bg-white border border-amber-400 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold focus:outline-none ring-2 ring-amber-200"
+                                                    class="flex-1 bg-white border border-sky-400 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold focus:outline-none ring-2 ring-sky-200"
                                                     @keyup.enter="saveEditBrand(brand)"
                                                     @keyup.esc="cancelEditBrand"
                                                     autofocus
@@ -3532,7 +3532,7 @@ const submitNewUnit = () => {
                                                 <button 
                                                     @click="startEditBrand(brand, $event)"
                                                     type="button"
-                                                    class="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
+                                                    class="p-1.5 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition cursor-pointer"
                                                     title="Edit Nama Merk"
                                                 >
                                                     <Pencil class="w-3.5 h-3.5" />
@@ -3563,14 +3563,14 @@ const submitNewUnit = () => {
                                     type="text"
                                     required
                                     placeholder="Nama satuan baru (misal: Roll / Dus)..."
-                                    class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-amber-500 focus:bg-white"
+                                    class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-900 font-semibold focus:outline-none focus:border-sky-500 focus:bg-white"
                                 />
                                 <button 
                                     type="submit"
                                     :disabled="isCreatingUnit || !newUnitNameInput.trim()"
                                     class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shrink-0 transition disabled:opacity-50 cursor-pointer shadow-xs"
                                 >
-                                    <Plus class="w-3.5 h-3.5 text-amber-400" />
+                                    <Plus class="w-3.5 h-3.5 text-sky-400" />
                                     <span>{{ isCreatingUnit ? 'Menyimpan...' : 'Tambah' }}</span>
                                 </button>
                             </form>
@@ -3581,7 +3581,7 @@ const submitNewUnit = () => {
                                     v-model="masterUnitSearch"
                                     type="text"
                                     placeholder="Cari satuan..."
-                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500"
                                 />
                             </div>
                         </div>
@@ -3616,7 +3616,7 @@ const submitNewUnit = () => {
                                                 <input 
                                                     v-model="editUnitNameInput"
                                                     type="text"
-                                                    class="flex-1 bg-white border border-amber-400 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold focus:outline-none ring-2 ring-amber-200"
+                                                    class="flex-1 bg-white border border-sky-400 rounded-lg px-2.5 py-1 text-xs text-slate-900 font-bold focus:outline-none ring-2 ring-sky-200"
                                                     @keyup.enter="saveEditUnit(unit)"
                                                     @keyup.esc="cancelEditUnit"
                                                     autofocus
@@ -3642,7 +3642,7 @@ const submitNewUnit = () => {
                                                 <button 
                                                     @click="startEditUnit(unit, $event)"
                                                     type="button"
-                                                    class="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer"
+                                                    class="p-1.5 text-slate-500 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition cursor-pointer"
                                                     title="Edit Nama Satuan"
                                                 >
                                                     <Pencil class="w-3.5 h-3.5" />

@@ -74,7 +74,7 @@ const getRoleBadgeClass = (role) => {
     switch (role) {
         case 'admin': return 'bg-rose-100 text-rose-800 border-rose-300';
         case 'kasir': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
-        case 'sales': return 'bg-amber-100 text-amber-900 border-amber-300';
+        case 'sales': return 'bg-sky-100 text-sky-900 border-sky-300';
         case 'gudang': return 'bg-indigo-100 text-indigo-800 border-indigo-300';
         default: return 'bg-slate-100 text-slate-800 border-slate-200';
     }
@@ -84,7 +84,7 @@ const getRoleAvatarBg = (role) => {
     switch (role) {
         case 'admin': return 'bg-rose-600 text-white';
         case 'kasir': return 'bg-emerald-600 text-white';
-        case 'sales': return 'bg-amber-600 text-white';
+        case 'sales': return 'bg-sky-600 text-white';
         case 'gudang': return 'bg-indigo-600 text-white';
         default: return 'bg-slate-700 text-white';
     }
@@ -200,7 +200,7 @@ const deleteUser = (user) => {
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                        <UserCog class="w-6 h-6 text-amber-600" />
+                        <UserCog class="w-6 h-6 text-sky-600" />
                         <span>Kelola Pengguna & Hak Akses Staff</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-1">
@@ -213,7 +213,7 @@ const deleteUser = (user) => {
                         @click="openAddModal"
                         class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 transition shadow-md cursor-pointer active:scale-95"
                     >
-                        <UserPlus class="w-4 h-4 text-amber-400" />
+                        <UserPlus class="w-4 h-4 text-sky-400" />
                         <span>Tambah Pengguna Baru</span>
                     </button>
                 </div>
@@ -242,12 +242,12 @@ const deleteUser = (user) => {
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold">
                         <Smartphone class="w-5 h-5" />
                     </div>
                     <div>
                         <p class="text-[10px] text-slate-500 font-bold uppercase">Sales (SO)</p>
-                        <p class="text-base font-black text-amber-700">{{ salesCount }}</p>
+                        <p class="text-base font-black text-sky-700">{{ salesCount }}</p>
                     </div>
                 </div>
 
@@ -280,7 +280,7 @@ const deleteUser = (user) => {
                         v-model="searchQuery" 
                         type="text" 
                         placeholder="Cari nama, email, atau nomor HP..." 
-                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                     />
                 </div>
 
@@ -288,7 +288,7 @@ const deleteUser = (user) => {
                     <!-- Role Filter -->
                     <select 
                         v-model="selectedRoleFilter" 
-                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-amber-500"
+                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-sky-500"
                     >
                         <option value="all">Semua Hak Akses (Role)</option>
                         <option value="admin">Administrator</option>
@@ -300,7 +300,7 @@ const deleteUser = (user) => {
                     <!-- Status Filter -->
                     <select 
                         v-model="selectedStatusFilter" 
-                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-amber-500"
+                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-sky-500"
                     >
                         <option value="all">Semua Status Akun</option>
                         <option value="active">Akun Aktif</option>
@@ -329,7 +329,7 @@ const deleteUser = (user) => {
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-1.5">
                                         <h3 class="text-sm font-black text-slate-900 truncate">{{ u.name }}</h3>
-                                        <span v-if="u.id === authUserId" class="px-1.5 py-0.2 bg-amber-100 text-amber-800 text-[9px] font-black rounded uppercase">Anda</span>
+                                        <span v-if="u.id === authUserId" class="px-1.5 py-0.2 bg-sky-100 text-sky-800 text-[9px] font-black rounded uppercase">Anda</span>
                                     </div>
                                     <span :class="[getRoleBadgeClass(u.role), 'inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-md border mt-1']">
                                         {{ getRoleLabel(u.role) }}
@@ -387,9 +387,9 @@ const deleteUser = (user) => {
                         <button 
                             @click="openResetPasswordModal(u)"
                             title="Ganti Password Akun"
-                            class="p-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold rounded-xl transition cursor-pointer"
+                            class="p-2 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold rounded-xl transition cursor-pointer"
                         >
-                            <Key class="w-3.5 h-3.5 text-amber-700" />
+                            <Key class="w-3.5 h-3.5 text-sky-700" />
                         </button>
                         <button 
                             v-if="u.id !== authUserId"
@@ -433,7 +433,7 @@ const deleteUser = (user) => {
                                 v-model="addForm.name" 
                                 required 
                                 placeholder="Contoh: Budi Santoso" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>
@@ -447,7 +447,7 @@ const deleteUser = (user) => {
                                 type="email" 
                                 required 
                                 placeholder="budi@podomoromineral.com" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>
@@ -459,7 +459,7 @@ const deleteUser = (user) => {
                             <input 
                                 v-model="addForm.phone" 
                                 placeholder="081234567890" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>
@@ -468,7 +468,7 @@ const deleteUser = (user) => {
                         <label class="block text-slate-700 font-bold mb-1">Divisi & Hak Akses (Role)</label>
                         <select 
                             v-model="addForm.role" 
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-amber-500"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-sky-500"
                         >
                             <option value="kasir">Kasir Toko (POS & Pembayaran)</option>
                             <option value="sales">Sales Lapangan (Mobile SO & Kanvaser)</option>
@@ -487,7 +487,7 @@ const deleteUser = (user) => {
                                 required 
                                 minlength="6"
                                 placeholder="Minimal 6 karakter" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-11 py-2.5 text-slate-900 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-11 py-2.5 text-slate-900 text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                             <button 
                                 type="button" 
@@ -505,7 +505,7 @@ const deleteUser = (user) => {
                             id="add_is_active" 
                             type="checkbox" 
                             v-model="addForm.is_active" 
-                            class="rounded border-slate-300 text-amber-600 focus:ring-amber-500 h-4 w-4"
+                            class="rounded border-slate-300 text-sky-600 focus:ring-sky-500 h-4 w-4"
                         />
                         <label for="add_is_active" class="text-slate-700 font-bold text-xs cursor-pointer">
                             Akun langsung aktif dan dapat digunakan untuk login
@@ -544,7 +544,7 @@ const deleteUser = (user) => {
                             <input 
                                 v-model="editForm.name" 
                                 required 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>
@@ -557,7 +557,7 @@ const deleteUser = (user) => {
                                 v-model="editForm.email" 
                                 type="email" 
                                 required 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>
@@ -569,7 +569,7 @@ const deleteUser = (user) => {
                             <input 
                                 v-model="editForm.phone" 
                                 placeholder="081234567890" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>
@@ -579,14 +579,14 @@ const deleteUser = (user) => {
                         <select 
                             v-model="editForm.role" 
                             :disabled="selectedUser?.id === authUserId"
-                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-amber-500 disabled:opacity-60"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-sky-500 disabled:opacity-60"
                         >
                             <option value="kasir">Kasir Toko (POS & Pembayaran)</option>
                             <option value="sales">Sales Lapangan (Mobile SO & Kanvaser)</option>
                             <option value="gudang">Gudang & Logistik (Stok & Penerimaan)</option>
                             <option value="admin">Administrator / Owner (Akses Penuh)</option>
                         </select>
-                        <p v-if="selectedUser?.id === authUserId" class="text-[10px] text-amber-600 mt-1 font-medium">
+                        <p v-if="selectedUser?.id === authUserId" class="text-[10px] text-sky-600 mt-1 font-medium">
                             Role akun administrator utama Anda tidak dapat diubah di sini.
                         </p>
                     </div>
@@ -597,7 +597,7 @@ const deleteUser = (user) => {
                             type="checkbox" 
                             v-model="editForm.is_active" 
                             :disabled="selectedUser?.id === authUserId"
-                            class="rounded border-slate-300 text-amber-600 focus:ring-amber-500 h-4 w-4 disabled:opacity-50"
+                            class="rounded border-slate-300 text-sky-600 focus:ring-sky-500 h-4 w-4 disabled:opacity-50"
                         />
                         <label for="edit_is_active" class="text-slate-700 font-bold text-xs cursor-pointer">
                             Status Akun Aktif
@@ -639,7 +639,7 @@ const deleteUser = (user) => {
                                 required 
                                 minlength="6"
                                 placeholder="Minimal 6 karakter" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-11 py-2.5 text-slate-900 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-11 py-2.5 text-slate-900 text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                             <button 
                                 type="button" 
@@ -662,7 +662,7 @@ const deleteUser = (user) => {
                                 required 
                                 minlength="6"
                                 placeholder="Ulangi kata sandi baru" 
-                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 text-xs focus:outline-none focus:border-amber-500 focus:bg-white transition" 
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 text-xs focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
                     </div>

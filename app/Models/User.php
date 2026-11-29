@@ -39,6 +39,11 @@ class User extends Authenticatable
         return $this->hasMany(SalesOrder::class, 'sales_id');
     }
 
+    public function salesTargets()
+    {
+        return $this->hasMany(SalesTarget::class, 'sales_id');
+    }
+
     public function transactions()
     {
         return $this->hasMany(Transaction::class, 'cashier_id');

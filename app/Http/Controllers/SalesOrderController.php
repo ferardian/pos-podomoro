@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\SalesOrder;
 use App\Models\SalesOrderItem;
+use App\Models\SalesTarget;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -44,10 +45,14 @@ class SalesOrderController extends Controller
             ->limit(20)
             ->get();
 
+        $progressList = SalesTarget::buildProgressForPeriod(now()->format('Y-m'), $user->id);
+        $myTarget = $progressList[0] ?? null;
+
         return Inertia::render('SalesOrders/MobileSales', [
             'products' => $products,
             'customers' => $customers,
             'myOrders' => $myOrders,
+            'myTarget' => $myTarget,
             'user' => $user,
         ]);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\RoleMenuRegistry;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,30 +28,41 @@ class CheckRole
             return $next($request);
         }
 
-        // Check dynamic restriction for kasir on products routes
-        if ($user->role === 'kasir' && ($request->is('products*') || $request->is('brands*') || $request->is('categories*') || $request->is('units*'))) {
-            $canAccess = \App\Models\Setting::get('kasir_can_access_products', '0');
-            if ($canAccess !== '1' && $canAccess !== true && $canAccess !== 1) {
-                return redirect()->route('pos.index')->with('error', 'Akses ditolak: Akun Kasir tidak memiliki izin untuk membuka Master Produk & Stok.');
+        // Dynamic role-based menu permission check
+        $menuKey = RoleMenuRegistry::resolveMenuKeyFromRequest($request);
+        if ($menuKey !== null) {
+            if (RoleMenuRegistry::canRoleAccessMenu($user->role, $menuKey)) {
+                return $next($request);
             }
+
+            return $this->redirectUnauthorized($user->role);
         }
 
-        // Check if user's role is in the permitted roles
+        // Fallback to static route roles if route is not mapped to a menu
         if (in_array($user->role, $roles)) {
             return $next($request);
         }
 
-        // If unauthorized, redirect to their home page based on role with warning
-        if ($user->role === 'sales') {
-            return redirect()->route('sales.index')->with('error', 'Akses ditolak: Anda tidak memiliki izin untuk membuka halaman tersebut.');
-        }
+        return $this->redirectUnauthorized($user->role);
+    }
 
-        if ($user->role === 'gudang') {
-            return redirect()->route('warehouse.inventory')->with('error', 'Akses ditolak: Staf Gudang hanya berwenang untuk Stok Gudang, Penerimaan, Transfer & Pesanan.');
-        }
+    private function redirectUnauthorized(string $role): Response
+    {
+        $allowed = RoleMenuRegistry::getAllowedMenusForRole($role);
+        $menusByKey = collect(RoleMenuRegistry::menus())->keyBy('key');
 
-        if ($user->role === 'kasir') {
-            return redirect()->route('pos.index')->with('error', 'Akses ditolak: Halaman ini hanya dapat diakses oleh Admin.');
+        $preferredOrder = match ($role) {
+            'sales' => ['mobile-sales', 'sales-orders', 'dashboard'],
+            'gudang' => ['warehouse-inventory', 'sales-orders', 'goods-receipts', 'dashboard'],
+            'kasir' => ['pos', 'dashboard', 'sales-orders'],
+            default => ['dashboard'],
+        };
+
+        foreach (array_merge($preferredOrder, $allowed) as $key) {
+            if (in_array($key, $allowed, true) && $menusByKey->has($key)) {
+                return redirect($menusByKey->get($key)['href'])
+                    ->with('error', 'Akses ditolak: Anda tidak memiliki izin untuk membuka halaman tersebut.');
+            }
         }
 
         abort(403, 'Akses ditolak: Anda tidak memiliki izin untuk mengakses halaman ini.');

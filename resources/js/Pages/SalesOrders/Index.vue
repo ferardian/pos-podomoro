@@ -136,8 +136,8 @@ const getTierLabel = (tier) => {
 const getTierBadgeClass = (tier) => {
     switch (tier) {
         case 'eceran': return 'bg-slate-100 text-slate-800 border border-slate-200';
-        case 'tukang': return 'bg-amber-100 text-amber-900 border border-amber-300';
-        case 'kontraktor': return 'bg-amber-400/20 text-amber-950 border border-amber-400';
+        case 'tukang': return 'bg-sky-100 text-sky-900 border border-sky-300';
+        case 'kontraktor': return 'bg-sky-400/20 text-sky-950 border border-sky-400';
         case 'grosir': return 'bg-sky-100 text-sky-900 border border-sky-300';
         default: return 'bg-slate-100 text-slate-800 border border-slate-200';
     }
@@ -571,7 +571,7 @@ const buildPickingSlipHtml = (order) => {
                             <img src="${storeLogo}" alt="Logo" style="width: 52px; height: 52px; object-fit: contain;" />
                             <div>
                                 <h1 style="margin: 0; font-size: 16px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">${storeName}</h1>
-                                <div style="font-size: 10px; font-weight: bold; color: #b45309; text-transform: uppercase;">Gudang & Logistik Distribusi</div>
+                                <div style="font-size: 10px; font-weight: bold; color: #0369a1; text-transform: uppercase;">Gudang & Logistik Distribusi</div>
                                 <div style="font-size: 10px; color: #475569; margin-top: 1px;">${storeAddress}</div>
                             </div>
                         </div>
@@ -1371,7 +1371,7 @@ const printDocument = (type = 'invoice') => {
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h1 class="text-xl font-black text-slate-900 flex items-center gap-2.5">
-                        <ClipboardList class="w-6 h-6 text-amber-600" />
+                        <ClipboardList class="w-6 h-6 text-sky-600" />
                         <span>Antrean Pesanan Masuk (Sales Order)</span>
                     </h1>
                     <p class="text-xs text-slate-500 mt-1">
@@ -1457,7 +1457,7 @@ const printDocument = (type = 'invoice') => {
                                 <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
                                 <span class="truncate">{{ order.customer?.address }}</span>
                             </p>
-                            <p v-if="order.notes" class="text-[11px] text-amber-700 bg-amber-50/80 p-1.5 rounded-lg italic">
+                            <p v-if="order.notes" class="text-[11px] text-sky-700 bg-sky-50/80 p-1.5 rounded-lg italic">
                                 "{{ order.notes }}"
                             </p>
                         </div>
@@ -1509,7 +1509,7 @@ const printDocument = (type = 'invoice') => {
                                             type="button"
                                             @click.stop="openEditOrderModal(order)"
                                             title="Edit rincian barang pesanan ini"
-                                            class="opacity-0 group-hover:opacity-100 p-0.5 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded transition cursor-pointer"
+                                            class="opacity-0 group-hover:opacity-100 p-0.5 text-slate-400 hover:text-sky-600 hover:bg-sky-50 rounded transition cursor-pointer"
                                         >
                                             <Edit3 class="w-3.5 h-3.5" />
                                         </button>
@@ -1527,10 +1527,10 @@ const printDocument = (type = 'invoice') => {
                             <button 
                                 v-if="!['completed', 'cancelled'].includes(order.status)"
                                 @click="openEditOrderModal(order)"
-                                class="px-2.5 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold rounded-xl text-[11px] flex items-center gap-1 border border-amber-300/80 cursor-pointer transition active:scale-95 shadow-2xs"
+                                class="px-2.5 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold rounded-xl text-[11px] flex items-center gap-1 border border-sky-300/80 cursor-pointer transition active:scale-95 shadow-2xs"
                                 title="Edit pesanan: tambah, kurangi, atau hapus barang"
                             >
-                                <Edit3 class="w-3.5 h-3.5 text-amber-600" />
+                                <Edit3 class="w-3.5 h-3.5 text-sky-600" />
                                 <span>Edit Pesanan</span>
                             </button>
 
@@ -1572,7 +1572,7 @@ const printDocument = (type = 'invoice') => {
                                     @click="confirmOrder(order.id)"
                                     class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs active:scale-95"
                                 >
-                                    <Check class="w-3.5 h-3.5 text-amber-400" />
+                                    <Check class="w-3.5 h-3.5 text-sky-400" />
                                     <span>1. Konfirmasi & Kunci Stok</span>
                                 </button>
                             </template>
@@ -1581,7 +1581,7 @@ const printDocument = (type = 'invoice') => {
                             <template v-else-if="order.status === 'confirmed' || order.status === 'processing'">
                                 <button 
                                     @click="updateStatus(order.id, 'packed')"
-                                    class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs active:scale-95"
+                                    class="px-4 py-2 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-xs active:scale-95"
                                 >
                                     <Package class="w-3.5 h-3.5" />
                                     <span>2. Selesai Packing (Siap Kirim)</span>
@@ -1638,7 +1638,7 @@ const printDocument = (type = 'invoice') => {
                 <!-- Modal Header -->
                 <div class="p-4 sm:p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/80">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-500 text-white flex items-center justify-center shadow-xs">
                             <Edit3 class="w-5 h-5" />
                         </div>
                         <div>
@@ -1681,14 +1681,14 @@ const printDocument = (type = 'invoice') => {
                             <input 
                                 type="date" 
                                 v-model="editOrderForm.delivery_date"
-                                class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-amber-500"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-sky-500"
                             />
                         </div>
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Tipe Pembayaran</span>
                             <select 
                                 v-model="editOrderForm.payment_type"
-                                class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-amber-500"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-800 focus:outline-none focus:border-sky-500"
                             >
                                 <option value="tempo">Tempo (Kredit)</option>
                                 <option value="cash">Cash (Tunai)</option>
@@ -1701,15 +1701,15 @@ const printDocument = (type = 'invoice') => {
                                 type="text" 
                                 v-model="editOrderForm.notes"
                                 placeholder="Tulis instruksi khusus (misal: kirim pagi, packing kardus aman)..."
-                                class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-amber-500"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-sky-500"
                             />
                         </div>
                     </div>
 
                     <!-- Tambah Barang Baru ke Pesanan -->
-                    <div class="p-3.5 bg-amber-50/50 border border-amber-200/80 rounded-2xl space-y-2.5">
-                        <div class="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                            <Plus class="w-4 h-4 text-amber-600" />
+                    <div class="p-3.5 bg-sky-50/50 border border-sky-200/80 rounded-2xl space-y-2.5">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-sky-900">
+                            <Plus class="w-4 h-4 text-sky-600" />
                             <span>Tambah Barang Baru ke Pesanan:</span>
                         </div>
 
@@ -1722,7 +1722,7 @@ const printDocument = (type = 'invoice') => {
                                     @focus="isAddProductDropdownOpen = true"
                                     type="text"
                                     placeholder="Ketik nama produk / barcode / SKU untuk mencari..."
-                                    class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition font-medium"
+                                    class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition font-medium"
                                 />
                             </div>
 
@@ -1736,14 +1736,14 @@ const printDocument = (type = 'invoice') => {
                                     :key="p.id"
                                     type="button"
                                     @click="selectProductToAdd(p)"
-                                    class="w-full p-2.5 text-left hover:bg-amber-50/60 flex items-center justify-between transition cursor-pointer"
+                                    class="w-full p-2.5 text-left hover:bg-sky-50/60 flex items-center justify-between transition cursor-pointer"
                                 >
                                     <div class="min-w-0 pr-2">
                                         <p class="text-xs font-bold text-slate-900 truncate">{{ p.name }}</p>
                                         <p class="text-[10px] text-slate-400">Barcode: {{ p.barcode || '-' }} &bull; Sedia: {{ p.stock_actual }}</p>
                                     </div>
                                     <div class="text-right shrink-0">
-                                        <span class="text-xs font-black text-amber-700">
+                                        <span class="text-xs font-black text-sky-700">
                                             {{ formatRupiah(getUnitPrice((p.units || [])[0], editingOrder?.customer?.tier || 'eceran')) }}
                                         </span>
                                     </div>
@@ -1752,10 +1752,10 @@ const printDocument = (type = 'invoice') => {
                         </div>
 
                         <!-- Selected Item Ready to Add Configuration -->
-                        <div v-if="selectedProductToAdd" class="p-3 bg-white border border-amber-300 rounded-xl flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+                        <div v-if="selectedProductToAdd" class="p-3 bg-white border border-sky-300 rounded-xl flex flex-wrap items-center justify-between gap-3 shadow-2xs">
                             <div class="min-w-0 flex-1">
                                 <p class="text-xs font-bold text-slate-900 truncate">{{ selectedProductToAdd.name }}</p>
-                                <p class="text-[11px] font-semibold text-amber-700">
+                                <p class="text-[11px] font-semibold text-sky-700">
                                     Harga: {{ formatRupiah(getUnitPrice(selectedUnitToAdd, editingOrder?.customer?.tier || 'eceran')) }} / {{ selectedUnitToAdd?.unit_name }}
                                 </p>
                             </div>
@@ -1765,7 +1765,7 @@ const printDocument = (type = 'invoice') => {
                                 <select 
                                     v-if="(selectedProductToAdd.units || []).length > 1"
                                     v-model="selectedUnitToAdd"
-                                    class="text-xs font-bold border border-slate-200 rounded-lg px-2 py-1.5 bg-slate-50 focus:outline-none focus:border-amber-500"
+                                    class="text-xs font-bold border border-slate-200 rounded-lg px-2 py-1.5 bg-slate-50 focus:outline-none focus:border-sky-500"
                                 >
                                     <option v-for="u in selectedProductToAdd.units" :key="u.id" :value="u">
                                         {{ u.unit_name }} ({{ formatRupiah(getUnitPrice(u, editingOrder?.customer?.tier || 'eceran')) }})
@@ -1803,7 +1803,7 @@ const printDocument = (type = 'invoice') => {
                                 <button 
                                     @click="confirmAddProductToOrder"
                                     type="button"
-                                    class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-xs transition cursor-pointer active:scale-95"
+                                    class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-xs transition cursor-pointer active:scale-95"
                                 >
                                     <Plus class="w-3.5 h-3.5" />
                                     <span>Tambah</span>
@@ -1867,7 +1867,7 @@ const printDocument = (type = 'invoice') => {
                                             @input="onEditItemPriceInput(idx)"
                                             type="number"
                                             min="0"
-                                            class="w-20 font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] text-right focus:outline-none focus:border-amber-500"
+                                            class="w-20 font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded px-1.5 py-0.5 text-[10px] text-right focus:outline-none focus:border-sky-500"
                                         />
                                     </div>
                                 </div>
@@ -1927,7 +1927,7 @@ const printDocument = (type = 'invoice') => {
                     <div class="flex items-center gap-3">
                         <div class="text-left">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Tagihan Pesanan</span>
-                            <span class="text-base sm:text-lg font-black text-amber-600">{{ formatRupiah(editOrderTotalAmount) }}</span>
+                            <span class="text-base sm:text-lg font-black text-sky-600">{{ formatRupiah(editOrderTotalAmount) }}</span>
                         </div>
                     </div>
 
@@ -1943,7 +1943,7 @@ const printDocument = (type = 'invoice') => {
                             @click="submitEditOrder"
                             :disabled="editOrderForm.processing || editOrderForm.items.length === 0"
                             type="button"
-                            class="flex-1 sm:flex-none px-5 py-2.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-black text-xs rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+                            class="flex-1 sm:flex-none px-5 py-2.5 bg-sky-500 hover:bg-sky-600 disabled:opacity-50 text-white font-black text-xs rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                         >
                             <Check class="w-4 h-4" />
                             <span>{{ editOrderForm.processing ? 'Menyimpan...' : 'Simpan Perubahan Pesanan' }}</span>
@@ -1958,7 +1958,7 @@ const printDocument = (type = 'invoice') => {
             <div class="bg-white text-slate-900 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                 <div class="p-4 border-b flex justify-between items-center no-print bg-slate-50/50">
                     <div class="flex items-center gap-2">
-                        <ClipboardList class="w-5 h-5 text-amber-600" />
+                        <ClipboardList class="w-5 h-5 text-sky-600" />
                         <div>
                             <h3 class="text-sm font-black uppercase text-slate-900">Petunjuk Ambil Barang (Picking Slip)</h3>
                             <p class="text-[10px] text-slate-500">Cek fisik barang di rak gudang sebelum dipacking & dikirim</p>
@@ -1973,7 +1973,7 @@ const printDocument = (type = 'invoice') => {
                 <div class="px-6 py-2.5 bg-slate-100 border-b border-slate-200 flex items-center justify-between no-print text-xs">
                     <div class="flex items-center gap-2">
                         <span 
-                            :class="isAllItemsChecked ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-slate-950'"
+                            :class="isAllItemsChecked ? 'bg-emerald-600 text-white' : 'bg-sky-500 text-white'"
                             class="px-2 py-0.5 rounded-full font-black text-[10px] uppercase shadow-xs flex items-center gap-1"
                         >
                             <CheckCircle2 v-if="isAllItemsChecked" class="w-3 h-3" />
@@ -1990,7 +1990,7 @@ const printDocument = (type = 'invoice') => {
                             v-if="!isAllItemsChecked"
                             @click="checkAllItems" 
                             type="button"
-                            class="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer"
+                            class="text-[11px] font-bold text-sky-700 hover:text-sky-900 underline cursor-pointer"
                         >
                             Centang Semua
                         </button>
@@ -2012,7 +2012,7 @@ const printDocument = (type = 'invoice') => {
                             <div>
                                 <h2 class="text-lg font-black tracking-tight text-slate-950 uppercase">PODO MORO MINERAL</h2>
                                 <p class="text-xs text-slate-600">Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890</p>
-                                <p class="text-[11px] text-amber-700 font-bold uppercase">Gudang & Logistik Distribusi</p>
+                                <p class="text-[11px] text-sky-700 font-bold uppercase">Gudang & Logistik Distribusi</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -2033,7 +2033,7 @@ const printDocument = (type = 'invoice') => {
                         <div>
                             <p class="text-slate-500 font-bold text-[10px] uppercase">Sales Representative:</p>
                             <p class="text-sm font-bold text-slate-900">{{ selectedOrder?.sales?.name }}</p>
-                            <p v-if="selectedOrder?.notes" class="text-amber-800 font-medium italic mt-1">"{{ selectedOrder?.notes }}"</p>
+                            <p v-if="selectedOrder?.notes" class="text-sky-800 font-medium italic mt-1">"{{ selectedOrder?.notes }}"</p>
                         </div>
                     </div>
 
@@ -2132,7 +2132,7 @@ const printDocument = (type = 'invoice') => {
 
                     <div class="flex items-center gap-2">
                         <button @click="printDocument('printable-picking')" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-md">
-                            <Printer class="w-4 h-4 text-amber-400" />
+                            <Printer class="w-4 h-4 text-sky-400" />
                             <span>Cetak Picking List</span>
                         </button>
                         <button @click="isPickingModalOpen = false" class="px-4 py-2.5 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Tutup</button>
@@ -2181,7 +2181,7 @@ const printDocument = (type = 'invoice') => {
                             <p class="text-slate-500 font-bold text-[10px] uppercase">Keterangan Pengiriman:</p>
                             <p class="text-slate-700">Sales: <strong>{{ selectedOrder?.sales?.name }}</strong></p>
                             <p class="text-slate-700">Tipe Order: <strong>Pesanan Delivery / Sales (SO)</strong></p>
-                            <p v-if="selectedOrder?.notes" class="text-amber-900 font-bold italic mt-1 bg-amber-50 p-2 rounded-xl border border-amber-200">
+                            <p v-if="selectedOrder?.notes" class="text-sky-900 font-bold italic mt-1 bg-sky-50 p-2 rounded-xl border border-sky-200">
                                 Catatan: "{{ selectedOrder?.notes }}"
                             </p>
                         </div>
@@ -2232,7 +2232,7 @@ const printDocument = (type = 'invoice') => {
 
                 <div class="p-4 bg-slate-50 border-t flex justify-end gap-2 no-print">
                     <button @click="printDocument('printable-suratjalan')" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-md">
-                        <Printer class="w-4 h-4 text-amber-400" />
+                        <Printer class="w-4 h-4 text-sky-400" />
                         <span>Cetak Surat Jalan</span>
                     </button>
                     <button @click="isSuratJalanModalOpen = false" class="px-4 py-2.5 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Tutup</button>
@@ -2423,7 +2423,7 @@ const printDocument = (type = 'invoice') => {
                             <p class="text-xs text-slate-700 font-mono font-bold mt-2">No: <strong>INV-{{ selectedOrder?.so_number }}</strong></p>
                             <p class="text-xs text-slate-600">Tanggal: {{ new Date(selectedOrder?.order_date).toLocaleDateString('id-ID') }}</p>
                             <div class="mt-1">
-                                <span class="text-[10px] uppercase px-2 py-0.5 bg-amber-100 text-amber-900 font-black rounded">
+                                <span class="text-[10px] uppercase px-2 py-0.5 bg-sky-100 text-sky-900 font-black rounded">
                                     PEMBAYARAN: {{ selectedOrder?.payment_type }}
                                 </span>
                             </div>
@@ -2496,7 +2496,7 @@ const printDocument = (type = 'invoice') => {
 
                 <div class="p-4 bg-slate-50 border-t flex justify-end gap-2 no-print">
                     <button @click="printDocument('invoice')" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center gap-2 cursor-pointer shadow-md">
-                        <Printer class="w-4 h-4 text-amber-400" />
+                        <Printer class="w-4 h-4 text-sky-400" />
                         <span>Cetak Faktur ({{ selectedInvoicePrintFormat === 'dot_matrix' ? 'Dot Matrix' : 'HVS A4' }})</span>
                     </button>
                     <button @click="isInvoiceModalOpen = false" class="px-4 py-2.5 bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">Tutup</button>
@@ -2512,13 +2512,13 @@ const printDocument = (type = 'invoice') => {
             >
                 <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full overflow-hidden flex flex-col animate-in zoom-in-95 duration-150">
                     <!-- Top Warning Banner Header -->
-                    <div class="p-6 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent border-b border-amber-100 flex items-start justify-between gap-4">
+                    <div class="p-6 bg-gradient-to-br from-sky-500/10 via-orange-500/5 to-transparent border-b border-sky-100 flex items-start justify-between gap-4">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 shrink-0">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-orange-500 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 shrink-0">
                                 <AlertTriangle class="w-6 h-6 stroke-[2.5]" />
                             </div>
                             <div>
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-sky-100 text-sky-800 border border-sky-200">
                                     Pengecekan Fisik Gudang
                                 </span>
                                 <h3 class="text-base font-black text-slate-900 mt-1">
@@ -2631,7 +2631,7 @@ const printDocument = (type = 'invoice') => {
                         <div 
                             :class="[
                                 genericConfirmData.type === 'success' ? 'bg-emerald-100 text-emerald-600 shadow-emerald-500/20' : 
-                                (genericConfirmData.type === 'danger' ? 'bg-rose-100 text-rose-600 shadow-rose-500/20' : 'bg-amber-100 text-amber-600 shadow-amber-500/20'),
+                                (genericConfirmData.type === 'danger' ? 'bg-rose-100 text-rose-600 shadow-rose-500/20' : 'bg-sky-100 text-sky-600 shadow-sky-500/20'),
                                 'w-14 h-14 rounded-2xl flex items-center justify-center mx-auto shadow-lg'
                             ]"
                         >
@@ -2672,7 +2672,7 @@ const printDocument = (type = 'invoice') => {
                             @click="genericConfirmData.onConfirm()" 
                             :class="[
                                 genericConfirmData.type === 'success' ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25' : 
-                                (genericConfirmData.type === 'danger' ? 'bg-rose-600 hover:bg-rose-700 shadow-rose-600/25' : 'bg-amber-600 hover:bg-amber-700 shadow-amber-600/25'),
+                                (genericConfirmData.type === 'danger' ? 'bg-rose-600 hover:bg-rose-700 shadow-rose-600/25' : 'bg-sky-600 hover:bg-sky-700 shadow-sky-600/25'),
                                 'px-5 py-2.5 text-white font-black rounded-xl text-xs transition cursor-pointer active:scale-95 shadow-md'
                             ]"
                         >
@@ -2689,7 +2689,7 @@ const printDocument = (type = 'invoice') => {
                 v-if="isWarningToastOpen"
                 class="fixed top-6 left-1/2 -translate-x-1/2 z-[110] bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-slate-700 animate-in fade-in slide-in-from-top-4 duration-150"
             >
-                <AlertCircle class="w-4 h-4 text-amber-400 shrink-0" />
+                <AlertCircle class="w-4 h-4 text-sky-400 shrink-0" />
                 <span>{{ warningToastMessage }}</span>
             </div>
         </Teleport>

@@ -287,7 +287,7 @@ const openReprint = (trx) => {
                             @click="applyFilters"
                             class="bg-slate-900 hover:bg-slate-800 text-white font-black px-4 py-2 rounded-2xl transition cursor-pointer flex items-center gap-1.5 shadow-xs active:scale-95 shrink-0"
                         >
-                            <Filter class="w-3.5 h-3.5 text-amber-400" />
+                            <Filter class="w-3.5 h-3.5 text-sky-400" />
                             <span>Terapkan</span>
                         </button>
                     </div>
@@ -334,7 +334,7 @@ const openReprint = (trx) => {
                         <h3 class="text-xl font-black text-emerald-700 mt-1">{{ formatRupiah(periodProfitTotal) }}</h3>
                         <p class="text-[10px] text-slate-400 font-medium mt-1">Omset dikurangi Modal HPP</p>
                     </div>
-                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
                         <TrendingUp class="w-5 h-5" />
                     </div>
                 </div>
@@ -387,12 +387,12 @@ const openReprint = (trx) => {
                         </span>
                     </div>
 
-                    <div class="bg-amber-50/50 rounded-2xl p-4 border border-amber-200/80 flex items-center justify-between">
+                    <div class="bg-sky-50/50 rounded-2xl p-4 border border-sky-200/80 flex items-center justify-between">
                         <div>
-                            <span class="text-[10px] font-bold text-amber-800 uppercase tracking-wider">3. Tempo (Piutang Pelanggan)</span>
-                            <h4 class="text-xl font-black text-amber-700 mt-0.5">{{ formatRupiah(tempoTotal) }}</h4>
+                            <span class="text-[10px] font-bold text-sky-800 uppercase tracking-wider">3. Tempo (Piutang Pelanggan)</span>
+                            <h4 class="text-xl font-black text-sky-700 mt-0.5">{{ formatRupiah(tempoTotal) }}</h4>
                         </div>
-                        <span class="text-xs font-mono font-black text-amber-800 bg-amber-100/80 px-2.5 py-1 rounded-xl border border-amber-200">
+                        <span class="text-xs font-mono font-black text-sky-800 bg-sky-100/80 px-2.5 py-1 rounded-xl border border-sky-200">
                             {{ periodSalesTotal > 0 ? Math.round((tempoTotal / periodSalesTotal) * 100) : 0 }}%
                         </span>
                     </div>
@@ -406,7 +406,7 @@ const openReprint = (trx) => {
                     :class="activeTab === 'sales' ? 'bg-slate-900 text-white font-black' : 'text-slate-600 hover:text-slate-900'"
                     class="px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0 cursor-pointer"
                 >
-                    <Receipt class="w-3.5 h-3.5 text-amber-400" />
+                    <Receipt class="w-3.5 h-3.5 text-sky-400" />
                     <span>Daftar Transaksi & Margin</span>
                 </button>
                 <button 
@@ -506,7 +506,7 @@ const openReprint = (trx) => {
                                     <span 
                                         :class="[
                                             trx.payment_method === 'cash' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 
-                                            trx.payment_method === 'transfer' ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-amber-50 text-amber-800 border-amber-200',
+                                            trx.payment_method === 'transfer' ? 'bg-blue-50 text-blue-800 border-blue-200' : 'bg-sky-50 text-sky-800 border-sky-200',
                                             'px-2 py-0.5 rounded-lg text-[10px] font-bold border capitalize inline-block'
                                         ]"
                                     >
@@ -533,7 +533,7 @@ const openReprint = (trx) => {
                                         class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[10px] flex items-center gap-1 transition cursor-pointer"
                                         title="Cetak Ulang Faktur / Struk"
                                     >
-                                        <Printer class="w-3.5 h-3.5 text-amber-600" />
+                                        <Printer class="w-3.5 h-3.5 text-sky-600" />
                                         <span>Cetak Ulang</span>
                                     </button>
                                 </td>
@@ -583,7 +583,7 @@ const openReprint = (trx) => {
                 <!-- Omset per Brand / Merk -->
                 <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs space-y-4">
                     <h3 class="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                        <Building2 class="w-4 h-4 text-amber-600" />
+                        <Building2 class="w-4 h-4 text-sky-600" />
                         <span>Penjualan per Brand / Merk Pabrikan</span>
                     </h3>
                     <div class="overflow-x-auto">
@@ -864,7 +864,7 @@ const openReprint = (trx) => {
                         @click="printReceiptDirect"
                         class="px-5 py-2 bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
                     >
-                        <Printer class="w-4 h-4 text-amber-400" />
+                        <Printer class="w-4 h-4 text-sky-400" />
                         <span>Cetak Sekarang</span>
                     </button>
                     <button 

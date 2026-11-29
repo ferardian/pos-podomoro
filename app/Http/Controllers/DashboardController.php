@@ -6,6 +6,7 @@ use App\Models\Customer;
 use App\Models\Debt;
 use App\Models\Product;
 use App\Models\SalesOrder;
+use App\Models\SalesTarget;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use Carbon\Carbon;
@@ -104,6 +105,13 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        // 7. Ringkasan Target Sales Bulan Ini (Top 5)
+        $salesTargetsProgress = array_slice(
+            SalesTarget::buildProgressForPeriod(Carbon::now()->format('Y-m')),
+            0,
+            5
+        );
+
         return Inertia::render('Dashboard', [
             'todaySales' => $todaySales,
             'todayTransactionsCount' => $todayTransactionsCount,
@@ -120,6 +128,7 @@ class DashboardController extends Controller
             'criticalStockCount' => $criticalStockCount,
             'pendingOrdersCount' => $pendingOrdersCount,
             'recentTransactions' => $recentTransactions,
+            'salesTargetsProgress' => $salesTargetsProgress,
             'user' => Auth::user(),
         ]);
     }
