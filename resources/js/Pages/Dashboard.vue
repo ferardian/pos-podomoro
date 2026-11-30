@@ -58,7 +58,7 @@ const reloadPage = () => {
     <MainLayout>
         <Head title="Dasbor Bisnis - Ringkasan Eksekutif" />
 
-        <div class="p-6 w-full space-y-6 max-w-7xl mx-auto">
+        <div class="p-4 sm:p-6 w-full space-y-6">
             <!-- Welcome Header Banner -->
             <div class="bg-gradient-to-r from-sky-800 via-blue-700 to-cyan-700 rounded-3xl p-6 sm:p-7 text-white shadow-lg shadow-sky-900/15 relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4 sm:gap-5 relative z-10 min-w-0">

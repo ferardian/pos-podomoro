@@ -198,7 +198,7 @@ const formatDate = (dateStr) => {
     <Head title="Stok Gudang & Opname" />
 
     <MainLayout>
-        <div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+        <div class="p-4 sm:p-6 lg:p-8 w-full space-y-6">
             
             <!-- Top Header & Actions -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">

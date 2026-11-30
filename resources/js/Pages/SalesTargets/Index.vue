@@ -141,7 +141,7 @@ const getStatusBadge = (row) => {
     <MainLayout>
         <Head title="Target & Performa Sales" />
 
-        <div class="p-6 max-w-7xl mx-auto space-y-6">
+        <div class="p-4 sm:p-6 w-full space-y-6">
             <!-- Header -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200 rounded-3xl p-5 shadow-xs">
                 <div class="flex items-center gap-3.5">

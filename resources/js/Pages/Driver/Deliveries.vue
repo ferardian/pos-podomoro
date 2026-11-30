@@ -96,7 +96,7 @@ const submitConfirmation = () => {
     <MainLayout>
         <Head title="Pengiriman Driver - Konfirmasi Terima & Pembayaran" />
 
-        <div class="p-4 sm:p-6 max-w-5xl mx-auto space-y-5">
+        <div class="p-4 sm:p-6 w-full space-y-5">
             <!-- Header Banner -->
             <div class="bg-gradient-to-r from-sky-800 via-blue-700 to-cyan-700 rounded-3xl p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5">
