@@ -47,6 +47,14 @@ export const PRICE_TIERS = [
         badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-300',
         activeClass: 'bg-emerald-600 text-white border-emerald-600',
     },
+    {
+        id: 'reseller_4',
+        key: 'reseller_4',
+        label: 'Reseller 4',
+        shortLabel: 'Reseller 4',
+        badgeClass: 'bg-teal-50 text-teal-800 border-teal-300',
+        activeClass: 'bg-teal-600 text-white border-teal-600',
+    },
 ];
 
 const TIER_MAP = Object.fromEntries(PRICE_TIERS.map(t => [t.id, t]));
@@ -83,7 +91,7 @@ export const getUnitPriceByTier = (unit, tier = 'ecer') => {
     }
     if (code === 'reseller_1') return Number(unit.price_technician || unit.price_retail || 0);
     if (code === 'strata') return Number(unit.price_contractor || unit.price_retail || 0);
-    if (code === 'reseller_2' || code === 'reseller_3') return Number(unit.price_wholesale || unit.price_retail || 0);
+    if (code === 'reseller_2' || code === 'reseller_3' || code === 'reseller_4') return Number(unit.price_wholesale || unit.price_retail || 0);
     return Number(unit.price_retail || 0);
 };
 
@@ -94,5 +102,6 @@ export const defaultPricesByTier = (unit = null) => ({
     reseller_1: unit ? getUnitPriceByTier(unit, 'reseller_1') : 0,
     reseller_2: unit ? getUnitPriceByTier(unit, 'reseller_2') : 0,
     reseller_3: unit ? getUnitPriceByTier(unit, 'reseller_3') : 0,
+    reseller_4: unit ? getUnitPriceByTier(unit, 'reseller_4') : 0,
 });
 

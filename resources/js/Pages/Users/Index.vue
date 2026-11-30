@@ -283,7 +283,7 @@ const deleteUser = (user) => {
                     <input 
                         v-model="searchQuery" 
                         type="text" 
-                        placeholder="Cari nama, email, atau nomor HP..." 
+                        placeholder="Cari nama, username, atau nomor HP..." 
                         class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition"
                     />
                 </div>
@@ -444,14 +444,14 @@ const deleteUser = (user) => {
                     </div>
 
                     <div>
-                        <label class="block text-slate-700 font-bold mb-1">Alamat Email (Username Login)</label>
+                        <label class="block text-slate-700 font-bold mb-1">Username / Email Login</label>
                         <div class="relative">
                             <Mail class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input 
                                 v-model="addForm.email" 
-                                type="email" 
+                                type="text" 
                                 required 
-                                placeholder="budi@podomoromineral.com" 
+                                placeholder="contoh: budi atau budi@podomoro.my.id" 
                                 class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>
@@ -556,13 +556,14 @@ const deleteUser = (user) => {
                     </div>
 
                     <div>
-                        <label class="block text-slate-700 font-bold mb-1">Alamat Email (Login)</label>
+                        <label class="block text-slate-700 font-bold mb-1">Username / Email Login</label>
                         <div class="relative">
                             <Mail class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input 
                                 v-model="editForm.email" 
-                                type="email" 
+                                type="text" 
                                 required 
+                                placeholder="contoh: budi atau budi@podomoro.my.id"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" 
                             />
                         </div>

@@ -948,9 +948,6 @@ const submitOrder = () => {
                     <div v-else class="space-y-2.5">
                         <div class="flex items-center justify-between px-1">
                             <span class="text-[11px] font-black uppercase tracking-wider text-slate-500">Target per Item Produk</span>
-                            <span v-if="myTarget.total_estimated_incentive > 0" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                Estimasi Bonus: {{ formatRupiah(myTarget.total_estimated_incentive) }}
-                            </span>
                         </div>
                         <div
                             v-for="it in myTarget.item_targets"

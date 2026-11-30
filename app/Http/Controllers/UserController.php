@@ -27,7 +27,7 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users,email',
+            'email' => ['required', 'string', 'max:255', 'regex:/^\S+$/', 'unique:users,email'],
             'phone' => 'nullable|string|max:50',
             'role' => 'required|in:admin,kasir,sales,gudang,driver',
             'password' => 'required|string|min:6',
@@ -48,7 +48,7 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'email' => ['required', 'string', 'max:255', 'regex:/^\S+$/', Rule::unique('users')->ignore($user->id)],
             'phone' => 'nullable|string|max:50',
             'role' => 'required|in:admin,kasir,sales,gudang,driver',
             'password' => 'nullable|string|min:6',

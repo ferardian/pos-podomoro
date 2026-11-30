@@ -30,7 +30,7 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
-            'tier' => 'nullable|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3',
+            'tier' => 'nullable|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3,reseller_4',
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 
@@ -117,7 +117,7 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
-            'tier' => 'required|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3',
+            'tier' => 'required|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3,reseller_4',
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 

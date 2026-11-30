@@ -49,6 +49,7 @@ class ProductUnit extends Model
             'reseller_1' => (float) ($this->price_technician ?? $this->price_retail ?? 0),
             'reseller_2' => (float) ($this->price_wholesale ?? $this->price_retail ?? 0),
             'reseller_3' => (float) ($this->price_wholesale ?? $this->price_retail ?? 0),
+            'reseller_4' => (float) ($this->price_wholesale ?? $this->price_retail ?? 0),
         ];
 
         if ($this->relationLoaded('tierPrices')) {

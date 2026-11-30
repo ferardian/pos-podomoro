@@ -31,14 +31,15 @@ const submit = () => {
             <!-- Login Form -->
             <form @submit.prevent="submit" class="space-y-4 text-xs">
                 <div>
-                    <label class="block text-slate-700 font-bold mb-1.5">Email Pengguna</label>
+                    <label class="block text-slate-700 font-bold mb-1.5">Username / Email</label>
                     <div class="relative">
                         <Mail class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                         <input 
                             v-model="form.email" 
-                            type="email" 
+                            type="text" 
+                            autocomplete="username"
                             required 
-                            placeholder="nama@podomoromineral.com"
+                            placeholder="contoh: budi atau nama@podomoro.my.id"
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white transition shadow-xs"
                         />
                     </div>

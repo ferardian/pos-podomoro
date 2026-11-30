@@ -21,22 +21,37 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'email' => 'required|string',
+            'password' => 'required|string',
         ]);
 
+        $credentials['email'] = trim($credentials['email']);
+
         if (Auth::attempt($credentials, $request->remember ?? true)) {
-            $request->session()->regenerate();
-            
             $user = Auth::user();
+            if (!$user->is_active) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun Anda sedang dinonaktifkan. Hubungi Admin.',
+                ]);
+            }
+
+            $request->session()->regenerate();
+
             if ($user->role === 'sales') {
                 return redirect()->intended(route('sales.index'));
+            }
+            if ($user->role === 'driver') {
+                return redirect()->intended(route('driver.deliveries'));
+            }
+            if ($user->role === 'gudang') {
+                return redirect()->intended(route('warehouse.inventory'));
             }
             return redirect()->intended(route('pos.index'));
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password yang Anda masukkan salah.',
+            'email' => 'Username / Email atau password yang Anda masukkan salah.',
         ]);
     }
 
