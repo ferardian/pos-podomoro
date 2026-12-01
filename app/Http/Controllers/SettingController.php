@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PriceTier;
+use App\Models\ProductUnit;
+use App\Models\ProductUnitPrice;
 use App\Models\Setting;
 use App\Support\RoleMenuRegistry;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class SettingController extends Controller
@@ -112,5 +116,84 @@ class SettingController extends Controller
         Setting::set('kasir_can_access_products', '0');
 
         return back()->with('success', 'Hak akses menu per role dikembalikan ke pengaturan default.');
+    }
+
+    public function storePriceTier(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'code' => 'nullable|string|max:50|unique:price_tiers,code',
+            'description' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0',
+            'visible_roles' => 'nullable|array',
+            'visible_roles.*' => 'in:admin,kasir,sales,gudang,driver',
+        ]);
+
+        $code = !empty($validated['code'])
+            ? Str::slug($validated['code'], '_')
+            : Str::slug($validated['name'], '_');
+
+        while (PriceTier::where('code', $code)->exists()) {
+            $code .= '_' . rand(10, 99);
+        }
+
+        $roles = array_values(array_unique(array_merge(['admin'], $validated['visible_roles'] ?? [])));
+
+        $tier = PriceTier::create([
+            'code' => $code,
+            'name' => $validated['name'],
+            'description' => $validated['description'] ?? null,
+            'sort_order' => $validated['sort_order'] ?? ((int) PriceTier::max('sort_order') + 1),
+            'visible_roles' => $roles,
+            'is_active' => true,
+        ]);
+
+        // Inisialisasi harga awal untuk semua unit produk yang sudah ada
+        foreach (ProductUnit::all(['id', 'price_retail']) as $unit) {
+            ProductUnitPrice::firstOrCreate(
+                ['product_unit_id' => $unit->id, 'price_tier_id' => $tier->id],
+                ['price' => (float) ($unit->price_retail ?? 0)]
+            );
+        }
+
+        return back()->with('success', "Strata harga '{$tier->name}' berhasil ditambahkan.");
+    }
+
+    public function updatePriceTier(Request $request, int $id)
+    {
+        $tier = PriceTier::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:100',
+            'description' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0',
+            'is_active' => 'boolean',
+            'visible_roles' => 'nullable|array',
+            'visible_roles.*' => 'in:admin,kasir,sales,gudang,driver',
+        ]);
+
+        $roles = array_values(array_unique(array_merge(['admin'], $validated['visible_roles'] ?? [])));
+
+        $tier->update([
+            'name' => $validated['name'],
+            'description' => $validated['description'] ?? null,
+            'sort_order' => $validated['sort_order'] ?? $tier->sort_order,
+            'is_active' => $validated['is_active'] ?? $tier->is_active,
+            'visible_roles' => $roles,
+        ]);
+
+        return back()->with('success', "Strata harga '{$tier->name}' berhasil diperbarui.");
+    }
+
+    public function destroyPriceTier(int $id)
+    {
+        $tier = PriceTier::findOrFail($id);
+        if ($tier->code === 'ecer') {
+            return back()->with('error', 'Strata dasar Ecer tidak boleh dihapus.');
+        }
+
+        $tier->delete();
+
+        return back()->with('success', "Strata harga '{$tier->name}' berhasil dihapus.");
     }
 }

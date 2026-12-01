@@ -2,7 +2,7 @@
 import { ref, computed, watch } from 'vue';
 import { useForm, router, Head, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
-import { PRICE_TIERS, getTierLabel, getTierBadgeClass, normalizeTierCode } from '@/utils/priceTiers';
+import { resolvePriceTiers, getTierLabel as _getTierLabel, getTierBadgeClass, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     Users, Plus, Phone, MapPin, CreditCard, DollarSign, 
     Clock, CheckCircle, X, AlertCircle, Sparkles, UserPlus,
@@ -14,6 +14,10 @@ const props = defineProps({
     customers: Array,
     user: Object,
 });
+
+const page = usePage();
+const PRICE_TIERS = computed(() => resolvePriceTiers(page.props.allPriceTiers || page.props.priceTiers));
+const getTierLabel = (tier) => _getTierLabel(tier, page.props.allPriceTiers || page.props.priceTiers);
 
 // Search and Filter state
 const searchQuery = ref('');
@@ -46,7 +50,6 @@ const showToast = (type, title, message) => {
 };
 
 // Listen to Inertia session flash messages
-const page = usePage();
 watch(() => page.props.flash, (flash) => {
     if (flash?.success) {
         showToast('success', 'Berhasil', flash.success);

@@ -47,7 +47,8 @@ class HandleInertiaRequests extends Middleware
             ],
             'user' => $request->user(),
             'settings' => fn () => Setting::getSettings(),
-            'priceTiers' => fn () => PriceTier::where('is_active', true)->orderBy('sort_order')->get(['id', 'code', 'name', 'description']),
+            'priceTiers' => fn () => PriceTier::visibleForRole($request->user()?->role),
+            'allPriceTiers' => fn () => PriceTier::orderBy('sort_order')->orderBy('id')->get(['id', 'code', 'name', 'description', 'sort_order', 'visible_roles', 'is_active']),
             'allowedMenus' => fn () => $request->user() ? RoleMenuRegistry::getAllowedMenusForRole($request->user()->role) : [],
             'pendingOrdersCount' => fn () => Auth::check() ? SalesOrder::where('status', 'pending')->count() : 0,
             'flash' => [

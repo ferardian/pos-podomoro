@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Customer;
 use App\Models\Debt;
 use App\Models\DebtPayment;
+use App\Models\PriceTier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class CustomerController extends Controller
@@ -26,11 +28,12 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
+        $validTiers = PriceTier::pluck('code')->toArray();
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
-            'tier' => 'nullable|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3,reseller_4',
+            'tier' => ['nullable', Rule::in($validTiers)],
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 
@@ -113,11 +116,12 @@ class CustomerController extends Controller
             $request->merge(['tier' => strtolower(trim((string) $request->input('tier')))]);
         }
 
+        $validTiers = PriceTier::pluck('code')->toArray();
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
-            'tier' => 'required|in:ecer,retail,strata,reseller_1,reseller_2,reseller_3,reseller_4',
+            'tier' => ['required', Rule::in($validTiers)],
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 

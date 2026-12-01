@@ -1,18 +1,79 @@
 <script setup>
-import { ref } from 'vue';
-import { useForm, router, Head } from '@inertiajs/vue3';
+import { ref, computed } from 'vue';
+import { useForm, router, usePage, Head } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { 
     Settings, Store, Phone, MapPin, Mail, FileText, 
     CreditCard, Printer, Save, CheckCircle2, ShieldAlert,
     Sparkles, Receipt, HelpCircle, Image, Upload, Trash2,
-    RefreshCw, Lock, EyeOff, ShieldCheck, KeyRound, RotateCcw
+    RefreshCw, Lock, EyeOff, ShieldCheck, KeyRound, RotateCcw,
+    Tag, Plus
 } from 'lucide-vue-next';
 
 const props = defineProps({
     settings: Object,
     roleMenuMatrix: Object,
 });
+
+const page = usePage();
+const allPriceTiers = computed(() => page.props.allPriceTiers || []);
+
+const isAddTierModalOpen = ref(false);
+const newTierForm = useForm({
+    name: '',
+    code: '',
+    description: '',
+    visible_roles: ['admin', 'kasir', 'sales'],
+});
+
+const toggleNewTierRole = (role) => {
+    if (role === 'admin') return;
+    const idx = newTierForm.visible_roles.indexOf(role);
+    if (idx > -1) newTierForm.visible_roles.splice(idx, 1);
+    else newTierForm.visible_roles.push(role);
+};
+
+const submitNewTier = () => {
+    newTierForm.post('/settings/price-tiers', {
+        preserveScroll: true,
+        onSuccess: () => {
+            isAddTierModalOpen.value = false;
+            newTierForm.reset();
+            newTierForm.visible_roles = ['admin', 'kasir', 'sales'];
+        },
+    });
+};
+
+const toggleTierVisibility = (tier, role) => {
+    if (role === 'admin') return;
+    const current = Array.isArray(tier.visible_roles) ? [...tier.visible_roles] : ['admin'];
+    const idx = current.indexOf(role);
+    if (idx > -1) current.splice(idx, 1);
+    else current.push(role);
+
+    router.put(`/settings/price-tiers/${tier.id}`, {
+        name: tier.name,
+        description: tier.description,
+        sort_order: tier.sort_order,
+        is_active: tier.is_active,
+        visible_roles: current,
+    }, { preserveScroll: true });
+};
+
+const updateTierName = (tier) => {
+    router.put(`/settings/price-tiers/${tier.id}`, {
+        name: tier.name,
+        description: tier.description,
+        sort_order: tier.sort_order,
+        is_active: tier.is_active,
+        visible_roles: tier.visible_roles || ['admin'],
+    }, { preserveScroll: true });
+};
+
+const deleteTier = (tier) => {
+    if (!confirm(`Hapus strata harga "${tier.name}"?`)) return;
+    router.delete(`/settings/price-tiers/${tier.id}`, { preserveScroll: true });
+};
 
 const menuPermForm = useForm({
     permissions: {
@@ -548,6 +609,152 @@ const submit = () => {
                         </tbody>
                     </table>
                 </div>
+            </div>
+
+            <!-- Manajemen Strata Harga & Visibilitas per Role (Dinamis) -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0">
+                            <Tag class="w-5 h-5" />
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900">Manajemen Strata Harga &amp; Visibilitas Role</h3>
+                            <p class="text-[11px] text-slate-500">
+                                Atur daftar kategori/strata harga secara dinamis serta tentukan role mana saja yang bisa melihat/memilih strata tersebut (misal Reseller 1–4 hanya untuk Owner/Admin).
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        @click="isAddTierModalOpen = true"
+                        class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black flex items-center gap-1.5 transition shadow-sm cursor-pointer shrink-0"
+                    >
+                        <Plus class="w-4 h-4" />
+                        <span>Tambah Strata Harga</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50/80 text-slate-600">
+                                <th class="text-left font-black py-3 px-4">Nama Strata Harga</th>
+                                <th class="text-left font-black py-3 px-3">Kode</th>
+                                <th class="text-center font-black py-3 px-3">Owner / Admin</th>
+                                <th class="text-center font-black py-3 px-3">Kasir</th>
+                                <th class="text-center font-black py-3 px-3">Sales</th>
+                                <th class="text-center font-black py-3 px-3">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr v-for="tier in allPriceTiers" :key="tier.id" class="hover:bg-sky-50/30 transition">
+                                <td class="py-2.5 px-4">
+                                    <div class="flex items-center gap-2">
+                                        <input
+                                            v-model="tier.name"
+                                            type="text"
+                                            class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500 w-48"
+                                        />
+                                        <button
+                                            type="button"
+                                            @click="updateTierName(tier)"
+                                            class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[10px] font-bold cursor-pointer"
+                                            title="Simpan perubahan nama"
+                                        >
+                                            Simpan
+                                        </button>
+                                    </div>
+                                </td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">{{ tier.code }}</td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <span class="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-sky-200 text-sky-800 cursor-not-allowed" title="Owner / Admin selalu melihat semua strata">
+                                        <CheckCircle2 class="w-4 h-4" />
+                                    </span>
+                                </td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <button
+                                        type="button"
+                                        @click="toggleTierVisibility(tier, 'kasir')"
+                                        :class="(tier.visible_roles || []).includes('kasir') ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-500'"
+                                        class="w-7 h-7 rounded-lg inline-flex items-center justify-center transition cursor-pointer"
+                                    >
+                                        <CheckCircle2 v-if="(tier.visible_roles || []).includes('kasir')" class="w-4 h-4" />
+                                        <span v-else class="text-[10px]">&mdash;</span>
+                                    </button>
+                                </td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <button
+                                        type="button"
+                                        @click="toggleTierVisibility(tier, 'sales')"
+                                        :class="(tier.visible_roles || []).includes('sales') ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-500'"
+                                        class="w-7 h-7 rounded-lg inline-flex items-center justify-center transition cursor-pointer"
+                                    >
+                                        <CheckCircle2 v-if="(tier.visible_roles || []).includes('sales')" class="w-4 h-4" />
+                                        <span v-else class="text-[10px]">&mdash;</span>
+                                    </button>
+                                </td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <button
+                                        v-if="tier.code !== 'ecer'"
+                                        type="button"
+                                        @click="deleteTier(tier)"
+                                        class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 cursor-pointer"
+                                        title="Hapus Strata"
+                                    >
+                                        <Trash2 class="w-4 h-4" />
+                                    </button>
+                                    <span v-else class="text-[10px] text-slate-400">Default</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Tambah Strata Harga Baru -->
+        <div v-if="isAddTierModalOpen" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white border border-slate-200 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-sky-50/60">
+                    <h3 class="text-sm font-black text-slate-900">Tambah Strata Harga Baru</h3>
+                    <button @click="isAddTierModalOpen = false" class="text-slate-400 hover:text-slate-700 cursor-pointer text-xs font-bold">Tutup</button>
+                </div>
+
+                <form @submit.prevent="submitNewTier" class="p-6 space-y-4 text-xs">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Nama Strata Harga</label>
+                        <input v-model="newTierForm.name" required placeholder="Misal: Reseller 5 / Agen Khusus" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold text-slate-900 focus:outline-none focus:border-sky-500" />
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Kode Unik (Opsional)</label>
+                        <input v-model="newTierForm.code" placeholder="Otomatis jika dikosongkan" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-mono text-slate-900 focus:outline-none focus:border-sky-500" />
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1.5">Tampil di Role Mana Saja?</label>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-800 font-bold border border-sky-200">Owner / Admin (Selalu)</span>
+                            <button
+                                v-for="r in ['kasir', 'sales']"
+                                :key="r"
+                                type="button"
+                                @click="toggleNewTierRole(r)"
+                                :class="newTierForm.visible_roles.includes(r) ? 'bg-sky-600 text-white border-sky-600 font-black' : 'bg-slate-100 text-slate-600 border-slate-200 font-bold'"
+                                class="px-3 py-1.5 rounded-xl border uppercase cursor-pointer transition"
+                            >
+                                {{ r }}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" @click="isAddTierModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold cursor-pointer">Batal</button>
+                        <button type="submit" :disabled="newTierForm.processing" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black cursor-pointer">
+                            Simpan Strata
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </MainLayout>

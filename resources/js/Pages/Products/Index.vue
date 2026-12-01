@@ -2,7 +2,7 @@
 import { ref, computed, watch, nextTick } from 'vue';
 import { useForm, router, Head, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
-import { PRICE_TIERS, getUnitPriceByTier, defaultPricesByTier } from '@/utils/priceTiers';
+import { resolvePriceTiers, getUnitPriceByTier, defaultPricesByTier as _defaultPricesByTier } from '@/utils/priceTiers';
 import JsBarcode from 'jsbarcode';
 import { 
     Package, Plus, Search, Layers, Tag, Edit3, Trash2, 
@@ -22,6 +22,8 @@ const props = defineProps({
 });
 
 const page = usePage();
+const PRICE_TIERS = computed(() => resolvePriceTiers(page.props.allPriceTiers || page.props.priceTiers));
+const defaultPricesByTier = (u = null) => _defaultPricesByTier(u, page.props.allPriceTiers || page.props.priceTiers);
 const canSeeCostPrice = computed(() => {
     const role = props.user?.role || page.props.auth?.user?.role;
     if (role === 'admin' || role === 'gudang') return true;
@@ -431,7 +433,7 @@ const printPriceList = () => {
                 }
                 rowsHtml += `
                     <td style="text-align:center; font-weight:bold; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${u.unit_name}${u.is_base_unit ? '' : ' (' + u.conversion_ratio + ')'}</td>
-                    ${PRICE_TIERS.map(t => `<td style="text-align:right; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${formatRupiahClean(getUnitPriceByTier(u, t.id))}</td>`).join('')}
+                    ${PRICE_TIERS.value.map(t => `<td style="text-align:right; padding: 4px 6px; border-right: 1px solid #cbd5e1;">${formatRupiahClean(getUnitPriceByTier(u, t.id))}</td>`).join('')}
                 </tr>
                 `;
             });
@@ -510,7 +512,7 @@ const printPriceList = () => {
                         <th style="width: 130px; text-align: left;">Kategori & Merk</th>
                         <th style="width: 48px; text-align: center;">Stok</th>
                         <th style="width: 65px; text-align: center;">Satuan</th>
-                        ${PRICE_TIERS.map((t, i) => `<th style="width: 75px; text-align: right;">${i + 1}. ${t.shortLabel}</th>`).join('')}
+                        ${PRICE_TIERS.value.map((t, i) => `<th style="width: 75px; text-align: right;">${i + 1}. ${t.shortLabel}</th>`).join('')}
                     </tr>
                 </thead>
                 <tbody>

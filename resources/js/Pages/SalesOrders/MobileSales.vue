@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { useForm, Link, router, Head } from '@inertiajs/vue3';
-import { PRICE_TIERS, getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
+import { useForm, Link, router, usePage, Head } from '@inertiajs/vue3';
+import { resolvePriceTiers, getTierLabel as _getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     Zap, Search, ShoppingBag, Plus, Minus, Trash2, User, 
     Clock, CheckCircle, ArrowLeft, ArrowRight, Phone, MapPin, 
@@ -88,15 +88,23 @@ const orderForm = useForm({
     items: [],
 });
 
-const strataList = PRICE_TIERS.map(t => ({
+const page = usePage();
+const PRICE_TIERS = computed(() => resolvePriceTiers(page.props.priceTiers));
+const getTierLabel = (tier) => _getTierLabel(tier, page.props.allPriceTiers || page.props.priceTiers);
+
+const strataList = computed(() => PRICE_TIERS.value.map(t => ({
     key: t.id,
     label: t.label,
     short: t.shortLabel,
     icon: '',
     activeClass: `${t.activeClass} shadow-xs font-black`,
-}));
+})));
 
-const selectedStrata = ref(normalizeTierCode(selectedCustomer.value?.tier));
+const selectedStrata = ref(
+    PRICE_TIERS.value.some(t => t.id === normalizeTierCode(selectedCustomer.value?.tier))
+        ? normalizeTierCode(selectedCustomer.value?.tier)
+        : (PRICE_TIERS.value[0]?.id || 'ecer')
+);
 
 const setStrata = (tierKey) => {
     triggerHaptic();

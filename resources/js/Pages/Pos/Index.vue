@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { useForm, router, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
-import { PRICE_TIERS, getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
+import { resolvePriceTiers, getTierLabel as _getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
 import { 
     Search, Barcode, ShoppingCart, Plus, Minus, Trash2, User, 
     CreditCard, DollarSign, QrCode, Clock, Printer, CheckCircle, Check,
@@ -76,7 +76,8 @@ const printFormats = [
     { id: 'invoice', label: '📄 Invoice A4', title: 'Faktur Standar Formal Kertas A4' }
 ];
 
-const priceTiers = PRICE_TIERS;
+const priceTiers = computed(() => resolvePriceTiers(page.props.priceTiers));
+const getTierLabel = (tier) => _getTierLabel(tier, page.props.allPriceTiers || page.props.priceTiers);
 
 // Payment Form
 const checkoutForm = useForm({
@@ -209,9 +210,9 @@ const setPriceTier = (tier) => {
 const selectCustomer = (cust) => {
     selectedCustomer.value = cust;
     checkoutForm.customer_id = cust.id;
-    if (cust.tier) {
-        setPriceTier(cust.tier);
-    }
+    const normTier = normalizeTierCode(cust.tier);
+    const isAllowed = priceTiers.value.some(t => t.id === normTier);
+    setPriceTier(isAllowed ? normTier : (priceTiers.value[0]?.id || 'ecer'));
     isCustomerModalOpen.value = false;
     searchCustomerQuery.value = '';
     isAddingNewCustomer.value = false;

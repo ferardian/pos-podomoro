@@ -156,6 +156,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
         Route::post('/settings/menu-permissions', [SettingController::class, 'updateMenuPermissions'])->name('settings.menuPermissions.update');
         Route::post('/settings/menu-permissions/reset', [SettingController::class, 'resetMenuPermissions'])->name('settings.menuPermissions.reset');
+        Route::post('/settings/price-tiers', [SettingController::class, 'storePriceTier'])->name('settings.priceTiers.store');
+        Route::put('/settings/price-tiers/{id}', [SettingController::class, 'updatePriceTier'])->name('settings.priceTiers.update');
+        Route::delete('/settings/price-tiers/{id}', [SettingController::class, 'destroyPriceTier'])->name('settings.priceTiers.destroy');
 
         // User & Staff Management
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
