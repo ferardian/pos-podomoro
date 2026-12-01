@@ -3,11 +3,12 @@ import { ref, computed, watch } from 'vue';
 import { useForm, router, Head, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { resolvePriceTiers, getTierLabel as _getTierLabel, getTierBadgeClass, normalizeTierCode } from '@/utils/priceTiers';
+import { buildGoogleMapsRouteUrl, parseCoordinatesFromText, captureCurrentGps } from '@/utils/maps';
 import { 
     Users, Plus, Phone, MapPin, CreditCard, DollarSign, 
     Clock, CheckCircle, X, AlertCircle, Sparkles, UserPlus,
     Search, Edit3, Trash2, ShieldAlert, ArrowUpDown, History,
-    Check, Wallet, AlertTriangle, Info, CheckCircle2
+    Check, Wallet, AlertTriangle, Info, CheckCircle2, Navigation
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -75,6 +76,9 @@ const addCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
+    latitude: null,
+    longitude: null,
+    maps_url: '',
     tier: 'ecer',
     credit_limit: 10000000,
 });
@@ -84,9 +88,35 @@ const editCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
+    latitude: null,
+    longitude: null,
+    maps_url: '',
     tier: 'ecer',
     credit_limit: 0,
 });
+
+const isCapturingGps = ref(false);
+const handleGpsCapture = async (targetForm) => {
+    isCapturingGps.value = true;
+    try {
+        const coords = await captureCurrentGps();
+        targetForm.latitude = coords.latitude;
+        targetForm.longitude = coords.longitude;
+        targetForm.maps_url = `https://www.google.com/maps/dir/?api=1&destination=${coords.latitude},${coords.longitude}`;
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        isCapturingGps.value = false;
+    }
+};
+
+const handleMapsUrlChange = (targetForm) => {
+    const parsed = parseCoordinatesFromText(targetForm.maps_url);
+    if (parsed) {
+        targetForm.latitude = parsed.latitude;
+        targetForm.longitude = parsed.longitude;
+    }
+};
 
 const adjustDebtForm = useForm({
     type: 'add', // 'add', 'deduct', 'set'
@@ -141,6 +171,9 @@ const openEditCustomer = (customer) => {
     editCustomerForm.name = customer.name;
     editCustomerForm.phone = customer.phone || '';
     editCustomerForm.address = customer.address || '';
+    editCustomerForm.latitude = customer.latitude || null;
+    editCustomerForm.longitude = customer.longitude || null;
+    editCustomerForm.maps_url = customer.maps_url || '';
     editCustomerForm.tier = normalizeTierCode(customer.tier);
     editCustomerForm.credit_limit = Number(customer.credit_limit || 0);
     isEditModalOpen.value = true;
@@ -468,6 +501,17 @@ const handleConfirmAction = () => {
 
                     <!-- Bottom Action Buttons -->
                     <div class="pt-3 border-t border-slate-100 flex items-center gap-2 mt-3">
+                        <a
+                            v-if="buildGoogleMapsRouteUrl(customer)"
+                            :href="buildGoogleMapsRouteUrl(customer)"
+                            target="_blank"
+                            rel="noopener"
+                            class="py-1.5 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold rounded-xl text-[11px] flex items-center justify-center gap-1 transition"
+                            title="Buka Rute di Google Maps"
+                        >
+                            <Navigation class="w-3.5 h-3.5" />
+                            <span>Rute</span>
+                        </a>
                         <button 
                             @click="openEditCustomer(customer)"
                             class="flex-1 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 transition cursor-pointer"
@@ -520,6 +564,33 @@ const handleConfirmAction = () => {
                         <input v-model="addCustomerForm.address" placeholder="Jl. Raya Utama No. 12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.address" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.address }}</p>
                     </div>
+                    <div class="p-3 rounded-2xl bg-sky-50/50 border border-sky-200/70 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-[11px] font-black text-sky-800 flex items-center gap-1">
+                                <MapPin class="w-3.5 h-3.5" />
+                                <span>Titik Koordinat / Google Maps</span>
+                            </label>
+                            <button
+                                type="button"
+                                @click="handleGpsCapture(addCustomerForm)"
+                                :disabled="isCapturingGps"
+                                class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            >
+                                <Navigation class="w-3 h-3" />
+                                <span>{{ isCapturingGps ? 'Mengambil...' : 'Ambil GPS Saat Ini' }}</span>
+                            </button>
+                        </div>
+                        <input
+                            v-model="addCustomerForm.maps_url"
+                            @input="handleMapsUrlChange(addCustomerForm)"
+                            placeholder="Paste link Google Maps atau -7.xxx, 112.xxx"
+                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-900 focus:outline-none focus:border-sky-500"
+                        />
+                        <div class="grid grid-cols-2 gap-2">
+                            <input v-model="addCustomerForm.latitude" type="number" step="any" placeholder="Latitude" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono" />
+                            <input v-model="addCustomerForm.longitude" type="number" step="any" placeholder="Longitude" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono" />
+                        </div>
+                    </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Klasifikasi Harga (Tier Pelanggan)</label>
                         <select v-model="addCustomerForm.tier" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
@@ -568,6 +639,33 @@ const handleConfirmAction = () => {
                         <label class="block text-slate-700 font-bold mb-1">Alamat / Lokasi</label>
                         <input v-model="editCustomerForm.address" placeholder="Jl. Raya Utama No. 12" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="editCustomerForm.errors.address" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.address }}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-sky-50/50 border border-sky-200/70 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-[11px] font-black text-sky-800 flex items-center gap-1">
+                                <MapPin class="w-3.5 h-3.5" />
+                                <span>Titik Koordinat / Google Maps</span>
+                            </label>
+                            <button
+                                type="button"
+                                @click="handleGpsCapture(editCustomerForm)"
+                                :disabled="isCapturingGps"
+                                class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            >
+                                <Navigation class="w-3 h-3" />
+                                <span>{{ isCapturingGps ? 'Mengambil...' : 'Ambil GPS Saat Ini' }}</span>
+                            </button>
+                        </div>
+                        <input
+                            v-model="editCustomerForm.maps_url"
+                            @input="handleMapsUrlChange(editCustomerForm)"
+                            placeholder="Paste link Google Maps atau -7.xxx, 112.xxx"
+                            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-900 focus:outline-none focus:border-sky-500"
+                        />
+                        <div class="grid grid-cols-2 gap-2">
+                            <input v-model="editCustomerForm.latitude" type="number" step="any" placeholder="Latitude" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono" />
+                            <input v-model="editCustomerForm.longitude" type="number" step="any" placeholder="Longitude" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono" />
+                        </div>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Klasifikasi Harga (Tier Pelanggan)</label>

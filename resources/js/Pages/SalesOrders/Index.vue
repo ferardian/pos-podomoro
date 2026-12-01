@@ -3,12 +3,13 @@ import { ref, computed, watch } from 'vue';
 import { useForm, router, Head } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
+import { buildGoogleMapsRouteUrl } from '@/utils/maps';
 import { 
     ClipboardList, CheckCircle2, Truck, Package, Clock, 
     Printer, ArrowRight, User, Phone, MapPin, Calendar, 
     AlertCircle, FileText, Check, Sparkles, Receipt, Eye, X,
     Trash2, RotateCcw, Ban, AlertTriangle, HelpCircle,
-    Edit3, Plus, Minus, Search
+    Edit3, Plus, Minus, Search, Navigation
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -1432,10 +1433,22 @@ const printDocument = (type = 'invoice') => {
                                     {{ order.customer?.tier }}
                                 </span>
                             </div>
-                            <p class="text-[11px] text-slate-500 flex items-center gap-1">
-                                <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
-                                <span class="truncate">{{ order.customer?.address }}</span>
-                            </p>
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-[11px] text-slate-500 flex items-center gap-1 min-w-0">
+                                    <MapPin class="w-3 h-3 text-slate-400 shrink-0" />
+                                    <span class="truncate">{{ order.customer?.address }}</span>
+                                </p>
+                                <a
+                                    v-if="buildGoogleMapsRouteUrl(order.customer)"
+                                    :href="buildGoogleMapsRouteUrl(order.customer)"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold flex items-center gap-1 shrink-0 transition"
+                                >
+                                    <Navigation class="w-3 h-3" />
+                                    <span>Rute Maps</span>
+                                </a>
+                            </div>
                             <p v-if="order.notes" class="text-[11px] text-sky-700 bg-sky-50/80 p-1.5 rounded-lg italic">
                                 "{{ order.notes }}"
                             </p>

@@ -2,12 +2,13 @@
 import { ref, computed, onMounted } from 'vue';
 import { useForm, Link, router, usePage, Head } from '@inertiajs/vue3';
 import { resolvePriceTiers, getTierLabel as _getTierLabel, getTierBadgeClass, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
+import { buildGoogleMapsRouteUrl, parseCoordinatesFromText, captureCurrentGps } from '@/utils/maps';
 import { 
     Zap, Search, ShoppingBag, Plus, Minus, Trash2, User, 
     Clock, CheckCircle, ArrowLeft, ArrowRight, Phone, MapPin, 
     Calendar, FileText, Send, Sparkles, Filter, ChevronRight, 
     RefreshCw, LayoutDashboard, Monitor, LogOut, Download, X, Check,
-    Edit3, AlertTriangle, RotateCcw, Target, Wallet, Package, TrendingUp
+    Edit3, AlertTriangle, RotateCcw, Target, Wallet, Package, TrendingUp, Navigation
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -31,9 +32,36 @@ const newCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
+    latitude: null,
+    longitude: null,
+    maps_url: '',
     tier: 'ecer',
     credit_limit: 0,
 });
+
+const isCapturingGps = ref(false);
+const captureSalesCustomerGps = async () => {
+    isCapturingGps.value = true;
+    try {
+        const coords = await captureCurrentGps();
+        newCustomerForm.latitude = coords.latitude;
+        newCustomerForm.longitude = coords.longitude;
+        newCustomerForm.maps_url = `https://www.google.com/maps/dir/?api=1&destination=${coords.latitude},${coords.longitude}`;
+        showToast('Lokasi GPS toko berhasil diambil!');
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        isCapturingGps.value = false;
+    }
+};
+
+const onSalesMapsInput = () => {
+    const parsed = parseCoordinatesFromText(newCustomerForm.maps_url);
+    if (parsed) {
+        newCustomerForm.latitude = parsed.latitude;
+        newCustomerForm.longitude = parsed.longitude;
+    }
+};
 const toastMessage = ref('');
 let toastTimer = null;
 
@@ -1236,6 +1264,34 @@ const submitOrder = () => {
                             placeholder="Contoh: Jl. Raya Pekalongan No. 12, Toko Sembako / Kantor Graha"
                             class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white resize-none"
                         ></textarea>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-sky-50/60 border border-sky-200 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] font-black text-sky-800 uppercase flex items-center gap-1">
+                                <MapPin class="w-3.5 h-3.5" />
+                                <span>Titik Koordinat / Maps</span>
+                            </span>
+                            <button
+                                type="button"
+                                @click="captureSalesCustomerGps"
+                                :disabled="isCapturingGps"
+                                class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                            >
+                                <Navigation class="w-3 h-3" />
+                                <span>{{ isCapturingGps ? 'Mengambil...' : 'Ambil GPS Toko' }}</span>
+                            </button>
+                        </div>
+                        <input
+                            v-model="newCustomerForm.maps_url"
+                            @input="onSalesMapsInput"
+                            type="text"
+                            placeholder="Atau paste link Google Maps / koordinat"
+                            class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] text-slate-900 focus:outline-none focus:border-sky-500"
+                        />
+                        <p v-if="newCustomerForm.latitude && newCustomerForm.longitude" class="text-[10px] font-mono text-emerald-700 font-bold">
+                            GPS: {{ newCustomerForm.latitude }}, {{ newCustomerForm.longitude }}
+                        </p>
                     </div>
 
                     <div>

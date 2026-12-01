@@ -33,6 +33,9 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'maps_url' => 'nullable|string|max:500',
             'tier' => ['nullable', Rule::in($validTiers)],
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
@@ -121,6 +124,9 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:50',
             'address' => 'nullable|string|max:500',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'maps_url' => 'nullable|string|max:500',
             'tier' => ['required', Rule::in($validTiers)],
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
