@@ -869,8 +869,8 @@ const printTransferSlip = (transfer) => {
 
                 <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-2xl text-xs">
                     <div>
-                        <span class="text-slate-400 block text-[10px] font-bold uppercase">Asal $\rightarrow$ Tujuan:</span>
-                        <span class="font-bold text-slate-900">{{ selectedTransfer.from_location?.name }} $\rightarrow$ {{ selectedTransfer.to_location?.name }}</span>
+                        <span class="text-slate-400 block text-[10px] font-bold uppercase">Asal &rarr; Tujuan:</span>
+                        <span class="font-bold text-slate-900">{{ selectedTransfer.from_location?.name }} &rarr; {{ selectedTransfer.to_location?.name }}</span>
                     </div>
                     <div>
                         <span class="text-slate-400 block text-[10px] font-bold uppercase">Tanggal & Petugas:</span>
