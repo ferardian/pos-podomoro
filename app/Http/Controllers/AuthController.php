@@ -10,10 +10,21 @@ use Inertia\Inertia;
 
 class AuthController extends Controller
 {
+    private function homeUrlForRole(string $role): string
+    {
+        return match ($role) {
+            'sales' => route('sales.index'),
+            'sales_canvasser' => route('canvasser.index'),
+            'driver' => route('driver.deliveries'),
+            'gudang' => route('warehouse.inventory'),
+            default => route('pos.index'),
+        };
+    }
+
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->intended(route('pos.index'));
+            return redirect($this->homeUrlForRole(Auth::user()->role));
         }
         return Inertia::render('Auth/Login');
     }
@@ -37,17 +48,9 @@ class AuthController extends Controller
             }
 
             $request->session()->regenerate();
+            $request->session()->forget('url.intended');
 
-            if ($user->role === 'sales') {
-                return redirect()->intended(route('sales.index'));
-            }
-            if ($user->role === 'driver') {
-                return redirect()->intended(route('driver.deliveries'));
-            }
-            if ($user->role === 'gudang') {
-                return redirect()->intended(route('warehouse.inventory'));
-            }
-            return redirect()->intended(route('pos.index'));
+            return redirect($this->homeUrlForRole($user->role));
         }
 
         return back()->withErrors([
@@ -62,10 +65,7 @@ class AuthController extends Controller
         if ($user) {
             Auth::login($user);
             $request->session()->regenerate();
-            if ($user->role === 'sales') {
-                return redirect()->route('sales.index');
-            }
-            return redirect()->route('pos.index');
+            return redirect($this->homeUrlForRole($user->role));
         }
         return back();
     }
