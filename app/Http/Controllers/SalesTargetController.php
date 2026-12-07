@@ -22,7 +22,7 @@ class SalesTargetController extends Controller
         }
 
         $targets = SalesTarget::buildProgressForPeriod($month);
-        $salesUsers = User::where('role', 'sales')->orderBy('name')->get(['id', 'name', 'phone', 'is_active']);
+        $salesUsers = User::whereIn('role', ['sales', 'sales_canvasser'])->orderBy('name')->get(['id', 'name', 'phone', 'role', 'is_active']);
         $products = Product::with('units:id,product_id,unit_name,is_base_unit')
             ->orderBy('name')
             ->get(['id', 'name', 'sku']);

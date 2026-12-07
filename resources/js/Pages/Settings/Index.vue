@@ -23,7 +23,7 @@ const newTierForm = useForm({
     name: '',
     code: '',
     description: '',
-    visible_roles: ['admin', 'kasir', 'sales'],
+    visible_roles: ['admin', 'kasir', 'sales', 'sales_canvasser'],
 });
 
 const toggleNewTierRole = (role) => {
@@ -39,7 +39,7 @@ const submitNewTier = () => {
         onSuccess: () => {
             isAddTierModalOpen.value = false;
             newTierForm.reset();
-            newTierForm.visible_roles = ['admin', 'kasir', 'sales'];
+            newTierForm.visible_roles = ['admin', 'kasir', 'sales', 'sales_canvasser'];
         },
     });
 };
@@ -80,11 +80,16 @@ const menuPermForm = useForm({
         kasir: [...(props.roleMenuMatrix?.permissions?.kasir || [])],
         gudang: [...(props.roleMenuMatrix?.permissions?.gudang || [])],
         sales: [...(props.roleMenuMatrix?.permissions?.sales || [])],
+        sales_canvasser: [...(props.roleMenuMatrix?.permissions?.sales_canvasser || [])],
+        driver: [...(props.roleMenuMatrix?.permissions?.driver || [])],
     },
 });
 
 const toggleMenuRole = (roleKey, menuKey) => {
     if (roleKey === 'admin') return;
+    if (!menuPermForm.permissions[roleKey]) {
+        menuPermForm.permissions[roleKey] = [];
+    }
     const list = menuPermForm.permissions[roleKey];
     const idx = list.indexOf(menuKey);
     if (idx > -1) {
@@ -644,7 +649,8 @@ const submit = () => {
                                 <th class="text-left font-black py-3 px-3">Kode</th>
                                 <th class="text-center font-black py-3 px-3">Owner / Admin</th>
                                 <th class="text-center font-black py-3 px-3">Kasir</th>
-                                <th class="text-center font-black py-3 px-3">Sales</th>
+                                <th class="text-center font-black py-3 px-3">Sales TO</th>
+                                <th class="text-center font-black py-3 px-3">Sales Canvasser</th>
                                 <th class="text-center font-black py-3 px-3">Aksi</th>
                             </tr>
                         </thead>
@@ -697,6 +703,17 @@ const submit = () => {
                                 </td>
                                 <td class="py-2.5 px-3 text-center">
                                     <button
+                                        type="button"
+                                        @click="toggleTierVisibility(tier, 'sales_canvasser')"
+                                        :class="(tier.visible_roles || []).includes('sales_canvasser') ? 'bg-sky-600 hover:bg-sky-700 text-white' : 'bg-slate-200 hover:bg-slate-300 text-slate-500'"
+                                        class="w-7 h-7 rounded-lg inline-flex items-center justify-center transition cursor-pointer"
+                                    >
+                                        <CheckCircle2 v-if="(tier.visible_roles || []).includes('sales_canvasser')" class="w-4 h-4" />
+                                        <span v-else class="text-[10px]">&mdash;</span>
+                                    </button>
+                                </td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <button
                                         v-if="tier.code !== 'ecer'"
                                         type="button"
                                         @click="deleteTier(tier)"
@@ -736,7 +753,7 @@ const submit = () => {
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-800 font-bold border border-sky-200">Owner / Admin (Selalu)</span>
                             <button
-                                v-for="r in ['kasir', 'sales']"
+                                v-for="r in ['kasir', 'sales', 'sales_canvasser']"
                                 :key="r"
                                 type="button"
                                 @click="toggleNewTierRole(r)"

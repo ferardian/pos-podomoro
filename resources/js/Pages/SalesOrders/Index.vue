@@ -626,6 +626,7 @@ const buildSuratJalanHtml = (order) => {
     const custName = order.customer?.name || 'Pelanggan / Mitra Agen';
     const storeLogo = props.settings?.store_logo || '/images/logo.png';
     const storeName = props.settings?.store_name || 'PODO MORO MINERAL';
+    const storeTagline = props.settings?.store_tagline || 'Distributor Air Minum Galon & Kemasan';
     const storeAddress = props.settings?.store_address || 'Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890';
 
     let rowsHtml = '';
@@ -673,7 +674,7 @@ const buildSuratJalanHtml = (order) => {
                             <img src="${storeLogo}" alt="Logo" style="width: 52px; height: 52px; object-fit: contain;" />
                             <div>
                                 <h1 style="margin: 0; font-size: 16px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">${storeName}</h1>
-                                <div style="font-size: 10px; font-weight: bold; color: #2563eb;">Distributor Air Minum Galon, Botol & Kemasan</div>
+                                <div style="font-size: 10px; font-weight: bold; color: #2563eb;">${storeTagline}</div>
                                 <div style="font-size: 10px; color: #475569; margin-top: 1px;">${storeAddress}</div>
                             </div>
                         </div>
@@ -757,7 +758,13 @@ const buildSalesOrderInvoiceHtml = (order) => {
     const custName = order.customer?.name || 'Pelanggan / Mitra Agen';
     const storeLogo = props.settings?.store_logo || '/images/logo.png';
     const storeName = props.settings?.store_name || 'PODO MORO MINERAL';
+    const storeTagline = props.settings?.store_tagline || 'Distributor Air Minum Galon & Kemasan';
     const storeAddress = props.settings?.store_address || 'Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890';
+    const bankInfoHtml = (props.settings?.bank_info || `Bank BCA: 8830-123-456 a.n. ${storeName}\nBank Mandiri: 137-00-9876543-2 a.n. ${storeName}`)
+        .split('\n')
+        .filter(line => line.trim() !== '')
+        .map(line => `<div style="font-size: 11px; color: #334155; margin-top: 2px;">${line}</div>`)
+        .join('');
 
     let rowsHtml = '';
     items.forEach((it, idx) => {
@@ -807,7 +814,7 @@ const buildSalesOrderInvoiceHtml = (order) => {
                             <img src="${storeLogo}" alt="Logo" style="width: 52px; height: 52px; object-fit: contain;" />
                             <div>
                                 <h1 style="margin: 0; font-size: 16px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">${storeName}</h1>
-                                <div style="font-size: 10px; font-weight: bold; color: #047857;">Distributor Air Minum Galon & Kemasan</div>
+                                <div style="font-size: 10px; font-weight: bold; color: #047857;">${storeTagline}</div>
                                 <div style="font-size: 10px; color: #475569; margin-top: 1px;">${storeAddress}</div>
                             </div>
                         </div>
@@ -865,8 +872,7 @@ const buildSalesOrderInvoiceHtml = (order) => {
                 <tr>
                     <td style="width: 60%; padding: 12px 14px; vertical-align: top;">
                         <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">Rekening Pembayaran Resmi Toko:</div>
-                        <div style="font-size: 11px; color: #334155; margin-top: 4px;">&bull; Bank BCA: <strong>8830-123-456</strong> a.n. PODO MORO MINERAL</div>
-                        <div style="font-size: 11px; color: #334155; margin-top: 2px;">&bull; Bank Mandiri: <strong>137-00-9876543-2</strong> a.n. PODO MORO MINERAL</div>
+                        ${bankInfoHtml}
                     </td>
                     <td style="width: 40%; padding: 12px 14px; vertical-align: middle; text-align: right;">
                         <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px;">TOTAL TAGIHAN:</div>
@@ -890,7 +896,7 @@ const buildSalesOrderInvoiceHtml = (order) => {
                         <div style="font-weight: bold; color: #334155;">Hormat Kami,</div>
                         <div style="height: 55px;"></div>
                         <div style="font-weight: bold; border-top: 1px solid #64748b; display: inline-block; padding-top: 4px; padding-left: 20px; padding-right: 20px;">
-                            ( PODO MORO MINERAL )
+                            ( ${storeName} )
                         </div>
                     </td>
                 </tr>
@@ -2013,9 +2019,9 @@ const printDocument = (type = 'invoice') => {
                         <div class="flex items-center gap-3">
                             <img :src="settings?.store_logo || '/images/logo.png'" alt="Logo" class="w-14 h-14 object-contain" />
                             <div>
-                                <h2 class="text-lg font-black tracking-tight text-slate-950 uppercase">PODO MORO MINERAL</h2>
-                                <p class="text-xs text-slate-600">Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890</p>
-                                <p class="text-[11px] text-sky-700 font-bold uppercase">Gudang & Logistik Distribusi</p>
+                                <h2 class="text-lg font-black tracking-tight text-slate-950 uppercase">{{ settings?.store_name || 'PODO MORO MINERAL' }}</h2>
+                                <p class="text-xs text-slate-600">{{ settings?.store_address || 'Jl. Raya Utama No. 88 • Telp/WA: 0812-3456-7890' }}</p>
+                                <p class="text-[11px] text-sky-700 font-bold uppercase">{{ settings?.store_tagline || 'Gudang & Logistik Distribusi' }}</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -2159,9 +2165,9 @@ const printDocument = (type = 'invoice') => {
                         <div class="flex items-center gap-3">
                             <img :src="settings?.store_logo || '/images/logo.png'" alt="Logo" class="w-14 h-14 object-contain" />
                             <div>
-                                <h2 class="text-xl font-black tracking-tight text-slate-950 uppercase">PODO MORO MINERAL</h2>
-                                <p class="text-xs text-slate-600 font-medium">Distributor Air Minum Galon, Botol & Kemasan</p>
-                                <p class="text-xs text-slate-600">Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890</p>
+                                <h2 class="text-xl font-black tracking-tight text-slate-950 uppercase">{{ settings?.store_name || 'PODO MORO MINERAL' }}</h2>
+                                <p class="text-xs text-slate-600 font-medium">{{ settings?.store_tagline || 'Distributor Air Minum Galon & Kemasan' }}</p>
+                                <p class="text-xs text-slate-600">{{ settings?.store_address || 'Jl. Raya Utama No. 88 • Telp/WA: 0812-3456-7890' }}</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -2415,8 +2421,8 @@ const printDocument = (type = 'invoice') => {
                             <img :src="settings?.store_logo || '/images/logo.png'" alt="Logo Podo Moro Mineral" class="w-14 h-14 object-contain" />
                             <div>
                                 <h2 class="text-xl font-black tracking-tight text-slate-950 uppercase">{{ settings?.store_name || 'PODO MORO MINERAL' }}</h2>
-                                <p class="text-xs text-slate-600 font-medium">Distributor Air Minum Galon & Kemasan</p>
-                                <p class="text-xs text-slate-600">Jl. Raya Utama No. 88 &bull; Telp/WA: 0812-3456-7890</p>
+                                <p class="text-xs text-slate-600 font-medium">{{ settings?.store_tagline || 'Distributor Air Minum Galon & Kemasan' }}</p>
+                                <p class="text-xs text-slate-600">{{ settings?.store_address || 'Jl. Raya Utama No. 88 • Telp/WA: 0812-3456-7890' }}</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -2474,8 +2480,7 @@ const printDocument = (type = 'invoice') => {
                     <div class="flex justify-between items-center p-4 bg-slate-50 border border-slate-200 rounded-2xl">
                         <div class="text-xs text-slate-700 space-y-1">
                             <p class="font-black text-slate-900 uppercase text-[10px] tracking-wider">Rekening Pembayaran Resmi Toko:</p>
-                            <p>&bull; Bank BCA: <strong>8830-123-456</strong> a.n. PODO MORO MINERAL</p>
-                            <p>&bull; Bank Mandiri: <strong>137-00-9876543-2</strong> a.n. PODO MORO MINERAL</p>
+                            <p class="whitespace-pre-line">{{ settings?.bank_info || `Bank BCA: 8830-123-456 a.n. ${settings?.store_name || 'PODO MORO MINERAL'}\nBank Mandiri: 137-00-9876543-2 a.n. ${settings?.store_name || 'PODO MORO MINERAL'}` }}</p>
                         </div>
                         <div class="text-right">
                             <span class="text-xs text-slate-500 font-bold uppercase tracking-wider block">TOTAL TAGIHAN:</span>
@@ -2492,7 +2497,7 @@ const printDocument = (type = 'invoice') => {
                         <div class="w-48">
                             <p class="font-bold">Hormat Kami,</p>
                             <div class="h-16"></div>
-                            <p class="border-t border-slate-400 pt-1 font-bold">( PODO MORO MINERAL )</p>
+                            <p class="border-t border-slate-400 pt-1 font-bold">( {{ settings?.store_name || 'PODO MORO MINERAL' }} )</p>
                         </div>
                     </div>
                 </div>

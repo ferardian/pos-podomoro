@@ -65,14 +65,19 @@ const reloadPage = () => {
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/95 p-2 shadow-md ring-2 ring-white/30 flex items-center justify-center shrink-0">
                         <img
                             :src="$page.props.settings?.store_logo || '/images/logo.png'"
-                            alt="Logo Podo Moro Mineral"
+                            :alt="$page.props.settings?.store_name || 'Logo Toko'"
                             class="w-full h-full object-contain"
                         />
                     </div>
                     <div class="space-y-1.5 min-w-0">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-sky-100 text-xs font-bold">
-                            <Sparkles class="w-3.5 h-3.5 text-cyan-300" />
-                            <span>Dasbor Ringkasan Bisnis</span>
+                        <div class="inline-flex flex-wrap items-center gap-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-sky-100 text-xs font-bold">
+                                <Sparkles class="w-3.5 h-3.5 text-cyan-300" />
+                                <span>Dasbor Ringkasan Bisnis</span>
+                            </div>
+                            <span v-if="$page.props.settings?.store_tagline" class="text-xs font-medium text-cyan-100/95">
+                                &bull; {{ $page.props.settings.store_tagline }}
+                            </span>
                         </div>
                         <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
                             Selamat Datang, {{ user?.name || 'Owner' }}!

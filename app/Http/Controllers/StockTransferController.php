@@ -143,7 +143,7 @@ class StockTransferController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:100',
             'code' => 'required|string|max:50|unique:locations,code',
-            'type' => 'required|in:warehouse,store,other',
+            'type' => 'required|in:warehouse,store,canvasser,other',
             'address' => 'nullable|string|max:255',
             'is_default' => 'nullable|boolean',
         ]);
@@ -170,7 +170,7 @@ class StockTransferController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:100',
-            'type' => 'required|in:warehouse,store,other',
+            'type' => 'required|in:warehouse,store,canvasser,other',
             'address' => 'nullable|string|max:255',
         ]);
 

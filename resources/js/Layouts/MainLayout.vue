@@ -36,6 +36,7 @@ const allNavigation = [
     { key: 'goods-receipts', name: 'Penerimaan Barang', href: '/goods-receipts', icon: Truck, roles: ['admin', 'kasir', 'gudang'] },
     { key: 'stock-transfers', name: 'Mutasi & Transfer Stok', href: '/stock-transfers', icon: ArrowLeftRight, roles: ['admin', 'kasir', 'gudang'] },
     { key: 'sales-orders', name: 'Pesanan Sales (SO)', href: '/sales-orders', icon: ClipboardList, badge: page.props.pendingOrdersCount, roles: ['admin', 'kasir', 'gudang'] },
+    { key: 'canvasser-pos', name: 'Sales Canvasser (POS)', href: '/canvasser', icon: Truck, roles: ['admin', 'sales_canvasser'] },
     { key: 'driver-deliveries', name: 'Pengiriman Driver', href: '/driver/deliveries', icon: Truck, roles: ['admin', 'driver'] },
     { key: 'sales-targets', name: 'Target Sales', href: '/sales-targets', icon: Target, roles: ['admin'] },
     { key: 'returns', name: 'Manajemen Retur', href: '/returns', icon: RotateCcw, roles: ['admin', 'kasir', 'gudang'] },
@@ -57,6 +58,15 @@ const canAccessMobileSales = computed(() => {
         return allowedMenus.value.includes('mobile-sales');
     }
     return role === 'sales';
+});
+
+const canAccessCanvasser = computed(() => {
+    const role = user.value.role || 'kasir';
+    if (role === 'admin') return true;
+    if (allowedMenus.value.length > 0) {
+        return allowedMenus.value.includes('canvasser-pos');
+    }
+    return role === 'sales_canvasser';
 });
 
 const navigation = computed(() => {
@@ -118,12 +128,20 @@ watch(currentUrl, () => {
 
             <div class="flex items-center gap-1.5 shrink-0">
                 <Link 
+                    v-if="canAccessCanvasser"
+                    href="/canvasser"
+                    class="px-2 py-1 rounded-lg text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 flex items-center gap-1 shrink-0"
+                >
+                    <Truck class="w-3.5 h-3.5" />
+                    <span class="hidden sm:inline">Canvasser</span>
+                </Link>
+                <Link 
                     v-if="canAccessMobileSales"
                     href="/mobile-sales"
                     class="px-2 py-1 rounded-lg text-[10px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-200 flex items-center gap-1 shrink-0"
                 >
                     <Smartphone class="w-3.5 h-3.5" />
-                    <span class="hidden sm:inline">Mode Sales</span>
+                    <span class="hidden sm:inline">Sales TO</span>
                 </Link>
                 <span class="text-[9px] font-black px-2 py-0.5 rounded bg-slate-100 text-slate-700 uppercase shrink-0">
                     {{ user.role }}

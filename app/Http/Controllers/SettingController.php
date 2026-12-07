@@ -92,13 +92,14 @@ class SettingController extends Controller
             'permissions.kasir' => 'nullable|array',
             'permissions.gudang' => 'nullable|array',
             'permissions.sales' => 'nullable|array',
+            'permissions.sales_canvasser' => 'nullable|array',
             'permissions.driver' => 'nullable|array',
         ]);
 
         $validMenuKeys = array_column(RoleMenuRegistry::menus(), 'key');
         $clean = ['admin' => $validMenuKeys];
 
-        foreach (['kasir', 'gudang', 'sales', 'driver'] as $role) {
+        foreach (['kasir', 'gudang', 'sales', 'sales_canvasser', 'driver'] as $role) {
             $items = $validated['permissions'][$role] ?? [];
             $clean[$role] = array_values(array_intersect($validMenuKeys, is_array($items) ? $items : []));
         }
@@ -126,7 +127,7 @@ class SettingController extends Controller
             'description' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:0',
             'visible_roles' => 'nullable|array',
-            'visible_roles.*' => 'in:admin,kasir,sales,gudang,driver',
+            'visible_roles.*' => 'in:admin,kasir,sales,sales_canvasser,gudang,driver',
         ]);
 
         $code = !empty($validated['code'])
@@ -169,7 +170,7 @@ class SettingController extends Controller
             'sort_order' => 'nullable|integer|min:0',
             'is_active' => 'boolean',
             'visible_roles' => 'nullable|array',
-            'visible_roles.*' => 'in:admin,kasir,sales,gudang,driver',
+            'visible_roles.*' => 'in:admin,kasir,sales,sales_canvasser,gudang,driver',
         ]);
 
         $roles = array_values(array_unique(array_merge(['admin'], $validated['visible_roles'] ?? [])));

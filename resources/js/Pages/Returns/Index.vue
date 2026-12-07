@@ -1347,8 +1347,8 @@ const printDocument = () => {
                             <img :src="settings?.store_logo || '/images/logo.png'" alt="Logo Podo Moro Mineral" class="w-14 h-14 object-contain" />
                             <div>
                                 <h2 class="text-xl font-black tracking-tight text-slate-950 uppercase">{{ settings?.store_name || 'PODO MORO MINERAL' }}</h2>
-                                <p class="text-xs text-slate-600 font-medium">Distributor Air Minum Galon & Kemasan</p>
-                                <p class="text-xs text-slate-600">Jl. Raya Pekalongan No. 88 &bull; Telp: 0812-3456-7890</p>
+                                <p class="text-xs text-slate-600 font-medium">{{ settings?.store_tagline || 'Distributor Air Minum Galon & Kemasan' }}</p>
+                                <p class="text-xs text-slate-600">{{ settings?.store_address || 'Jl. Raya Pekalongan No. 88 • Telp: 0812-3456-7890' }}</p>
                             </div>
                         </div>
                         <div class="text-right">

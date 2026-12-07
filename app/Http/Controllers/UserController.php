@@ -29,7 +29,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => ['required', 'string', 'max:255', 'regex:/^\S+$/', 'unique:users,email'],
             'phone' => 'nullable|string|max:50',
-            'role' => 'required|in:admin,kasir,sales,gudang,driver',
+            'role' => 'required|in:admin,kasir,sales,sales_canvasser,gudang,driver',
             'password' => 'required|string|min:6',
             'is_active' => 'boolean',
         ]);
@@ -37,7 +37,19 @@ class UserController extends Controller
         $validated['password'] = Hash::make($validated['password']);
         $validated['is_active'] = $validated['is_active'] ?? true;
 
-        User::create($validated);
+        $createdUser = User::create($validated);
+        if ($createdUser->role === 'sales_canvasser') {
+            \App\Models\Location::firstOrCreate(
+                ['user_id' => $createdUser->id],
+                [
+                    'name' => 'Kanvas - ' . $createdUser->name,
+                    'code' => 'KNV-' . str_pad((string) $createdUser->id, 3, '0', STR_PAD_LEFT),
+                    'type' => 'canvasser',
+                    'address' => 'Mobil Kanvas ' . $createdUser->name,
+                    'is_default' => false,
+                ]
+            );
+        }
 
         return back()->with('success', "Pengguna {$validated['name']} berhasil ditambahkan.");
     }
@@ -50,7 +62,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => ['required', 'string', 'max:255', 'regex:/^\S+$/', Rule::unique('users')->ignore($user->id)],
             'phone' => 'nullable|string|max:50',
-            'role' => 'required|in:admin,kasir,sales,gudang,driver',
+            'role' => 'required|in:admin,kasir,sales,sales_canvasser,gudang,driver',
             'password' => 'nullable|string|min:6',
             'is_active' => 'boolean',
         ]);
@@ -68,6 +80,18 @@ class UserController extends Controller
         }
 
         $user->update($validated);
+        if ($user->role === 'sales_canvasser') {
+            \App\Models\Location::firstOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'name' => 'Kanvas - ' . $user->name,
+                    'code' => 'KNV-' . str_pad((string) $user->id, 3, '0', STR_PAD_LEFT),
+                    'type' => 'canvasser',
+                    'address' => 'Mobil Kanvas ' . $user->name,
+                    'is_default' => false,
+                ]
+            );
+        }
 
         return back()->with('success', "Data pengguna {$user->name} berhasil diperbarui.");
     }

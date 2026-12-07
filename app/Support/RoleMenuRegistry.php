@@ -15,7 +15,8 @@ class RoleMenuRegistry
             ['key' => 'admin', 'label' => 'Admin / Owner', 'locked' => true],
             ['key' => 'kasir', 'label' => 'Kasir', 'locked' => false],
             ['key' => 'gudang', 'label' => 'Gudang', 'locked' => false],
-            ['key' => 'sales', 'label' => 'Sales', 'locked' => false],
+            ['key' => 'sales', 'label' => 'Sales TO', 'locked' => false],
+            ['key' => 'sales_canvasser', 'label' => 'Sales Canvasser', 'locked' => false],
             ['key' => 'driver', 'label' => 'Driver', 'locked' => false],
         ];
     }
@@ -130,10 +131,17 @@ class RoleMenuRegistry
             ],
             [
                 'key' => 'mobile-sales',
-                'label' => 'Mode Sales HP',
+                'label' => 'Mode Sales TO (HP)',
                 'href' => '/mobile-sales',
                 'patterns' => ['mobile-sales*'],
                 'default_roles' => ['admin', 'sales'],
+            ],
+            [
+                'key' => 'canvasser-pos',
+                'label' => 'Sales Canvasser (POS)',
+                'href' => '/canvasser',
+                'patterns' => ['canvasser*'],
+                'default_roles' => ['admin', 'sales_canvasser'],
             ],
             [
                 'key' => 'driver-deliveries',
@@ -153,11 +161,12 @@ class RoleMenuRegistry
             'kasir' => [],
             'gudang' => [],
             'sales' => [],
+            'sales_canvasser' => [],
             'driver' => [],
         ];
 
         foreach (static::menus() as $menu) {
-            foreach (['kasir', 'gudang', 'sales', 'driver'] as $role) {
+            foreach (['kasir', 'gudang', 'sales', 'sales_canvasser', 'driver'] as $role) {
                 if (in_array($role, $menu['default_roles'], true)) {
                     $result[$role][] = $menu['key'];
                 }
@@ -186,7 +195,7 @@ class RoleMenuRegistry
         $validKeys = array_column(static::menus(), 'key');
         $permissions = ['admin' => $validKeys];
 
-        foreach (['kasir', 'gudang', 'sales', 'driver'] as $role) {
+        foreach (['kasir', 'gudang', 'sales', 'sales_canvasser', 'driver'] as $role) {
             $roleMenus = $decoded[$role] ?? $defaults[$role];
             $permissions[$role] = array_values(array_intersect($validKeys, is_array($roleMenus) ? $roleMenus : []));
         }
@@ -211,9 +220,12 @@ class RoleMenuRegistry
 
     public static function resolveMenuKeyFromRequest(Request $request): ?string
     {
-        // Sales diizinkan tambah/ubah pelanggan langsung dari halaman Mode Sales HP
+        // Sales TO & Sales Canvasser diizinkan tambah/ubah pelanggan langsung dari halaman mobile mereka
         if ($request->user()?->role === 'sales' && !$request->isMethod('GET') && $request->is('customers*')) {
             return 'mobile-sales';
+        }
+        if ($request->user()?->role === 'sales_canvasser' && !$request->isMethod('GET') && $request->is('customers*')) {
+            return 'canvasser-pos';
         }
 
         foreach (static::menus() as $menu) {

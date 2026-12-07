@@ -34,6 +34,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function canvasserLocation()
+    {
+        return $this->hasOne(Location::class, 'user_id');
+    }
+
     public function salesOrders()
     {
         return $this->hasMany(SalesOrder::class, 'sales_id');

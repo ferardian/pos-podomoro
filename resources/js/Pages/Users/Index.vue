@@ -55,7 +55,8 @@ const resetPasswordForm = useForm({
 // Roles info & styling
 const rolesList = [
     { id: 'kasir', label: 'Kasir Toko (POS)', desc: 'Melayani transaksi penjualan kasir, kas, dan pembayaran' },
-    { id: 'sales', label: 'Sales Lapangan (SO)', desc: 'Membuat pesanan sales order lewat aplikasi mobile & kanvaser' },
+    { id: 'sales', label: 'Sales TO (Taking Order)', desc: 'Sales keliling bawa motor mencatat pesanan (SO) untuk dikirim driver' },
+    { id: 'sales_canvasser', label: 'Sales Canvasser', desc: 'Sales bawa mobil/stok langsung, jual di tempat & cetak invoice' },
     { id: 'driver', label: 'Driver Pengiriman', desc: 'Mengantar pesanan & konfirmasi serah terima + pembayaran' },
     { id: 'gudang', label: 'Gudang & Logistik', desc: 'Penerimaan barang dari supplier, transfer stok, dan cek fisik' },
     { id: 'admin', label: 'Administrator / Owner', desc: 'Akses penuh ke seluruh menu, laporan keuangan, dan pengaturan' },
@@ -65,7 +66,8 @@ const getRoleLabel = (role) => {
     switch (role) {
         case 'admin': return 'Administrator';
         case 'kasir': return 'Kasir Toko';
-        case 'sales': return 'Sales Lapangan';
+        case 'sales': return 'Sales TO';
+        case 'sales_canvasser': return 'Sales Canvasser';
         case 'driver': return 'Driver Pengiriman';
         case 'gudang': return 'Gudang & Logistik';
         default: return role;
@@ -77,6 +79,7 @@ const getRoleBadgeClass = (role) => {
         case 'admin': return 'bg-rose-100 text-rose-800 border-rose-300';
         case 'kasir': return 'bg-emerald-100 text-emerald-800 border-emerald-300';
         case 'sales': return 'bg-sky-100 text-sky-900 border-sky-300';
+        case 'sales_canvasser': return 'bg-blue-100 text-blue-900 border-blue-300';
         case 'driver': return 'bg-cyan-100 text-cyan-800 border-cyan-300';
         case 'gudang': return 'bg-indigo-100 text-indigo-800 border-indigo-300';
         default: return 'bg-slate-100 text-slate-800 border-slate-200';
@@ -88,6 +91,7 @@ const getRoleAvatarBg = (role) => {
         case 'admin': return 'bg-rose-600 text-white';
         case 'kasir': return 'bg-emerald-600 text-white';
         case 'sales': return 'bg-sky-600 text-white';
+        case 'sales_canvasser': return 'bg-blue-600 text-white';
         case 'driver': return 'bg-cyan-600 text-white';
         case 'gudang': return 'bg-indigo-600 text-white';
         default: return 'bg-slate-700 text-white';
@@ -115,7 +119,7 @@ const filteredUsers = computed(() => {
 // Summary Counts
 const totalCount = computed(() => props.users?.length || 0);
 const kasirCount = computed(() => (props.users || []).filter(u => u.role === 'kasir').length);
-const salesCount = computed(() => (props.users || []).filter(u => u.role === 'sales').length);
+const salesCount = computed(() => (props.users || []).filter(u => u.role === 'sales' || u.role === 'sales_canvasser').length);
 const gudangCount = computed(() => (props.users || []).filter(u => u.role === 'gudang').length);
 const adminCount = computed(() => (props.users || []).filter(u => u.role === 'admin').length);
 
@@ -297,7 +301,8 @@ const deleteUser = (user) => {
                         <option value="all">Semua Hak Akses (Role)</option>
                         <option value="admin">Administrator</option>
                         <option value="kasir">Kasir Toko</option>
-                        <option value="sales">Sales Lapangan</option>
+                        <option value="sales">Sales TO (Taking Order)</option>
+                        <option value="sales_canvasser">Sales Canvasser (Mobil)</option>
                         <option value="driver">Driver Pengiriman</option>
                         <option value="gudang">Gudang & Logistik</option>
                     </select>
@@ -476,7 +481,8 @@ const deleteUser = (user) => {
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-sky-500"
                         >
                             <option value="kasir">Kasir Toko (POS & Pembayaran)</option>
-                            <option value="sales">Sales Lapangan (Mobile SO & Kanvaser)</option>
+                            <option value="sales">Sales TO (Taking Order / Motor)</option>
+                            <option value="sales_canvasser">Sales Canvasser (Bawa Stok / Mobil)</option>
                             <option value="driver">Driver Pengiriman (Antar & Konfirmasi Bayar)</option>
                             <option value="gudang">Gudang & Logistik (Stok & Penerimaan)</option>
                             <option value="admin">Administrator / Owner (Akses Penuh)</option>
@@ -589,7 +595,8 @@ const deleteUser = (user) => {
                             class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-slate-900 font-bold focus:outline-none focus:border-sky-500 disabled:opacity-60"
                         >
                             <option value="kasir">Kasir Toko (POS & Pembayaran)</option>
-                            <option value="sales">Sales Lapangan (Mobile SO & Kanvaser)</option>
+                            <option value="sales">Sales TO (Taking Order / Motor)</option>
+                            <option value="sales_canvasser">Sales Canvasser (Bawa Stok / Mobil)</option>
                             <option value="driver">Driver Pengiriman (Antar & Konfirmasi Bayar)</option>
                             <option value="gudang">Gudang & Logistik (Stok & Penerimaan)</option>
                             <option value="admin">Administrator / Owner (Akses Penuh)</option>

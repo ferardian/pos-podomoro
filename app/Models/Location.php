@@ -12,7 +12,13 @@ class Location extends Model
         'type',
         'address',
         'is_default',
+        'user_id',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     protected $casts = [
         'is_default' => 'boolean',

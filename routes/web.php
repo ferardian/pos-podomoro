@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CanvasserController;
 use App\Http\Controllers\CashboxController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
@@ -30,6 +31,9 @@ Route::middleware('auth')->group(function () {
         $user = auth()->user();
         if ($user->role === 'sales') {
             return redirect()->route('sales.index');
+        }
+        if ($user->role === 'sales_canvasser') {
+            return redirect()->route('canvasser.index');
         }
         if ($user->role === 'driver') {
             return redirect()->route('driver.deliveries');
@@ -94,12 +98,18 @@ Route::middleware('auth')->group(function () {
         Route::post('/returns', [ReturnController::class, 'store'])->name('returns.store');
     });
 
-    // Mobile Sales Lapangan PWA (Admin & Sales)
+    // Mobile Sales TO Lapangan PWA (Admin & Sales TO)
     Route::middleware('role:sales')->group(function () {
         Route::get('/mobile-sales', [SalesOrderController::class, 'mobileSales'])->name('sales.index');
         Route::post('/mobile-sales/orders', [SalesOrderController::class, 'store'])->name('sales.store');
         Route::put('/mobile-sales/orders/{id}', [SalesOrderController::class, 'update'])->name('sales.update');
         Route::delete('/mobile-sales/orders/{id}', [SalesOrderController::class, 'destroy'])->name('sales.destroy');
+    });
+
+    // Sales Canvasser POS Lapangan (Admin & Sales Canvasser)
+    Route::middleware('role:sales_canvasser')->group(function () {
+        Route::get('/canvasser', [CanvasserController::class, 'index'])->name('canvasser.index');
+        Route::post('/canvasser/sell', [CanvasserController::class, 'store'])->name('canvasser.store');
     });
 
     // Pengiriman Driver & Konfirmasi Terima + Pembayaran (Admin, Driver, Sales)
@@ -135,8 +145,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/warehouse-inventory/export-excel', [WarehouseInventoryController::class, 'exportExcel'])->name('warehouse.exportExcel');
     });
 
-    // Pelanggan & Buku Piutang (Admin, Kasir, Sales)
-    Route::middleware('role:kasir,sales')->group(function () {
+    // Pelanggan & Buku Piutang (Admin, Kasir, Sales TO, Sales Canvasser)
+    Route::middleware('role:kasir,sales,sales_canvasser')->group(function () {
         Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
         Route::put('/customers/{id}', [CustomerController::class, 'update'])->name('customers.update');
         Route::delete('/customers/{id}', [CustomerController::class, 'destroy'])->name('customers.destroy');

@@ -9,6 +9,8 @@ class SalesOrder extends Model
     protected $fillable = [
         'so_number',
         'sales_id',
+        'order_source',
+        'location_id',
         'driver_id',
         'customer_id',
         'order_date',
@@ -38,6 +40,11 @@ class SalesOrder extends Model
     public function sales()
     {
         return $this->belongsTo(User::class, 'sales_id');
+    }
+
+    public function location()
+    {
+        return $this->belongsTo(Location::class, 'location_id');
     }
 
     public function driver()

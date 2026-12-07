@@ -959,6 +959,7 @@ const printTransferSlip = (transfer) => {
                         >
                             <option value="warehouse">Gudang Penyimpanan (Warehouse)</option>
                             <option value="store">Toko Retail / Display (Store)</option>
+                            <option value="canvasser">Mobil Kanvas (Sales Canvasser)</option>
                             <option value="other">Mobil Delivery / Depo Cabang</option>
                         </select>
                     </div>

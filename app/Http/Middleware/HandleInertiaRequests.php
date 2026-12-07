@@ -54,6 +54,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
+                'canvasser_invoice' => fn () => $request->session()->get('canvasser_invoice'),
             ],
         ];
     }
