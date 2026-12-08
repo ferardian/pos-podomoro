@@ -40,7 +40,8 @@ class SalesOrderController extends Controller
     {
         $user = Auth::user();
         $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->orderBy('name', 'asc')->get();
-        $customers = Customer::all();
+        $customers = Customer::attachOrderActivity(Customer::orderBy('name')->get());
+        $followUpSummary = Customer::getFollowUpSummary(15);
         $myOrders = SalesOrder::with(['customer', 'driver', 'items.product', 'items.unit'])
             ->where('sales_id', $user->id)
             ->orderBy('created_at', 'desc')
@@ -53,6 +54,7 @@ class SalesOrderController extends Controller
         return Inertia::render('SalesOrders/MobileSales', [
             'products' => $products,
             'customers' => $customers,
+            'followUpSummary' => $followUpSummary,
             'myOrders' => $myOrders,
             'myTarget' => $myTarget,
             'user' => $user,

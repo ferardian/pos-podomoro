@@ -1,12 +1,12 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
 import { 
     LayoutDashboard, Wallet, Receipt, Package, TrendingUp, 
     ArrowUpRight, ArrowDownRight, Calendar, ShoppingCart, 
     AlertTriangle, Users, ClipboardList, Clock, CheckCircle2,
-    Sparkles, ArrowRight, RefreshCw, Target
+    Sparkles, ArrowRight, RefreshCw, Target, MessageCircle
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -26,8 +26,21 @@ const props = defineProps({
     pendingOrdersCount: Number,
     recentTransactions: Array,
     salesTargetsProgress: Array,
+    followUpSummary: Object,
     user: Object,
 });
+
+const page = usePage();
+
+const buildWaFollowUpUrl = (cust) => {
+    const storeName = page.props.settings?.store_name || 'PODO MORO MINERAL';
+    const rawPhone = (cust.phone || '').replace(/[^0-9]/g, '');
+    const waPhone = rawPhone.startsWith('0') ? '62' + rawPhone.slice(1) : rawPhone;
+    const msg = `Halo *${cust.name}*, kami dari *${storeName}* ingin menanyakan apakah stok air minum / galon sudah perlu diisi kembali? Jika ada pesanan silakan kabari kami ya. Terima kasih!`;
+    return waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+};
 
 const formatRupiah = (val) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val || 0);
@@ -444,6 +457,75 @@ const reloadPage = () => {
                                 ></div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 6: REMINDER FOLLOW-UP PELANGGAN (TIDAK ORDER 2-3 MINGGU) -->
+            <div v-if="followUpSummary && followUpSummary.total_need_followup > 0" class="bg-white border border-amber-200 rounded-3xl p-5 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                            <Clock class="w-4 h-4" />
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-black uppercase tracking-wider text-slate-900">
+                                Reminder Follow-Up Pelanggan ({{ followUpSummary.total_need_followup }} Toko)
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Pelanggan yang belum melakukan order selama 2–3 minggu terakhir atau belum pernah order</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span v-if="followUpSummary.count_3_weeks_plus > 0" class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-black">
+                            &ge; 3 Minggu: {{ followUpSummary.count_3_weeks_plus }}
+                        </span>
+                        <span v-if="followUpSummary.count_2_weeks > 0" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-black">
+                            2 Minggu: {{ followUpSummary.count_2_weeks }}
+                        </span>
+                        <span v-if="followUpSummary.count_never_ordered > 0" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-bold">
+                            Belum Order: {{ followUpSummary.count_never_ordered }}
+                        </span>
+                        <Link
+                            href="/customers?filter=followup"
+                            class="ml-1 text-[11px] font-bold text-sky-700 hover:text-sky-800 flex items-center gap-1"
+                        >
+                            <span>Lihat Semua</span>
+                            <ArrowRight class="w-3.5 h-3.5" />
+                        </Link>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div
+                        v-for="cust in followUpSummary.customers"
+                        :key="cust.id"
+                        class="p-3.5 rounded-2xl border bg-slate-50/70 flex flex-col justify-between gap-2.5"
+                        :class="cust.follow_up_status === 'critical' ? 'border-rose-200' : (cust.follow_up_status === 'warning' ? 'border-amber-200' : 'border-slate-200')"
+                    >
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="text-xs font-black text-slate-900 line-clamp-1">{{ cust.name }}</p>
+                                <span
+                                    class="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0"
+                                    :class="cust.follow_up_status === 'critical' ? 'bg-rose-100 text-rose-800' : (cust.follow_up_status === 'warning' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700')"
+                                >
+                                    {{ cust.follow_up_status === 'never' ? 'Belum Order' : `${cust.days_since_last_order} hari lalu` }}
+                                </span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">
+                                {{ cust.last_order_date ? `Order terakhir: ${new Date(cust.last_order_date).toLocaleDateString('id-ID')}` : 'Belum ada riwayat order' }}
+                            </p>
+                            <p v-if="cust.phone" class="text-[10px] text-slate-600 font-mono mt-0.5">{{ cust.phone }}</p>
+                        </div>
+
+                        <a
+                            :href="buildWaFollowUpUrl(cust)"
+                            target="_blank"
+                            class="w-full py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition"
+                        >
+                            <MessageCircle class="w-3.5 h-3.5" />
+                            <span>Follow Up WA</span>
+                        </a>
                     </div>
                 </div>
             </div>

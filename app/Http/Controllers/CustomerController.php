@@ -14,14 +14,17 @@ use Inertia\Inertia;
 
 class CustomerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $customers = Customer::with(['debts' => function ($q) {
             $q->where('status', '!=', 'paid');
         }])->get();
 
+        $customers = Customer::attachOrderActivity($customers);
+
         return Inertia::render('Customers/Index', [
             'customers' => $customers,
+            'initialFilter' => $request->query('filter', 'all'),
             'user' => Auth::user(),
         ]);
     }

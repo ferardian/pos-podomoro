@@ -13,12 +13,24 @@ const props = defineProps({
     canvasserLocations: Array,
     products: Array,
     customers: Array,
+    followUpSummary: Object,
     recentSales: Array,
     todaySummary: Object,
     myTarget: Object,
     user: Object,
     settings: Object,
 });
+
+const showFollowUpPanel = ref(false);
+const buildWaFollowUpUrl = (cust) => {
+    const storeName = props.settings?.store_name || 'PODO MORO MINERAL';
+    const rawPhone = (cust.phone || '').replace(/[^0-9]/g, '');
+    const waPhone = rawPhone.startsWith('0') ? '62' + rawPhone.slice(1) : rawPhone;
+    const msg = `Halo *${cust.name}*, kami dari *${storeName}* ingin menanyakan apakah stok air minum / galon sudah perlu diisi kembali? Jika ada pesanan silakan kabari kami ya. Terima kasih!`;
+    return waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+};
 
 const page = usePage();
 const priceTiers = computed(() => page.props.priceTiers || []);
@@ -545,6 +557,61 @@ const shareWhatsApp = (order) => {
                         class="h-full bg-gradient-to-r from-sky-500 to-cyan-500 rounded-full transition-all"
                         :style="{ width: Math.min(100, myTarget.progress_percent || 0) + '%' }"
                     ></div>
+                </div>
+            </div>
+
+            <!-- Reminder Follow-Up Toko Tidak Order 2-3 Minggu -->
+            <div v-if="followUpSummary && followUpSummary.total_need_followup > 0" class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+                <button
+                    type="button"
+                    @click="showFollowUpPanel = !showFollowUpPanel"
+                    class="w-full flex items-center justify-between text-left cursor-pointer"
+                >
+                    <div class="flex items-center gap-2.5">
+                        <Clock class="w-4 h-4 text-amber-700 shrink-0" />
+                        <div>
+                            <p class="text-xs font-black text-amber-950">
+                                Reminder Follow-Up: {{ followUpSummary.total_need_followup }} Toko Belum Order (2–3 Minggu)
+                            </p>
+                            <p class="text-[10px] text-amber-800">
+                                &ge;3 Minggu: {{ followUpSummary.count_3_weeks_plus }} &bull; 2 Minggu: {{ followUpSummary.count_2_weeks }} &bull; Belum Order: {{ followUpSummary.count_never_ordered }}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-black text-amber-800 px-2.5 py-1 rounded-xl bg-amber-100">
+                        {{ showFollowUpPanel ? 'Tutup' : 'Lihat Daftar' }}
+                    </span>
+                </button>
+
+                <div v-if="showFollowUpPanel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-60 overflow-y-auto pt-2 border-t border-amber-200/70">
+                    <div
+                        v-for="cust in followUpSummary.customers"
+                        :key="cust.id"
+                        class="bg-white rounded-xl p-2.5 border border-amber-100 flex items-center justify-between gap-2"
+                    >
+                        <div class="min-w-0">
+                            <p class="text-xs font-black text-slate-900 truncate">{{ cust.name }}</p>
+                            <p class="text-[10px] text-slate-500">
+                                {{ cust.follow_up_status === 'never' ? 'Belum pernah order' : `Order terakhir ${cust.days_since_last_order} hari lalu` }}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <a
+                                :href="buildWaFollowUpUrl(cust)"
+                                target="_blank"
+                                class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold flex items-center gap-1"
+                            >
+                                <MessageCircle class="w-3 h-3" /> WA
+                            </a>
+                            <button
+                                type="button"
+                                @click="selectedCustomerId = cust.id; activeTab = 'pos'; showFollowUpPanel = false;"
+                                class="px-2 py-1 rounded-lg bg-sky-600 text-white text-[10px] font-bold cursor-pointer"
+                            >
+                                Pilih
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 

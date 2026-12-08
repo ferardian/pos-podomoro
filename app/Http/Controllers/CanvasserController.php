@@ -66,7 +66,8 @@ class CanvasserController extends Controller
                 return $product;
             });
 
-        $customers = Customer::orderBy('name')->get();
+        $customers = Customer::attachOrderActivity(Customer::orderBy('name')->get());
+        $followUpSummary = Customer::getFollowUpSummary(15);
 
         $salesQuery = SalesOrder::with(['customer', 'items.product', 'items.unit', 'transaction', 'sales:id,name', 'location:id,name'])
             ->where('order_source', 'canvasser')
@@ -107,6 +108,7 @@ class CanvasserController extends Controller
             'canvasserLocations' => $canvasserLocations,
             'products' => $products,
             'customers' => $customers,
+            'followUpSummary' => $followUpSummary,
             'recentSales' => $recentSales,
             'todaySummary' => $todaySummary,
             'myTarget' => $myTarget,

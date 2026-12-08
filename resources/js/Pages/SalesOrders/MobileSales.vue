@@ -8,17 +8,29 @@ import {
     Clock, CheckCircle, ArrowLeft, ArrowRight, Phone, MapPin, 
     Calendar, FileText, Send, Sparkles, Filter, ChevronRight, 
     RefreshCw, LayoutDashboard, Monitor, LogOut, Download, X, Check,
-    Edit3, AlertTriangle, RotateCcw, Target, Wallet, Package, TrendingUp, Navigation
+    Edit3, AlertTriangle, RotateCcw, Target, Wallet, Package, TrendingUp, Navigation, MessageCircle
 } from 'lucide-vue-next';
 
 const props = defineProps({
     products: Array,
     customers: Array,
+    followUpSummary: Object,
     myOrders: Array,
     myTarget: Object,
     user: Object,
     settings: Object,
 });
+
+const showFollowUpPanel = ref(false);
+const buildWaFollowUpUrl = (cust) => {
+    const storeName = props.settings?.store_name || 'PODO MORO MINERAL';
+    const rawPhone = (cust.phone || '').replace(/[^0-9]/g, '');
+    const waPhone = rawPhone.startsWith('0') ? '62' + rawPhone.slice(1) : rawPhone;
+    const msg = `Halo *${cust.name}*, kami dari *${storeName}* ingin menanyakan apakah stok air minum / galon sudah perlu diisi kembali? Jika ada pesanan silakan kabari kami ya. Terima kasih!`;
+    return waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+};
 
 const currentTab = ref('catalog'); // 'catalog', 'cart', 'history', 'target'
 const searchQuery = ref('');
@@ -111,7 +123,7 @@ const showToast = (msg) => {
 const orderForm = useForm({
     customer_id: selectedCustomer.value?.id || null,
     delivery_date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-    payment_type: 'tempo',
+    payment_type: 'cash',
     notes: '',
     items: [],
 });
@@ -361,7 +373,7 @@ const startEditOrder = (order) => {
     // Set Form Details
     orderForm.customer_id = order.customer_id;
     orderForm.delivery_date = order.delivery_date ? order.delivery_date.split('T')[0] : '';
-    orderForm.payment_type = order.payment_type || 'tempo';
+    orderForm.payment_type = order.payment_type || 'cash';
     orderForm.notes = order.notes || '';
 
     // Populate Cart with order items
@@ -551,6 +563,61 @@ const submitOrder = () => {
                     <button @click="showInstallBanner = false" class="p-1 text-slate-900 opacity-70 hover:opacity-100 cursor-pointer">
                         <X class="w-3.5 h-3.5" />
                     </button>
+                </div>
+            </div>
+
+            <!-- Reminder Follow-Up Toko Tidak Order 2-3 Minggu -->
+            <div v-if="followUpSummary && followUpSummary.total_need_followup > 0" class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 space-y-2">
+                <button
+                    type="button"
+                    @click="showFollowUpPanel = !showFollowUpPanel"
+                    class="w-full flex items-center justify-between text-left cursor-pointer"
+                >
+                    <div class="flex items-center gap-2">
+                        <Clock class="w-4 h-4 text-amber-700 shrink-0" />
+                        <div>
+                            <p class="text-[11px] font-black text-amber-950">
+                                Reminder Follow-Up: {{ followUpSummary.total_need_followup }} Toko Belum Order (2–3 Minggu)
+                            </p>
+                            <p class="text-[9px] text-amber-800">
+                                &ge;3 Minggu: {{ followUpSummary.count_3_weeks_plus }} &bull; 2 Minggu: {{ followUpSummary.count_2_weeks }} &bull; Belum Order: {{ followUpSummary.count_never_ordered }}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-black text-amber-800 px-2 py-0.5 rounded-lg bg-amber-100">
+                        {{ showFollowUpPanel ? 'Tutup' : 'Lihat' }}
+                    </span>
+                </button>
+
+                <div v-if="showFollowUpPanel" class="space-y-1.5 max-h-56 overflow-y-auto pt-1 border-t border-amber-200/70">
+                    <div
+                        v-for="cust in followUpSummary.customers"
+                        :key="cust.id"
+                        class="bg-white rounded-xl p-2 border border-amber-100 flex items-center justify-between gap-2"
+                    >
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-black text-slate-900 truncate">{{ cust.name }}</p>
+                            <p class="text-[9px] text-slate-500">
+                                {{ cust.follow_up_status === 'never' ? 'Belum pernah order' : `Order terakhir ${cust.days_since_last_order} hari lalu` }}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <a
+                                :href="buildWaFollowUpUrl(cust)"
+                                target="_blank"
+                                class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[9px] font-bold flex items-center gap-1"
+                            >
+                                <MessageCircle class="w-3 h-3" /> WA
+                            </a>
+                            <button
+                                type="button"
+                                @click="selectedCustomer = cust; showFollowUpPanel = false;"
+                                class="px-2 py-1 rounded-lg bg-sky-600 text-white text-[9px] font-bold cursor-pointer"
+                            >
+                                Order
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -857,7 +924,7 @@ const submitOrder = () => {
                             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Tipe Pembayaran</label>
                             <div class="grid grid-cols-3 gap-2">
                                 <button 
-                                    v-for="t in ['tempo', 'transfer', 'cash']" 
+                                    v-for="t in ['cash', 'transfer', 'tempo']" 
                                     :key="t"
                                     type="button"
                                     @click="orderForm.payment_type = t"

@@ -129,6 +129,7 @@ class DashboardController extends Controller
             'pendingOrdersCount' => $pendingOrdersCount,
             'recentTransactions' => $recentTransactions,
             'salesTargetsProgress' => $salesTargetsProgress,
+            'followUpSummary' => Customer::getFollowUpSummary(8),
             'user' => Auth::user(),
         ]);
     }
