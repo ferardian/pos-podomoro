@@ -2,10 +2,11 @@
 import { ref, computed, watch } from 'vue';
 import { Head, useForm, usePage, router } from '@inertiajs/vue3';
 import MainLayout from '@/Layouts/MainLayout.vue';
+import { resolvePriceTiers, getTierLabel as _getTierLabel, getUnitPriceByTier, normalizeTierCode } from '@/utils/priceTiers';
 import {
     Truck, ShoppingBag, Search, Plus, Minus, Trash2, Printer,
     CheckCircle2, UserPlus, MapPin, Package, Receipt, Wallet,
-    MessageCircle, X, CreditCard, Banknote, Clock, RefreshCw, Target
+    MessageCircle, X, CreditCard, Banknote, Clock, RefreshCw, Target, Sparkles
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -33,7 +34,9 @@ const buildWaFollowUpUrl = (cust) => {
 };
 
 const page = usePage();
-const priceTiers = computed(() => page.props.priceTiers || []);
+const PRICE_TIERS = computed(() => resolvePriceTiers(page.props.priceTiers));
+const getTierLabel = (tier) => _getTierLabel(tier, page.props.allPriceTiers || page.props.priceTiers);
+const selectedStrata = ref(PRICE_TIERS.value[0]?.id || 'ecer');
 
 const activeTab = ref('pos'); // 'pos' | 'stock' | 'history'
 const searchQuery = ref('');
@@ -55,7 +58,7 @@ const newCustomerForm = useForm({
     name: '',
     phone: '',
     address: '',
-    price_tier: 'ecer',
+    tier: PRICE_TIERS.value[0]?.id || 'ecer',
     latitude: '',
     longitude: '',
 });
@@ -110,21 +113,24 @@ const stockedProducts = computed(() => {
     return (props.products || []).filter(p => Number(p.canvasser_stock) > 0);
 });
 
-// Resolusi harga unit sesuai strata pelanggan (dan tetap menghormati visible_roles)
-const resolveUnitPrice = (unit, tierCode) => {
-    if (!unit) return 0;
-    const code = tierCode || 'ecer';
-    const tierPrices = unit.tier_prices || [];
-    const matched = tierPrices.find(tp => tp.price_tier?.code === code);
-    if (matched && Number(matched.price) > 0) {
-        return Number(matched.price);
-    }
-    return Number(unit.price_retail || 0);
+// Resolusi harga unit sesuai strata aktif (Ecer, Retail, Strata, dll)
+const resolveUnitPrice = (unit, tierCode = null) => {
+    const code = tierCode || selectedStrata.value || 'ecer';
+    return getUnitPriceByTier(unit, code);
 };
 
-// Re-calculate harga keranjang jika pelanggan diganti
+// Sinkronkan strata saat pelanggan diganti, jika strata pelanggan tersedia untuk role ini
 watch(selectedCustomer, (cust) => {
-    const tierCode = cust?.price_tier || 'ecer';
+    if (cust?.tier) {
+        const normalized = normalizeTierCode(cust.tier);
+        if (PRICE_TIERS.value.some(t => t.id === normalized)) {
+            selectedStrata.value = normalized;
+        }
+    }
+});
+
+// Hitung ulang harga keranjang setiap kali strata harga diubah
+watch(selectedStrata, (tierCode) => {
     cart.value.forEach(item => {
         item.unit_price = resolveUnitPrice(item.unit, tierCode);
         item.subtotal = Number(item.qty) * Number(item.unit_price);
@@ -144,8 +150,7 @@ const addToCart = (product) => {
         return;
     }
 
-    const tierCode = selectedCustomer.value?.price_tier || 'ecer';
-    const unitPrice = resolveUnitPrice(defaultUnit, tierCode);
+    const unitPrice = resolveUnitPrice(defaultUnit, selectedStrata.value);
 
     const existing = cart.value.find(
         c => c.product.id === product.id && c.unit.id === defaultUnit.id
@@ -178,9 +183,8 @@ const addToCart = (product) => {
 const changeCartUnit = (item, unitId) => {
     const newUnit = item.product.units?.find(u => Number(u.id) === Number(unitId));
     if (!newUnit) return;
-    const tierCode = selectedCustomer.value?.price_tier || 'ecer';
     item.unit = newUnit;
-    item.unit_price = resolveUnitPrice(newUnit, tierCode);
+    item.unit_price = resolveUnitPrice(newUnit, selectedStrata.value);
     item.subtotal = Number(item.qty) * item.unit_price;
 };
 
@@ -676,14 +680,14 @@ const shareWhatsApp = (order) => {
                             >
                                 <option value="">-- Pilih Pelanggan --</option>
                                 <option v-for="cust in filteredCustomers" :key="cust.id" :value="cust.id">
-                                    {{ cust.name }} ({{ cust.price_tier || 'ecer' }})
+                                    {{ cust.name }} ({{ getTierLabel(cust.tier) }})
                                 </option>
                             </select>
                         </div>
 
                         <div v-if="selectedCustomer" class="text-[11px] bg-sky-50 text-sky-900 px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2">
                             <span>
-                                <strong>{{ selectedCustomer.name }}</strong> &bull; Strata: <span class="uppercase font-bold">{{ selectedCustomer.price_tier || 'ecer' }}</span>
+                                <strong>{{ selectedCustomer.name }}</strong> &bull; Strata: <span class="uppercase font-bold">{{ getTierLabel(selectedCustomer.tier) }}</span>
                                 <span v-if="selectedCustomer.address"> &bull; {{ selectedCustomer.address }}</span>
                             </span>
                             <a
@@ -694,6 +698,31 @@ const shareWhatsApp = (order) => {
                             >
                                 <MapPin class="w-3 h-3" /> Rute Maps
                             </a>
+                        </div>
+                    </div>
+
+                    <!-- Pilih Strata Harga (Ecer, Retail, Strata) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                                <Sparkles class="w-3.5 h-3.5 text-sky-600" />
+                                <span>Pilih Strata Harga Pembelian</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-full">
+                                Aktif: {{ getTierLabel(selectedStrata) }}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                            <button
+                                v-for="t in PRICE_TIERS"
+                                :key="t.id"
+                                type="button"
+                                @click="selectedStrata = t.id"
+                                :class="selectedStrata === t.id ? `${t.activeClass} shadow-sm` : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'"
+                                class="py-2 px-2.5 rounded-xl border text-xs font-bold text-center transition cursor-pointer"
+                            >
+                                {{ t.label }}
+                            </button>
                         </div>
                     </div>
 
@@ -735,7 +764,7 @@ const shareWhatsApp = (order) => {
                                 </div>
                                 <div class="flex items-center justify-between pt-1 border-t border-slate-100">
                                     <span class="text-xs font-black text-sky-700">
-                                        {{ formatRupiah(resolveUnitPrice(prod.units?.find(u => u.is_default) || prod.units?.[0], selectedCustomer?.price_tier || 'ecer')) }}
+                                        {{ formatRupiah(resolveUnitPrice(prod.units?.find(u => u.is_default) || prod.units?.[0], selectedStrata)) }}
                                     </span>
                                     <span class="text-[10px] font-bold text-sky-600 flex items-center gap-0.5">
                                         <Plus class="w-3 h-3" /> Tambah
@@ -787,7 +816,7 @@ const shareWhatsApp = (order) => {
                                         class="px-2 py-1 text-[11px] font-bold rounded-lg border border-slate-200 bg-white"
                                     >
                                         <option v-for="u in item.product.units" :key="u.id" :value="u.id">
-                                            {{ u.unit_name }} ({{ formatRupiah(resolveUnitPrice(u, selectedCustomer?.price_tier || 'ecer')) }})
+                                            {{ u.unit_name }} ({{ formatRupiah(resolveUnitPrice(u, selectedStrata)) }})
                                         </option>
                                     </select>
 
@@ -1068,8 +1097,8 @@ const shareWhatsApp = (order) => {
                     </div>
                     <div>
                         <label class="text-xs font-bold text-slate-600 block mb-1">Strata Harga</label>
-                        <select v-model="newCustomerForm.price_tier" class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200">
-                            <option v-for="t in priceTiers" :key="t.code" :value="t.code">{{ t.name }}</option>
+                        <select v-model="newCustomerForm.tier" class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200">
+                            <option v-for="t in PRICE_TIERS" :key="t.id" :value="t.id">{{ t.label }}</option>
                         </select>
                     </div>
                     <div class="space-y-1.5">
