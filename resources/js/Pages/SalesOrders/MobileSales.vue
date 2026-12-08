@@ -231,6 +231,52 @@ const updateUnitQtyInCatalog = (product, unit, delta) => {
     }
 };
 
+const setUnitQtyInCatalog = (product, unit, rawVal) => {
+    if (!selectedCustomer.value) {
+        showToast('Pilih pelanggan terlebih dahulu!');
+        isCustomerModalOpen.value = true;
+        return;
+    }
+    const parsed = parseFloat(rawVal);
+    const tier = selectedStrata.value || selectedCustomer.value?.tier || 'eceran';
+    const index = cart.value.findIndex(item => item.product.id === product.id && item.unit.id === unit.id && item.tier === tier);
+
+    if (isNaN(parsed) || parsed <= 0) {
+        if (index > -1) {
+            cart.value.splice(index, 1);
+        }
+        return;
+    }
+
+    const qty = Number(parsed.toFixed(2));
+    if (index > -1) {
+        cart.value[index].qty = qty;
+        cart.value[index].subtotal = qty * cart.value[index].unit_price;
+    } else {
+        const price = getUnitPrice(unit, tier);
+        cart.value.push({
+            product,
+            unit,
+            tier,
+            qty,
+            unit_price: price,
+            subtotal: qty * price,
+        });
+    }
+};
+
+const setCartQty = (index, rawVal) => {
+    const item = cart.value[index];
+    if (!item) return;
+    const parsed = parseFloat(rawVal);
+    if (isNaN(parsed) || parsed <= 0) {
+        cart.value.splice(index, 1);
+        return;
+    }
+    item.qty = Number(parsed.toFixed(2));
+    item.subtotal = item.qty * item.unit_price;
+};
+
 const changeCartItemTier = (index, newTier) => {
     triggerHaptic();
     const item = cart.value[index];
@@ -659,7 +705,17 @@ const submitOrder = () => {
                                         >
                                             <Minus class="w-3 h-3" />
                                         </button>
-                                        <span class="w-5 text-center text-xs font-black text-slate-900">{{ getItemQty(product.id, unit.id, selectedStrata) }}</span>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            step="any"
+                                            inputmode="decimal"
+                                            :value="getItemQty(product.id, unit.id, selectedStrata)"
+                                            @click.stop
+                                            @focus="$event.target.select()"
+                                            @change="setUnitQtyInCatalog(product, unit, $event.target.value)"
+                                            class="w-11 text-center text-xs font-black text-slate-900 bg-transparent focus:outline-none focus:bg-sky-50 rounded px-0.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                        />
                                         <button 
                                             @click.stop="updateUnitQtyInCatalog(product, unit, 1)" 
                                             class="w-5 h-5 rounded bg-sky-500 text-white flex items-center justify-center active:scale-75 transition cursor-pointer shadow-xs"
@@ -769,7 +825,16 @@ const submitOrder = () => {
                                 <button @click="updateQty(index, -1)" class="w-6 h-6 rounded bg-white border border-slate-200 flex items-center justify-center text-slate-700 active:scale-90 transition cursor-pointer">
                                     <Minus class="w-3 h-3" />
                                 </button>
-                                <span class="w-8 text-center text-xs font-bold text-slate-900">{{ item.qty }}</span>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    step="any"
+                                    inputmode="decimal"
+                                    :value="item.qty"
+                                    @focus="$event.target.select()"
+                                    @change="setCartQty(index, $event.target.value)"
+                                    class="w-14 text-center text-xs font-bold text-slate-900 bg-white border border-slate-200 rounded px-1 py-0.5 focus:outline-none focus:border-sky-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                />
                                 <button @click="updateQty(index, 1)" class="w-6 h-6 rounded bg-white border border-slate-200 flex items-center justify-center text-slate-700 active:scale-90 transition cursor-pointer">
                                     <Plus class="w-3 h-3" />
                                 </button>

@@ -196,6 +196,31 @@ const updateCartQty = (idx, delta) => {
     item.subtotal = nextQty * Number(item.unit_price);
 };
 
+const setCartQty = (idx, rawVal) => {
+    const item = cart.value[idx];
+    if (!item) return;
+    const parsed = parseFloat(rawVal);
+    if (isNaN(parsed) || parsed <= 0) {
+        cart.value.splice(idx, 1);
+        return;
+    }
+
+    const nextQty = Number(parsed.toFixed(2));
+    const availableStock = Number(item.product.canvasser_stock) || 0;
+    const otherUsedBase = cart.value
+        .filter((c, i) => i !== idx && c.product.id === item.product.id)
+        .reduce((sum, c) => sum + Number(c.qty) * (Number(c.unit.conversion_ratio) || 1), 0);
+    const nextBase = nextQty * (Number(item.unit.conversion_ratio) || 1);
+
+    if (otherUsedBase + nextBase > availableStock) {
+        alert(`Melebihi stok di mobil kanvas (tersisa ${availableStock}).`);
+        return;
+    }
+
+    item.qty = nextQty;
+    item.subtotal = nextQty * Number(item.unit_price);
+};
+
 const removeCartItem = (idx) => {
     cart.value.splice(idx, 1);
 };
@@ -706,7 +731,16 @@ const shareWhatsApp = (order) => {
                                         >
                                             <Minus class="w-3.5 h-3.5" />
                                         </button>
-                                        <span class="w-8 text-center text-xs font-black">{{ item.qty }}</span>
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            step="any"
+                                            inputmode="decimal"
+                                            :value="item.qty"
+                                            @focus="$event.target.select()"
+                                            @change="setCartQty(idx, $event.target.value)"
+                                            class="w-14 text-center text-xs font-black bg-white border border-slate-200 rounded-lg py-1 px-1 focus:outline-none focus:border-sky-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                        />
                                         <button
                                             @click="updateCartQty(idx, 1)"
                                             class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center hover:bg-slate-100 cursor-pointer"
