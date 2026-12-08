@@ -228,6 +228,11 @@ class RoleMenuRegistry
             return 'canvasser-pos';
         }
 
+        // Konfirmasi pengiriman & pembayaran oleh driver/sales termasuk hak akses menu driver-deliveries
+        if ($request->is('sales-orders/*/confirm-delivery*')) {
+            return 'driver-deliveries';
+        }
+
         foreach (static::menus() as $menu) {
             foreach ($menu['patterns'] as $pattern) {
                 if ($request->is($pattern)) {
