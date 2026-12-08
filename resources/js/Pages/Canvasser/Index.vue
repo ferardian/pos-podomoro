@@ -41,7 +41,20 @@ const selectedStrata = ref(PRICE_TIERS.value[0]?.id || 'ecer');
 const activeTab = ref('pos'); // 'pos' | 'stock' | 'history'
 const searchQuery = ref('');
 const customerSearch = ref('');
+const showCustomerDropdown = ref(false);
 const selectedCustomerId = ref('');
+
+const selectCustomer = (cust) => {
+    selectedCustomerId.value = cust.id;
+    customerSearch.value = '';
+    showCustomerDropdown.value = false;
+};
+
+const clearCustomer = () => {
+    selectedCustomerId.value = '';
+    customerSearch.value = '';
+    showCustomerDropdown.value = true;
+};
 const selectedLocationId = ref(props.activeLocation?.id || '');
 const cart = ref([]); // { product, unit, qty, unit_price, subtotal }
 const paymentType = ref('cash');
@@ -664,25 +677,56 @@ const shareWhatsApp = (order) => {
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="relative">
                             <div class="relative">
                                 <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                                 <input
                                     v-model="customerSearch"
                                     type="text"
-                                    placeholder="Cari nama / HP toko..."
-                                    class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                                    @focus="showCustomerDropdown = true"
+                                    @input="showCustomerDropdown = true"
+                                    :placeholder="selectedCustomer ? `Terpilih: ${selectedCustomer.name} (ketik untuk ganti...)` : 'Ketik nama, no. HP, atau alamat pelanggan...'"
+                                    class="w-full pl-9 pr-9 py-2.5 text-xs font-medium rounded-xl border border-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                                 />
+                                <button
+                                    v-if="customerSearch || selectedCustomer"
+                                    type="button"
+                                    @click="clearCustomer"
+                                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                                    title="Hapus pilihan"
+                                >
+                                    <X class="w-3.5 h-3.5" />
+                                </button>
                             </div>
-                            <select
-                                v-model="selectedCustomerId"
-                                class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+
+                            <!-- Hasil Pencarian Pelanggan Langsung -->
+                            <div
+                                v-if="showCustomerDropdown"
+                                class="mt-1.5 w-full bg-white border border-slate-200 rounded-2xl shadow-lg max-h-60 overflow-y-auto divide-y divide-slate-100 z-20"
                             >
-                                <option value="">-- Pilih Pelanggan --</option>
-                                <option v-for="cust in filteredCustomers" :key="cust.id" :value="cust.id">
-                                    {{ cust.name }} ({{ getTierLabel(cust.tier) }})
-                                </option>
-                            </select>
+                                <div v-if="filteredCustomers.length === 0" class="p-3 text-center text-xs text-slate-400">
+                                    Pelanggan "{{ customerSearch }}" tidak ditemukan.
+                                </div>
+                                <button
+                                    v-for="cust in filteredCustomers"
+                                    :key="cust.id"
+                                    type="button"
+                                    @click="selectCustomer(cust)"
+                                    class="w-full text-left px-3.5 py-2.5 hover:bg-sky-50 transition flex items-center justify-between gap-2 cursor-pointer"
+                                    :class="Number(selectedCustomerId) === Number(cust.id) ? 'bg-sky-50/80' : ''"
+                                >
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-black text-slate-900 truncate">{{ cust.name }}</p>
+                                        <p class="text-[10px] text-slate-500 truncate">
+                                            {{ cust.phone || 'Tanpa HP' }}
+                                            <span v-if="cust.address"> &bull; {{ cust.address }}</span>
+                                        </p>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold shrink-0">
+                                        {{ getTierLabel(cust.tier) }}
+                                    </span>
+                                </button>
+                            </div>
                         </div>
 
                         <div v-if="selectedCustomer" class="text-[11px] bg-sky-50 text-sky-900 px-3 py-2 rounded-xl flex flex-wrap items-center justify-between gap-2">
