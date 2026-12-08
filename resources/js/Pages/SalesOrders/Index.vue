@@ -871,7 +871,7 @@ const buildSalesOrderInvoiceHtml = (order) => {
             <table style="width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 24px; font-size: 11px;">
                 <tr>
                     <td style="width: 60%; padding: 12px 14px; vertical-align: top;">
-                        <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">Rekening Pembayaran Resmi Toko:</div>
+                        <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #0f172a; letter-spacing: 0.5px;">Rekening Pembayaran Resmi:</div>
                         ${bankInfoHtml}
                     </td>
                     <td style="width: 40%; padding: 12px 14px; vertical-align: middle; text-align: right;">
@@ -2479,7 +2479,7 @@ const printDocument = (type = 'invoice') => {
 
                     <div class="flex justify-between items-center p-4 bg-slate-50 border border-slate-200 rounded-2xl">
                         <div class="text-xs text-slate-700 space-y-1">
-                            <p class="font-black text-slate-900 uppercase text-[10px] tracking-wider">Rekening Pembayaran Resmi Toko:</p>
+                            <p class="font-black text-slate-900 uppercase text-[10px] tracking-wider">Rekening Pembayaran Resmi:</p>
                             <p class="whitespace-pre-line">{{ settings?.bank_info || `Bank BCA: 8830-123-456 a.n. ${settings?.store_name || 'PODO MORO MINERAL'}\nBank Mandiri: 137-00-9876543-2 a.n. ${settings?.store_name || 'PODO MORO MINERAL'}` }}</p>
                         </div>
                         <div class="text-right">

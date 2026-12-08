@@ -474,7 +474,7 @@ const getStatusBadge = (row) => {
                                     v-model.number="item.incentive_per_unit"
                                     type="number"
                                     min="0"
-                                    step="50"
+                                    step="1"
                                     class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-sky-700"
                                 />
                             </div>
