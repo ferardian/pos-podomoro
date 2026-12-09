@@ -198,24 +198,90 @@ class SalesOrderController extends Controller
         });
     }
 
-    // Cancel / Delete Sales Order
+    // Cancel / Delete Sales Order (termasuk Void order completed khusus Admin)
     public function destroy($id)
     {
         return DB::transaction(function () use ($id) {
             $user = Auth::user();
-            $order = SalesOrder::with(['items.unit'])->findOrFail($id);
+            $order = SalesOrder::with(['items.unit', 'transaction'])->findOrFail($id);
 
             // Permission check: admin, kasir, or the creator sales can delete
             if (!in_array($user->role, ['admin', 'kasir']) && $order->sales_id !== $user->id) {
                 return back()->with('error', 'Anda tidak memiliki hak untuk membatalkan pesanan ini.');
             }
 
-            if (in_array($order->status, ['completed'])) {
-                return back()->with('error', 'Pesanan yang sudah selesai (faktur terbit) tidak dapat dihapus.');
-            }
+            if ($order->status === 'completed') {
+                if ($user->role !== 'admin') {
+                    return back()->with('error', 'Pesanan yang sudah selesai (faktur terbit) hanya dapat dibatalkan oleh Admin / Owner.');
+                }
 
-            // Release booked stock if order was confirmed
-            if (in_array($order->status, ['confirmed', 'packed', 'ready', 'delivered'])) {
+                // 1. Kembalikan stok fisik (dan stok lokasi kanvas jika order_source === 'canvasser')
+                foreach ($order->items as $item) {
+                    if ($item->status === 'out_of_stock') {
+                        continue;
+                    }
+                    $baseQty = $item->qty * ($item->unit->conversion_ratio ?? 1);
+                    $product = Product::find($item->product_id);
+                    if ($product) {
+                        $product->increment('stock_physical', $baseQty);
+                        \App\Models\StockAdjustment::create([
+                            'product_id' => $product->id,
+                            'user_id' => $user->id,
+                            'type' => 'in',
+                            'qty_change' => +$baseQty,
+                            'reason' => "Pembatalan / Void Pesanan {$order->so_number}",
+                        ]);
+                    }
+
+                    if ($order->order_source === 'canvasser' && $order->location_id) {
+                        $prodLoc = \App\Models\ProductLocation::firstOrCreate(
+                            ['product_id' => $item->product_id, 'location_id' => $order->location_id],
+                            ['stock_physical' => 0, 'min_stock' => 0]
+                        );
+                        $prodLoc->increment('stock_physical', $baseQty);
+                    }
+                }
+
+                // 2. Rollback Transaction, Debt, & Cashbox
+                $transaction = $order->transaction;
+                if ($transaction) {
+                    $debts = \App\Models\Debt::where('transaction_id', $transaction->id)->get();
+                    foreach ($debts as $debt) {
+                        if ($order->customer_id && (float) $debt->remaining_debt > 0) {
+                            $customer = Customer::find($order->customer_id);
+                            if ($customer) {
+                                $customer->decrement('current_debt', min((float) $customer->current_debt, (float) $debt->remaining_debt));
+                            }
+                        }
+                        \App\Models\DebtPayment::where('debt_id', $debt->id)->delete();
+                        $debt->delete();
+                    }
+
+                    $cashTrxs = \App\Models\CashTransaction::where('reference_type', 'transaction')
+                        ->where('reference_id', $transaction->id)
+                        ->where('type', 'in')
+                        ->get();
+                    foreach ($cashTrxs as $ct) {
+                        $cashbox = \App\Models\Cashbox::find($ct->cashbox_id);
+                        if ($cashbox) {
+                            $cashbox->decrement('balance', min((float) $cashbox->balance, (float) $ct->amount));
+                            \App\Models\CashTransaction::create([
+                                'cashbox_id' => $cashbox->id,
+                                'user_id' => $user->id,
+                                'type' => 'out',
+                                'category' => 'Pembatalan Penjualan',
+                                'amount' => (float) $ct->amount,
+                                'transaction_date' => now()->toDateString(),
+                                'description' => "Void / Pembatalan {$order->so_number} ({$transaction->invoice_number})",
+                            ]);
+                        }
+                    }
+
+                    \App\Models\TransactionItem::where('transaction_id', $transaction->id)->delete();
+                    $transaction->delete();
+                }
+            } elseif (in_array($order->status, ['confirmed', 'processing', 'packed', 'ready', 'delivered'])) {
+                // Release booked stock if order was confirmed
                 foreach ($order->items as $item) {
                     if ($item->status !== 'out_of_stock') {
                         $baseQty = $item->qty * ($item->unit->conversion_ratio ?? 1);

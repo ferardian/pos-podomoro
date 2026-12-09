@@ -300,6 +300,17 @@ const confirmOrder = (orderId) => {
     });
 };
 
+const deleteSalesOrder = (order) => {
+    const isCompleted = order.status === 'completed';
+    const msg = isCompleted
+        ? `Void / Batalkan transaksi ${order.so_number} yang sudah selesai?\nStok barang, saldo kas, dan piutang akan otomatis dikembalikan.`
+        : `Batalkan dan hapus pesanan ${order.so_number}?`;
+    if (!confirm(msg)) return;
+    router.delete(`/sales-orders/${order.id}`, {
+        preserveScroll: true,
+    });
+};
+
 const updateStatus = (orderId, status) => {
     router.post(`/sales-orders/${orderId}/status`, { status }, {
         preserveScroll: true,
@@ -700,6 +711,7 @@ const buildSuratJalanHtml = (order) => {
                     <td style="width: 45%; padding: 10px 14px; vertical-align: top; border-left: 1px solid #e2e8f0;">
                         <div style="font-size: 9px; font-weight: 900; text-transform: uppercase; color: #64748b;">Keterangan Pengiriman:</div>
                         <div style="font-size: 11px; color: #334155; margin-top: 2px;">Sales: <strong>${order.sales?.name || '-'}</strong></div>
+                        <div style="font-size: 11px; color: #334155; margin-top: 2px;">Driver: <strong>${order.driver?.name || '-'}</strong></div>
                         <div style="font-size: 11px; color: #334155; margin-top: 2px;">Tipe Order: <strong>Pesanan Delivery / Sales (SO)</strong></div>
                         ${order.notes ? `<div style="font-size: 10px; font-style: italic; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 4px 8px; border-radius: 6px; margin-top: 4px;">Catatan: "${formatTextWithBreaks(order.notes)}"</div>` : ''}
                     </td>
@@ -735,7 +747,7 @@ const buildSuratJalanHtml = (order) => {
                         <div style="font-weight: bold; color: #334155;">Supir / Pengirim,</div>
                         <div style="height: 55px;"></div>
                         <div style="font-weight: bold; border-top: 1px solid #64748b; display: inline-block; padding-top: 4px; padding-left: 12px; padding-right: 12px;">
-                            ( .................................... )
+                            ( ${order.driver?.name || '....................................'} )
                         </div>
                     </td>
                     <td style="width: 33.3%; vertical-align: top;">
@@ -1560,6 +1572,16 @@ const printDocument = (type = 'invoice') => {
                                 <Receipt class="w-3.5 h-3.5 text-emerald-700" />
                                 <span>Faktur (Invoice)</span>
                             </button>
+
+                            <button
+                                v-if="(order.status !== 'completed' && ['admin', 'kasir'].includes(user?.role)) || (order.status === 'completed' && user?.role === 'admin')"
+                                @click="deleteSalesOrder(order)"
+                                class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded-xl text-[11px] flex items-center gap-1 border border-rose-200 cursor-pointer transition"
+                                :title="order.status === 'completed' ? 'Void / Batalkan Transaksi Ganda (Khusus Admin)' : 'Batalkan & Hapus Pesanan'"
+                            >
+                                <Trash2 class="w-3.5 h-3.5 text-rose-600" />
+                                <span>{{ order.status === 'completed' ? 'Void / Batal' : 'Hapus Order' }}</span>
+                            </button>
                         </div>
 
                         <!-- State Transition Action Buttons (Linear Step-by-Step) -->
@@ -2189,6 +2211,7 @@ const printDocument = (type = 'invoice') => {
                         <div>
                             <p class="text-slate-500 font-bold text-[10px] uppercase">Keterangan Pengiriman:</p>
                             <p class="text-slate-700">Sales: <strong>{{ selectedOrder?.sales?.name }}</strong></p>
+                            <p class="text-slate-700">Driver: <strong>{{ selectedOrder?.driver?.name || '-' }}</strong></p>
                             <p class="text-slate-700">Tipe Order: <strong>Pesanan Delivery / Sales (SO)</strong></p>
                             <p v-if="selectedOrder?.notes" class="text-sky-900 font-bold italic mt-1 bg-sky-50 p-2 rounded-xl border border-sky-200">
                                 Catatan: "{{ selectedOrder?.notes }}"
@@ -2229,7 +2252,7 @@ const printDocument = (type = 'invoice') => {
                         <div>
                             <p class="font-bold">Supir / Pengirim,</p>
                             <div class="h-16"></div>
-                            <p class="border-t border-slate-400 pt-1 font-bold inline-block px-6">( .................................... )</p>
+                            <p class="border-t border-slate-400 pt-1 font-bold inline-block px-6">( {{ selectedOrder?.driver?.name || '....................................' }} )</p>
                         </div>
                         <div>
                             <p class="font-bold">Penerima / Pemesan,</p>
