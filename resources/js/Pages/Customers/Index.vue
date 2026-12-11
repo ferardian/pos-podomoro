@@ -13,6 +13,7 @@ import {
 
 const props = defineProps({
     customers: Array,
+    salesUsers: Array,
     initialFilter: String,
     user: Object,
 });
@@ -26,6 +27,7 @@ const searchQuery = ref('');
 const selectedTierFilter = ref('all');
 const selectedDebtFilter = ref('all');
 const selectedActivityFilter = ref(props.initialFilter || 'all');
+const selectedSalesFilter = ref('all');
 
 // Modals
 const isAddModalOpen = ref(false);
@@ -82,6 +84,7 @@ const addCustomerForm = useForm({
     longitude: null,
     maps_url: '',
     tier: 'ecer',
+    sales_id: '',
     credit_limit: 10000000,
 });
 
@@ -94,6 +97,7 @@ const editCustomerForm = useForm({
     longitude: null,
     maps_url: '',
     tier: 'ecer',
+    sales_id: '',
     credit_limit: 0,
 });
 
@@ -158,7 +162,11 @@ const filteredCustomers = computed(() => {
             (selectedActivityFilter.value === 'warning' && c.follow_up_status === 'warning') ||
             (selectedActivityFilter.value === 'never' && c.follow_up_status === 'never');
 
-        return matchesQuery && matchesTier && matchesDebt && matchesActivity;
+        const matchesSales = selectedSalesFilter.value === 'all' ||
+            (selectedSalesFilter.value === 'unassigned' && !c.sales_id) ||
+            Number(c.sales_id) === Number(selectedSalesFilter.value);
+
+        return matchesQuery && matchesTier && matchesDebt && matchesActivity && matchesSales;
     });
 });
 
@@ -193,6 +201,7 @@ const openEditCustomer = (customer) => {
     editCustomerForm.name = customer.name;
     editCustomerForm.phone = customer.phone || '';
     editCustomerForm.address = customer.address || '';
+    editCustomerForm.sales_id = customer.sales_id || '';
     editCustomerForm.latitude = customer.latitude || null;
     editCustomerForm.longitude = customer.longitude || null;
     editCustomerForm.maps_url = customer.maps_url || '';
@@ -453,6 +462,18 @@ const handleConfirmAction = () => {
                         <option value="warning">2 Minggu Tidak Order</option>
                         <option value="never">Belum Pernah Order</option>
                     </select>
+
+                    <!-- Sales PIC Filter -->
+                    <select
+                        v-model="selectedSalesFilter"
+                        class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:border-sky-500"
+                    >
+                        <option value="all">Semua Sales PIC</option>
+                        <option value="unassigned">Belum Dipetakan</option>
+                        <option v-for="s in salesUsers" :key="s.id" :value="s.id">
+                            Sales: {{ s.name }}
+                        </option>
+                    </select>
                 </div>
             </div>
 
@@ -468,9 +489,18 @@ const handleConfirmAction = () => {
                         <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
                             <div>
                                 <h3 class="text-sm font-black text-slate-900 leading-snug">{{ customer.name }}</h3>
-                                <span :class="[getTierBadgeClass(customer.tier), 'inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-md border mt-1']">
-                                    {{ getTierLabel(customer.tier) }}
-                                </span>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                    <span :class="[getTierBadgeClass(customer.tier), 'inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-md border']">
+                                        {{ getTierLabel(customer.tier) }}
+                                    </span>
+                                    <span
+                                        v-if="customer.name !== 'Pelanggan Umum'"
+                                        :class="customer.sales ? 'bg-indigo-50 text-indigo-800 border-indigo-200' : 'bg-slate-100 text-slate-500 border-slate-200'"
+                                        class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md border"
+                                    >
+                                        Sales: {{ customer.sales?.name || 'Belum Dipetakan' }}
+                                    </span>
+                                </div>
                             </div>
 
                             <!-- Action Buttons -->
@@ -673,6 +703,15 @@ const handleConfirmAction = () => {
                         <p v-if="addCustomerForm.errors.tier" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.tier }}</p>
                     </div>
                     <div>
+                        <label class="block text-slate-700 font-bold mb-1">Sales Penanggung Jawab (PIC)</label>
+                        <select v-model="addCustomerForm.sales_id" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
+                            <option value="">-- Belum Dipetakan --</option>
+                            <option v-for="s in salesUsers" :key="s.id" :value="s.id">
+                                {{ s.name }} ({{ s.role === 'sales_canvasser' ? 'Canvasser' : 'Sales TO' }})
+                            </option>
+                        </select>
+                    </div>
+                    <div>
                         <label class="block text-slate-700 font-bold mb-1">Batas Plafon Kredit Piutang (Rp)</label>
                         <input v-model.number="addCustomerForm.credit_limit" type="number" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500 focus:bg-white transition" />
                         <p v-if="addCustomerForm.errors.credit_limit" class="text-rose-600 text-[10px] font-bold mt-1">{{ addCustomerForm.errors.credit_limit }}</p>
@@ -747,6 +786,15 @@ const handleConfirmAction = () => {
                             <option v-for="(t, i) in PRICE_TIERS" :key="t.id" :value="t.id">{{ i + 1 }}. {{ t.label }}</option>
                         </select>
                         <p v-if="editCustomerForm.errors.tier" class="text-rose-600 text-[10px] font-bold mt-1">{{ editCustomerForm.errors.tier }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 font-bold mb-1">Sales Penanggung Jawab (PIC)</label>
+                        <select v-model="editCustomerForm.sales_id" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 font-bold focus:outline-none focus:border-sky-500">
+                            <option value="">-- Belum Dipetakan --</option>
+                            <option v-for="s in salesUsers" :key="s.id" :value="s.id">
+                                {{ s.name }} ({{ s.role === 'sales_canvasser' ? 'Canvasser' : 'Sales TO' }})
+                            </option>
+                        </select>
                     </div>
                     <div>
                         <label class="block text-slate-700 font-bold mb-1">Batas Plafon Kredit Piutang (Rp)</label>

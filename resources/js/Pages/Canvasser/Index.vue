@@ -610,6 +610,7 @@ const shareWhatsApp = (order) => {
                             <p class="text-xs font-black text-slate-900 truncate">{{ cust.name }}</p>
                             <p class="text-[10px] text-slate-500">
                                 {{ cust.follow_up_status === 'never' ? 'Belum pernah order' : `Order terakhir ${cust.days_since_last_order} hari lalu` }}
+                                &bull; <strong class="text-indigo-700">Sales: {{ cust.sales?.name || 'Belum Dipetakan' }}</strong>
                             </p>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
@@ -720,6 +721,7 @@ const shareWhatsApp = (order) => {
                                         <p class="text-[10px] text-slate-500 truncate">
                                             {{ cust.phone || 'Tanpa HP' }}
                                             <span v-if="cust.address"> &bull; {{ cust.address }}</span>
+                                            <span v-if="cust.sales?.name" class="text-indigo-700 font-bold"> &bull; Sales: {{ cust.sales.name }}</span>
                                         </p>
                                     </div>
                                     <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold shrink-0">

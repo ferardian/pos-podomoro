@@ -66,7 +66,7 @@ class CanvasserController extends Controller
                 return $product;
             });
 
-        $customers = Customer::attachOrderActivity(Customer::orderBy('name')->get());
+        $customers = Customer::attachOrderActivity(Customer::with('sales:id,name,role')->orderBy('name')->get());
         $followUpSummary = Customer::getFollowUpSummary(15);
 
         $salesQuery = SalesOrder::with(['customer', 'items.product', 'items.unit', 'transaction', 'sales:id,name', 'location:id,name'])

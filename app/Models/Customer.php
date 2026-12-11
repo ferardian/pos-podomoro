@@ -16,6 +16,7 @@ class Customer extends Model
         'longitude',
         'maps_url',
         'tier',
+        'sales_id',
         'credit_limit',
         'current_debt',
     ];
@@ -38,6 +39,11 @@ class Customer extends Model
     public function debts()
     {
         return $this->hasMany(Debt::class);
+    }
+
+    public function sales()
+    {
+        return $this->belongsTo(User::class, 'sales_id');
     }
 
     /**
@@ -101,7 +107,7 @@ class Customer extends Model
      */
     public static function getFollowUpSummary(int $limit = 10): array
     {
-        $all = static::attachOrderActivity(static::orderBy('name')->get());
+        $all = static::attachOrderActivity(static::with('sales:id,name,role')->orderBy('name')->get());
 
         $needFollowUp = $all->filter(fn ($c) => in_array($c->follow_up_status, ['critical', 'warning', 'never'], true))
             ->sortByDesc(function ($c) {

@@ -40,7 +40,7 @@ class SalesOrderController extends Controller
     {
         $user = Auth::user();
         $products = Product::with(['category', 'brand', 'units.tierPrices.priceTier'])->orderBy('name', 'asc')->get();
-        $customers = Customer::attachOrderActivity(Customer::orderBy('name')->get());
+        $customers = Customer::attachOrderActivity(Customer::with('sales:id,name,role')->orderBy('name')->get());
         $followUpSummary = Customer::getFollowUpSummary(15);
         $myOrders = SalesOrder::with(['customer', 'driver', 'items.product', 'items.unit'])
             ->where('sales_id', $user->id)

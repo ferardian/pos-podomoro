@@ -515,6 +515,9 @@ const reloadPage = () => {
                             <p class="text-[10px] text-slate-500 mt-1">
                                 {{ cust.last_order_date ? `Order terakhir: ${new Date(cust.last_order_date).toLocaleDateString('id-ID')}` : 'Belum ada riwayat order' }}
                             </p>
+                            <p class="text-[10px] font-bold text-indigo-700 mt-0.5">
+                                Sales: {{ cust.sales?.name || 'Belum Dipetakan' }}
+                            </p>
                             <p v-if="cust.phone" class="text-[10px] text-slate-600 font-mono mt-0.5">{{ cust.phone }}</p>
                         </div>
 

@@ -6,6 +6,7 @@ use App\Models\Customer;
 use App\Models\Debt;
 use App\Models\DebtPayment;
 use App\Models\PriceTier;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,14 +17,23 @@ class CustomerController extends Controller
 {
     public function index(Request $request)
     {
-        $customers = Customer::with(['debts' => function ($q) {
-            $q->where('status', '!=', 'paid');
-        }])->get();
+        $customers = Customer::with([
+            'sales:id,name,role',
+            'debts' => function ($q) {
+                $q->where('status', '!=', 'paid');
+            },
+        ])->get();
 
         $customers = Customer::attachOrderActivity($customers);
 
+        $salesUsers = User::whereIn('role', ['sales', 'sales_canvasser'])
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'role']);
+
         return Inertia::render('Customers/Index', [
             'customers' => $customers,
+            'salesUsers' => $salesUsers,
             'initialFilter' => $request->query('filter', 'all'),
             'user' => Auth::user(),
         ]);
@@ -40,11 +50,15 @@ class CustomerController extends Controller
             'longitude' => 'nullable|numeric|between:-180,180',
             'maps_url' => 'nullable|string|max:500',
             'tier' => ['nullable', Rule::in($validTiers)],
+            'sales_id' => 'nullable|exists:users,id',
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 
         $validated['tier'] = $validated['tier'] ?? 'ecer';
         $validated['credit_limit'] = $validated['credit_limit'] ?? 0;
+        if (empty($validated['sales_id']) && in_array(Auth::user()?->role, ['sales', 'sales_canvasser'], true)) {
+            $validated['sales_id'] = Auth::id();
+        }
 
         $customer = Customer::create($validated);
 
@@ -131,6 +145,7 @@ class CustomerController extends Controller
             'longitude' => 'nullable|numeric|between:-180,180',
             'maps_url' => 'nullable|string|max:500',
             'tier' => ['required', Rule::in($validTiers)],
+            'sales_id' => 'nullable|exists:users,id',
             'credit_limit' => 'nullable|numeric|min:0',
         ]);
 

@@ -599,6 +599,7 @@ const submitOrder = () => {
                             <p class="text-[11px] font-black text-slate-900 truncate">{{ cust.name }}</p>
                             <p class="text-[9px] text-slate-500">
                                 {{ cust.follow_up_status === 'never' ? 'Belum pernah order' : `Order terakhir ${cust.days_since_last_order} hari lalu` }}
+                                &bull; <strong class="text-indigo-700">Sales: {{ cust.sales?.name || 'Belum Dipetakan' }}</strong>
                             </p>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
