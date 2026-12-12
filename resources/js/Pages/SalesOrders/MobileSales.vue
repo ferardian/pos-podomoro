@@ -637,8 +637,9 @@ const submitOrder = () => {
                     </div>
                     <div v-if="selectedCustomer" class="truncate">
                         <p class="text-xs font-bold text-slate-900 truncate">{{ selectedCustomer.name }}</p>
-                        <p class="text-[10px] text-slate-500 font-semibold">
+                        <p class="text-[10px] text-slate-500 font-semibold truncate">
                             {{ getTierLabel(selectedCustomer.tier) }} &bull; Sisa Bon: {{ formatRupiah(selectedCustomer.current_debt) }}
+                            <span v-if="selectedCustomer.sales?.name" class="text-indigo-700 font-bold"> &bull; Sales: {{ selectedCustomer.sales.name }}</span>
                         </p>
                     </div>
                     <div v-else class="truncate">
@@ -1337,6 +1338,9 @@ const submitOrder = () => {
                                 </p>
                                 <p v-if="c.phone" class="text-[10px] text-slate-500 font-mono">
                                     Telp: {{ c.phone }}
+                                </p>
+                                <p v-if="c.name !== 'Pelanggan Umum'" class="text-[10px] font-bold" :class="c.sales?.name ? 'text-indigo-700' : 'text-slate-400'">
+                                    Sales PIC: {{ c.sales?.name || 'Belum Dipetakan' }}
                                 </p>
                             </div>
                             <div class="text-right shrink-0">
